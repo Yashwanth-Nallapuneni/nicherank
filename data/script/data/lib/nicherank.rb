@@ -9,6 +9,7 @@ require 'fileutils'
 require 'date'
 require 'time'
 require 'set'
+require_relative 'venue_fallback'
 
 module NicheRank
   HEADERS = {
@@ -184,7 +185,7 @@ module NicheRank
   class Exporter
     attr_reader :review, :duplicates, :dropped
 
-    def initialize(universities:, professors:, aliases:, works:, tiers: [], cutoff: Date.today.iso8601, keep_empty_professors: false, dedup_series_titles: nil)
+    def initialize(universities:, professors:, aliases:, works:, tiers: [], cutoff: Date.today.iso8601, keep_empty_professors: false, dedup_series_titles: nil, venue_backfill: {})
       @universities, @professors, @aliases, @works = universities, professors, aliases, works
       @cutoff = Date.iso8601(cutoff)
       @keep_empty_professors = keep_empty_professors
@@ -198,6 +199,7 @@ module NicheRank
         raise "Conflicting alias: #{id}" if @canonical.key?(id) && @canonical[id] != target
         @canonical[id] = target
       end
+      @venue_backfill = venue_backfill
       @tiers = {}
       @dedup_series_titles = (dedup_series_titles || tiers.map { |r| r['venue'] }).map { |s| NicheRank.normalize(s) }.to_set
       tiers.each do |row|
@@ -336,9 +338,13 @@ module NicheRank
       location = w['primary_location'] || {}
       venue = location.dig('source', 'display_name')
       venue = 'arXiv' if venue.to_s.empty? && location['landing_page_url'].to_s.match?(%r{\Ahttps?://(?:www\.)?arxiv\.org/}i)
-      { 'openalex_id' => NicheRank.short_id(w['id'], 'W'), 'title' => w['title'], 'abstract' => NicheRank.abstract(w['abstract_inverted_index']),
+      id = NicheRank.short_id(w['id'], 'W')
+      # A venue found elsewhere in the record is for display only: it never gets a tier.
+      own_venue = venue
+      venue = @venue_backfill[id] || VenueFallback.pick(w)&.first || venue if own_venue.to_s.empty?
+      { 'openalex_id' => id, 'title' => w['title'], 'abstract' => NicheRank.abstract(w['abstract_inverted_index']),
         'year' => w['publication_year'], 'type' => TYPE_MAPPING.fetch(w['type'], w['type']), 'venue' => venue,
-        'venue_tier' => (%w[article conference-paper proceedings-article].include?(w['type']) ? @tiers[NicheRank.normalize(venue)] : nil),
+        'venue_tier' => (%w[article conference-paper proceedings-article].include?(w['type']) ? @tiers[NicheRank.normalize(own_venue)] : nil),
         'citations' => w['cited_by_count'], 'doi' => NicheRank.doi(w['doi']).then { |d| d.empty? ? nil : d },
         'primary_topic' => w.dig('primary_topic', 'display_name'), 'field' => w.dig('primary_topic', 'field', 'display_name'),
         'keywords' => Array(w['keywords']).map { |k| k['display_name'] }.compact.join('; '),
