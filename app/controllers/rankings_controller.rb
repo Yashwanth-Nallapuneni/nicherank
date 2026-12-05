@@ -36,7 +36,11 @@ class RankingsController < ApplicationController
     paginate { |page| Paper.ranked_page(versions.ids, page: page, sort: @sort) }
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Semantic search failed, using keywords: #{e.class}: #{e.message}")
-    @notice = "Search by meaning is unavailable right now, so these are keyword results."
+    @notice = if e.is_a?(VoyageQuota::Exceeded)
+                "You have run many new searches by meaning in the last minute, so these are keyword results. Try again in a minute."
+              else
+                "Search by meaning is unavailable right now, so these are keyword results."
+              end
     @mode = "keyword"
     @other_versions = {}
     keyword_search
