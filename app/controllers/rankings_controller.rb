@@ -19,11 +19,12 @@ class RankingsController < ApplicationController
   private
 
   def keyword_search
-    # Counting stops at COUNT_CAP + 1 rows, so broad queries stay fast and show "1000+".
-    found = Paper.matching(@query).with_venue_rating(@filters.venue_rating).limit(Paper::COUNT_CAP + 1).count
-    @total_capped = found > Paper::COUNT_CAP
-    @total = [found, Paper::COUNT_CAP].min
-    paginate { |page| Paper.search(@query, page: page, sort: @sort, venue_rating: @filters.venue_rating) }
+    # At most COUNT_CAP + 1 ids, so broad queries stay bounded and show "1000+".
+    ids = Paper.keyword_ids(@query, sort: @sort, venue_rating: @filters.venue_rating)
+    @total_capped = ids.size > Paper::COUNT_CAP
+    @total = [ids.size, Paper::COUNT_CAP].min
+    ids = ids.first(Paper::COUNT_CAP)
+    paginate { |page| Paper.ranked_page(ids, page: page) } # ids are already in display order
   end
 
   # Semantic and hybrid modes need the Voyage API and the embeddings table; fall back to keywords without them.
