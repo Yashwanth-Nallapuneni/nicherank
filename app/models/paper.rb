@@ -177,6 +177,7 @@ class Paper < ApplicationRecord
   def self.query_embedding(query)
     text = normalize_query(query)
     Rails.cache.fetch(["query-embedding", VoyageClient::MODEL, text], expires_in: 1.week) do
+      VoyageQuota.consume!(Current.visitor_ip) # only cache misses reach Voyage, so only they count
       VoyageClient.embed([text], input_type: "query", timeout: 3).first
     end
   end
