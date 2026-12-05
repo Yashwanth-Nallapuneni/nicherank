@@ -108,10 +108,14 @@ end
 When("I expand {string}") do |name|
   @expanded = name
   within(university_row(name)) { click_button "Show faculty" }
+  # The toggle reloads the page. Wait for the new page, or the next step can grab
+  # the old row just before it is replaced ("Node ... does not belong to the document").
+  expect(page).to have_css('[data-testid="ranking-row"].expanded', text: name)
 end
 
 When("I collapse {string}") do |name|
   within(university_row(name)) { click_button "Hide faculty" }
+  expect(page).to have_no_css('[data-testid="ranking-row"].expanded', text: name)
 end
 
 Then("its faculty list should contain only {string} and {string}") do |first, second|
