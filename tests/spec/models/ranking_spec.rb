@@ -94,4 +94,42 @@ RSpec.describe Ranking do
 
     expect(ranking(institution_sort: "name").rows.map(&:university)).to eq([north, lake])
   end
+
+  context "with a cache" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    before { allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new) }
+
+    it "reuses scores for the same filters" do
+      paper(alice)
+      expect(scores).to eq("Northbridge University" => 1.0)
+
+      paper(ben) # added after caching: not shown until the cache expires
+      expect(scores).to eq("Northbridge University" => 1.0)
+      travel(Ranking::CACHE_FOR + 1.second) do
+        expect(scores).to eq("Northbridge University" => 1.0, "Lakeside University" => 1.0)
+      end
+    end
+
+    it "keeps separate scores for each filter that changes the ranking" do
+      paper(alice, year: 2019, venue: "NeurIPS")
+      paper(ben, year: 2023, venue: "SIGMOD")
+      paper(dana, year: 2023, venue: "NeurIPS", type: "article")
+      VenueRating.create!(venue: "SIGMOD", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
+      expect(scores).to eq("Northbridge University" => 2.0, "Lakeside University" => 1.0) # warm the cache
+
+      expect(scores(ranking(from: "2020"))).to eq("Northbridge University" => 1.0, "Lakeside University" => 1.0)
+      expect(scores(ranking(to: "2020"))).to eq("Northbridge University" => 1.0)
+      expect(scores(ranking(areas: ["Databases"]))).to eq("Lakeside University" => 1.0)
+      expect(scores(ranking(venue_rating: "rated"))).to eq("Lakeside University" => 1.0)
+    end
+
+    it "shares scores between display orders, which do not change scores" do
+      paper(alice)
+      scores
+      expect(Authorship).not_to receive(:from)
+
+      expect(ranking(institution_sort: "name").rows.map(&:score)).to eq([1.0])
+    end
+  end
 end
