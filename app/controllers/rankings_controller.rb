@@ -5,7 +5,7 @@ class RankingsController < ApplicationController
   def index
     @filters = RankingFilters.new(params)
     @ranking = Ranking.new(@filters)
-    @expanded = params[:expand].to_i
+    @expanded = integer_param(:expand)
     @saved_view = params[:view] == "saved"
     @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
     @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
@@ -44,7 +44,13 @@ class RankingsController < ApplicationController
 
   def paginate
     @pages = [(@total.to_f / Paper::SEARCH_LIMIT).ceil, 1].max
-    @page = params[:page].to_i.clamp(1, @pages)
+    @page = integer_param(:page).clamp(1, @pages)
     @papers = yield(@page).load
+  end
+
+  # A repeated or nested parameter (page[]=2, expand[a]=1) arrives as an Array or Parameters,
+  # which have no to_i; treat it as missing instead of raising a 500.
+  def integer_param(key)
+    params[key].is_a?(String) ? params[key].to_i : 0
   end
 end
