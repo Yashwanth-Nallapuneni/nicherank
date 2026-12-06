@@ -59,18 +59,90 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
     expect(page).to have_unchecked_field("All areas")
   end
 
-  it "keeps an expanded university open across a search and after viewing a professor" do
+  it "restores the expanded university when returning from a search to Rankings" do
     open_rankings
     within(find('[data-testid="ranking-row"]', text: "Northbridge University")) { click_button "Show faculty" }
     expect(page).to have_css('[data-testid="faculty-row"]', text: "Alice Researcher")
 
     search_for "graph"
     expect(page).to have_css('[data-testid="paper-result"]', count: 3)
-    expect(page).to have_css('[data-testid="faculty-row"]', text: "Alice Researcher")
+    expect(page).to have_no_css('[data-testid="rankings"]')
 
-    click_link "View papers"
-    click_link "Back to rankings"
+    click_link "Rankings", exact: true
+    expect(page).to have_no_css('[data-testid="paper-results"]')
     expect(page).to have_css('[data-testid="faculty-row"]', text: "Alice Researcher")
+  end
+
+  it "uses the matching papers to show faculty and keeps the school through sorting and navigation" do
+    stub_const("Paper::SEARCH_LIMIT", 1)
+    Authorship.create!(professor: ben, paper: papers.second)
+    Authorship.create!(professor: ben, paper: papers.third)
+    visit root_path(q: "graph")
+
+    within("#faculty-in-papers") do
+      expect(page).to have_css('[data-testid="faculty-result"]', count: 2)
+      within('[data-testid="faculty-result"]', text: ben.name) do
+        expect(page).to have_link(papers.second.title, href: "https://openalex.org/W940002")
+        expect(page).to have_no_link(papers.last.title)
+      end
+    end
+
+    select lakeside.name, from: "School"
+    click_button "Apply filters"
+    within("#faculty-in-papers") do
+      expect(page).to have_link(ben.name)
+      expect(page).to have_no_link(alice.name)
+    end
+    select "Year (oldest first)", from: "Sort by"
+    click_button "Sort"
+    expect(result_titles).to eq([papers.second.title])
+    click_link "Next"
+    expect(result_titles).to eq([papers.third.title])
+    within("#faculty-in-papers") { click_link ben.name }
+    click_link "Back to matching faculty"
+    expect(page).to have_select("School", selected: lakeside.name)
+    expect(page).to have_field("Search papers", with: "graph")
+    expect(page).to have_select("Sort by", selected: "Year (oldest first)")
+    expect(result_titles).to eq([papers.third.title])
+  end
+
+  it "browses matching faculty three at a time within a school and returns to the same page" do
+    stub_const("Paper::SEARCH_LIMIT", 1)
+    Authorship.create!(professor: ben, paper: papers.first)
+    Authorship.create!(professor: ben, paper: papers.third)
+    6.times do |index|
+      coauthor = Professor.create!(openalex_id: "A94900#{index}", name: "Coauthor #{index}", title: "Professor",
+                                   university: lakeside, match_confidence: "manual")
+      Authorship.create!(professor: coauthor, paper: papers.first)
+    end
+    visit root_path(q: "graph", search_school: lakeside.id, sort: "year_asc", page: 2)
+
+    expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 1 of 3")
+      expect(page).to have_no_link("Previous faculty page")
+      expect(find_link("Next faculty page")).to have_css('svg[aria-hidden="true"]')
+      click_link "Next faculty page"
+    end
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 2 of 3")
+      expect(page).to have_no_link(ben.name)
+      click_link "Coauthor 2"
+    end
+    click_link "Back to matching faculty"
+    expect(page).to have_select("School", selected: lakeside.name)
+    expect(result_titles).to eq([papers.third.title])
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 2 of 3")
+      click_link "Next faculty page"
+    end
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 3 of 3")
+      expect(page).to have_css('[data-testid="faculty-result"]', count: 1)
+      expect(page).to have_no_link("Next faculty page")
+      click_link "Previous faculty page"
+    end
+    expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
   end
 
   it "says how many papers matched when there are more than one page" do

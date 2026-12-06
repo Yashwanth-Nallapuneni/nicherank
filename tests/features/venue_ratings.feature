@@ -27,7 +27,7 @@ Feature: Explore publications by venue quality
     Then I should see "Venue rating: ICORE 2026 · A*"
     And I should see "Learning at NeurIPS"
     And I should not see "Learning at SIGMOD"
-    When I follow "Back to rankings"
+    When I follow "Back to matching faculty"
     Then the venue rating selection should be "ICORE 2026 · A*"
     When I open the saved version of these rated rankings
     Then the venue rating selection should be "ICORE 2026 · A*"
@@ -62,7 +62,6 @@ Feature: Explore publications by venue quality
     And I should see "No listed rating"
     When I choose the venue rating "ICORE 2026 · C"
     Then I should see "No papers found"
-    And I should see "No universities match these filters"
     When I follow "Reset"
     Then I should see "Learning at NeurIPS"
     And I should see "Learning at SIGMOD"

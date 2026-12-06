@@ -8,6 +8,24 @@ Feature: Browse paper search results
       | university             | professor        |
       | Northbridge University | Alice Researcher |
 
+  @javascript
+  Scenario: Browse the next faculty cards while keeping the paper table in place
+    Given the following universities and professors exist:
+      | university             | professor         |
+      | Northbridge University | Ben Researcher    |
+      | Northbridge University | Chris Researcher  |
+      | Northbridge University | Devon Researcher  |
+    And the following qualifying papers are stored:
+      | title                 | professor        | year | venue   |
+      | Robotics methods      | Alice Researcher | 2024 | NeurIPS |
+      | Robotics perception   | Ben Researcher   | 2024 | NeurIPS |
+      | Robotics control      | Chris Researcher | 2024 | NeurIPS |
+      | Robotics planning     | Devon Researcher | 2024 | NeurIPS |
+    And I am viewing worldwide rankings for all areas from 2024 through 2024
+    When I search for "robotics"
+    And I use the next faculty arrow
+    Then I should see the second faculty page with the same paper table
+
   # Story 12: Browse papers beyond the first page of search results.
   @story_12
   Scenario: Move to the next results page and return
@@ -17,9 +35,10 @@ Feature: Browse paper search results
     Then I should see "Robotics study" papers numbered 1 through 50 in order
     When I go to the "Next" page of search results
     Then I should see "Robotics study" papers numbered 51 through 51 in order
-    And my research area, year and location filters should be unchanged
     When I go to the "Previous" page of search results
     Then I should see "Robotics study" papers numbered 1 through 50 in order
+    When I follow "Rankings"
+    Then my research area, year and location filters should be unchanged
 
   # Story 13: Sort matching papers to find newer or older research.
   @story_13

@@ -10,8 +10,8 @@ class RankingsController < ApplicationController
     @focused_school = University.find_by(id: school_id) if school_id.positive?
     return if @query.blank?
 
-    @faculty_matches = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
     hybrid_search
+    render partial: "faculty_in_papers" if faculty_fragment?
   end
 
   def faculty
@@ -24,8 +24,8 @@ class RankingsController < ApplicationController
   def set_view_state
     @filters = RankingFilters.new(params)
     @ranking = Ranking.new(@filters)
-    @saved_view = params[:view] == "saved"
     @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
+    @saved_view = params[:view] == "saved"
     @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
   end
 
@@ -33,17 +33,14 @@ class RankingsController < ApplicationController
     @other_versions = {}
     # At most COUNT_CAP + 1 ids, so broad queries stay bounded and show "1000+".
     ids = Paper.keyword_ids(@query, sort: @sort, venue_rating: @filters.venue_rating)
-    @total_capped = ids.size > Paper::COUNT_CAP
-    @total = [ids.size, Paper::COUNT_CAP].min
-    ids = ids.first(Paper::COUNT_CAP)
-    paginate { |page| Paper.ranked_page(ids, page: page) } # ids are already in display order
+    # Keyword ids are already in the requested display order.
+    load_matches(ids.first(Paper::COUNT_CAP), sort: "relevance", capped: ids.size > Paper::COUNT_CAP)
   end
 
   def hybrid_search
     versions = Paper.hybrid_versions(@query, venue_rating: @filters.venue_rating)
     @other_versions = versions.hidden
-    @total = versions.ids.size
-    paginate { |page| Paper.ranked_page(versions.ids, page: page, sort: @sort) }
+    load_matches(versions.ids, sort: @sort)
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Semantic search failed, using keywords: #{e.class}: #{e.message}")
     @notice = if e.is_a?(VoyageQuota::Exceeded)
@@ -54,11 +51,28 @@ class RankingsController < ApplicationController
     keyword_search
   end
 
+  def load_matches(ids, sort:, capped: false)
+    matches = PaperSearchMatches.new(ids, school_id: integer_param(:search_school))
+    @search_schools = matches.schools
+    @search_school = matches.school
+
+    names = Professor.matching_name(@query)
+    names = names.where(university: @search_school) if @search_school
+    @faculty_matches = names.includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
+    @faculty_in_papers = matches.faculty(page: integer_param(:topic_faculty_page), excluding: @faculty_matches.map(&:id))
+
+    @total_capped = capped && !@search_school
+    @total = matches.paper_ids.size
+    paginate { |page| Paper.ranked_page(matches.paper_ids, page: page, sort: sort) }
+  end
+
   def paginate
     @pages = [(@total.to_f / Paper::SEARCH_LIMIT).ceil, 1].max
     @page = integer_param(:page).clamp(1, @pages)
-    @papers = yield(@page).load
+    @papers = yield(@page).load unless faculty_fragment?
   end
+
+  def faculty_fragment? = params[:fragment] == "faculty_in_papers"
 
   # A repeated or nested parameter (page[]=2, expand[a]=1) arrives as an Array or Parameters,
   # which have no to_i; treat it as missing instead of raising a 500.

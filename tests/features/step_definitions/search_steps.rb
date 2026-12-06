@@ -53,6 +53,21 @@ When("I go to the {string} page of search results") do |direction|
   within('nav[aria-label="Search result pages"]') { click_link direction }
 end
 
+When("I use the next faculty arrow") do
+  expect(page).to have_css("body[data-faculty-pagination-ready]")
+  page.execute_script(<<~JS)
+    window.paperTableBefore = document.querySelector('[data-testid="paper-results"]')
+  JS
+  within('nav[aria-label="Matching faculty pages"]') { click_link "Next faculty page" }
+end
+
+Then("I should see the second faculty page with the same paper table") do
+  expect(page).to have_css('#faculty-in-papers[data-faculty-page="2"] [data-testid="faculty-result"]', count: 1)
+  expect(page.evaluate_script(<<~JS)).to be(true)
+    document.querySelector('[data-testid="paper-results"]') === window.paperTableBefore
+  JS
+end
+
 When("I sort the search results by {string}") do |sort|
   select sort, from: "Sort by"
   click_button "Sort", exact: true
@@ -118,6 +133,17 @@ Then("I should see {string} from {string} in the faculty matches") do |name, uni
     expect(page).to have_link(name)
     expect(page).to have_text(university)
   end
+end
+
+Then("I should see {string} with {string} in the matching faculty") do |name, title|
+  within(find('#faculty-in-papers [data-testid="faculty-result"]', text: name)) do
+    expect(page).to have_link(name)
+    expect(page).to have_link(title)
+  end
+end
+
+When("I follow {string} in the matching faculty") do |label|
+  within("#faculty-in-papers") { click_link label }
 end
 
 Then("I should see {string}") do |text|

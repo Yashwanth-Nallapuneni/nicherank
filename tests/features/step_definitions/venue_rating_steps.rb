@@ -27,15 +27,14 @@ end
 
 When("I choose the venue rating {string}") do |label|
   select label, from: "Venue rating"
-  click_button "Update rankings"
+  click_button(has_button?("Apply filters", wait: 0) ? "Apply filters" : "Update rankings")
 end
 
 When("I sort the rated papers and browse their professor") do
   select "Year (newest first)", from: "Sort by"
   click_button "Sort"
   expect(page).to have_select("Venue rating", selected: "ICORE 2026 · A*")
-  click_button "Show faculty"
-  click_link "View papers"
+  within("#faculty-in-papers") { click_link professors.values.first.name }
 end
 
 When("I open the saved version of these rated rankings") do
