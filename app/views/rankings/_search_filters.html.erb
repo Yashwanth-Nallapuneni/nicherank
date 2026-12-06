@@ -26,7 +26,7 @@
   <% if @search_school %>
     <%= link_to "Clear school", root_path(search_navigation_params.except(:search_school, :topic_faculty_page)), class: "reset" %>
   <% end %>
-  <% if @filters.venue_rating || @filters.years_filtered? %>
+  <% if @filters.venue_rating || @filters.search_years %>
     <%= link_to "Reset filters", root_path(search_navigation_params.except(:search_school, :venue_rating, :topic_faculty_page, :from, :to)), class: "reset" %>
   <% end %>
 </div>
