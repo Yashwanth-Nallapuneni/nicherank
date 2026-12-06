@@ -32,7 +32,7 @@
         <%= render "professors/search_result", professor: match.professor, related: match, matching_papers: [match.shared_paper].compact,
                    profile_path: professor_path(match.professor, card_state), school_path:, author_params: card_state %>
       <% else %>
-        <%= render "professors/search_result", professor: match.professor, topic: match.topic, matching_papers: match.papers,
+        <%= render "professors/search_result", professor: match.professor, topic_papers: match.topic_papers, matching_papers: match.papers,
                    profile_path: professor_path(match.professor, card_state), school_path:, author_params: card_state %>
       <% end %>
     <% end %>

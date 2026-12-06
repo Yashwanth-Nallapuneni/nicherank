@@ -48,7 +48,8 @@ Feature: Find professors working on a research topic
     Given professor research profiles are up to date
     When I search for "teaching robots by showing them"
     And I open the matching faculty at "Northbridge University"
-    And I open "Alice Researcher" from the matching faculty
+    Then I should see "2 matching papers · latest 2024"
+    When I open "Alice Researcher" from the matching faculty
     Then I should see "Papers on “teaching robots by showing them”"
     And I should see "2 matching papers · latest 2024"
     And I should not see "Recent publications"
