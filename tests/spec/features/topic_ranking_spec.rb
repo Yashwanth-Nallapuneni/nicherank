@@ -95,6 +95,27 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="topic-universities"]')
   end
 
+  it "uses the chosen years for topic matches, faculty evidence, and the professor's topic papers" do
+    paper_by(alice, "Recent methods for imitation learning", concept_vector(0)).update!(year: 2025)
+    search(topic_query)
+    expect(page).to have_link("Imitation learning from human video")
+    select "2025", from: "From year"
+    select "2025", from: "To year"
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    allow(SemanticIndex).to receive(:nearest).and_call_original
+    click_button "Apply filters"
+    expect(page).to have_no_link("Imitation learning from human video")
+    click_link "View matching faculty"
+    within("#faculty-in-papers") do
+      expect(page).to have_text("1 matching paper · latest 2025")
+      expect(page).to have_link("Recent methods for imitation learning")
+    end
+    expect(SemanticIndex).to have_received(:nearest).once
+    within("#faculty-in-papers") { click_link alice.name }
+    expect(page).to have_link("Recent methods for imitation learning")
+    expect(page).to have_no_link("Imitation learning from human video")
+  end
+
   it "lists a professor's papers on the topic, best match first, with match percentages" do
     reranker_scores("Imitation learning from human video" => 0.9, "Query optimization for column stores" => 0.8)
     search(topic_query)

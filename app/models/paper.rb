@@ -57,6 +57,11 @@ class Paper < ApplicationRecord
     where(selection == "unrated" ? "NOT #{condition}" : condition)
   end
 
+  def self.for_search(venue_rating:, years:)
+    scope = with_venue_rating(venue_rating)
+    years ? scope.where(year: years) : scope
+  end
+
   def listed_venue_ratings
     venue_ratings.select do |rating|
       rating.applies_to?(paper_type)
@@ -79,8 +84,8 @@ class Paper < ApplicationRecord
   end
 
   # One page (SEARCH_LIMIT papers) of matches, best first, with authors loaded.
-  def self.search(query, page: 1, sort: "relevance", venue_rating: nil)
-    matching(query).with_venue_rating(venue_rating).for_listing
+  def self.search(query, page: 1, sort: "relevance", venue_rating: nil, years: nil)
+    matching(query).for_search(venue_rating:, years:).for_listing
       .order(keyword_order(query, sort))
       .limit(SEARCH_LIMIT)
       .offset((page - 1) * SEARCH_LIMIT)
@@ -93,15 +98,15 @@ class Paper < ApplicationRecord
   # cheap id lookup (ranked_page). Results match `search` page for page.
   KEYWORD_CACHE_FOR = 10.minutes
 
-  def self.keyword_ids(query, sort: "relevance", venue_rating: nil)
+  def self.keyword_ids(query, sort: "relevance", venue_rating: nil, years: nil)
     venue_rating = VenueRating.normalize(venue_rating)
-    Rails.cache.fetch(["keyword-ids", query, sort, venue_rating], expires_in: KEYWORD_CACHE_FOR) do
-      keyword_candidates(query, sort: sort, venue_rating: venue_rating, limit: COUNT_CAP + 1)
+    Rails.cache.fetch(["keyword-ids", query, sort, venue_rating, years], expires_in: KEYWORD_CACHE_FOR) do
+      keyword_candidates(query, sort:, venue_rating:, years:, limit: COUNT_CAP + 1)
     end
   end
 
-  def self.keyword_candidates(query, sort:, venue_rating:, limit:)
-    matches = matching(query).with_venue_rating(venue_rating)
+  def self.keyword_candidates(query, sort:, venue_rating:, years:, limit:)
+    matches = matching(query).for_search(venue_rating:, years:)
     # Keep serving from papers while the table or the reader's SELECT grant is pending.
     if connection.select_value("SELECT has_table_privilege(to_regclass('public.paper_keyword_search'), 'SELECT')")
       matches = matches.from("public.paper_keyword_search AS papers")
@@ -116,21 +121,21 @@ class Paper < ApplicationRecord
   # Paper ids closest in meaning to the query, nearest first (cosine distance on Voyage embeddings).
   # Unfiltered searches use the HNSW index (SemanticIndex); with a rating filter, eligible papers are compared
   # exactly rather than dropping matches after an approximate global search.
-  def self.semantic_ids(query, venue_rating: nil)
-    vector = query_vector(query)
-    return SemanticIndex.nearest(vector, limit: SEMANTIC_LIMIT).map(&:first) unless VenueRating.normalize(venue_rating)
+  def self.semantic_ids(query, venue_rating: nil, years: nil)
+    if years
+      return SemanticIndex.dated_candidates(query, years:, venue_rating:).first(SEMANTIC_LIMIT).map(&:first)
+    end
 
-    distance = sanitize_sql_array(["paper_embeddings.embedding <=> ?::vector", vector])
-    with_venue_rating(venue_rating)
-      .joins("JOIN paper_embeddings ON paper_embeddings.paper_id = papers.id")
-      .order(Arel.sql("(#{distance}) + 0, papers.id")).limit(SEMANTIC_LIMIT).pluck(:id)
+    rating = VenueRating.normalize(venue_rating)
+    SemanticIndex.nearest(query_vector(query), limit: SEMANTIC_LIMIT,
+                          scope: with_venue_rating(rating), exact: rating.present?).map(&:first)
   end
 
   # Keyword and semantic rankings merged with Reciprocal Rank Fusion: score = sum of 1 / (RRF_K + rank).
-  def self.hybrid_ids(query, venue_rating: nil)
+  def self.hybrid_ids(query, venue_rating: nil, years: nil)
     # If meaning search fails, the keyword fallback ranks its own results.
-    semantic = semantic_ids(query, venue_rating: venue_rating)
-    keyword = keyword_candidates(query, sort: "relevance", venue_rating: venue_rating, limit: SEMANTIC_LIMIT)
+    semantic = semantic_ids(query, venue_rating:, years:)
+    keyword = keyword_candidates(query, sort: "relevance", venue_rating:, years:, limit: SEMANTIC_LIMIT)
     scores = Hash.new(0.0)
     [keyword, semantic].each do |ids|
       ids.each_with_index { |id, i| scores[id] += 1.0 / (RRF_K + i + 1) }
@@ -140,10 +145,10 @@ class Paper < ApplicationRecord
 
   # Sorting and paging only change how this ranked set is displayed. Keep the
   # original text in the key because it also drives the PostgreSQL keyword search.
-  def self.hybrid_versions(query, venue_rating: nil)
+  def self.hybrid_versions(query, venue_rating: nil, years: nil)
     rating = VenueRating.normalize(venue_rating)
-    Rails.cache.fetch(["hybrid-versions", VoyageClient::MODEL, query, rating], expires_in: HYBRID_CACHE_FOR) do
-      collapse_versions(hybrid_ids(query, venue_rating: rating))
+    Rails.cache.fetch(["hybrid-versions", VoyageClient::MODEL, query, rating, years], expires_in: HYBRID_CACHE_FOR) do
+      collapse_versions(hybrid_ids(query, venue_rating: rating, years:))
     end
   end
 

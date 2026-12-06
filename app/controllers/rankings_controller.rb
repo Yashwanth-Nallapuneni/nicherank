@@ -45,7 +45,7 @@ class RankingsController < ApplicationController
   def keyword_search
     @other_versions = {}
     # At most COUNT_CAP + 1 ids, so broad queries stay bounded and show "1000+".
-    ids = Paper.keyword_ids(@query, sort: @sort, venue_rating: @filters.venue_rating)
+    ids = Paper.keyword_ids(@query, sort: @sort, **paper_filters)
     # Keyword ids are already in the requested display order.
     load_matches(ids.first(Paper::COUNT_CAP), sort: "relevance", capped: ids.size > Paper::COUNT_CAP)
   end
@@ -70,7 +70,7 @@ class RankingsController < ApplicationController
   end
 
   def hybrid_search
-    versions = Paper.hybrid_versions(@query, venue_rating: @filters.venue_rating)
+    versions = Paper.hybrid_versions(@query, **paper_filters)
     @other_versions = versions.hidden
     load_matches(versions.ids, sort: @sort)
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
@@ -82,6 +82,8 @@ class RankingsController < ApplicationController
               end
     keyword_search
   end
+
+  def paper_filters = { venue_rating: @filters.venue_rating, years: @filters.search_years }
 
   def load_matches(ids, sort:, capped: false)
     matches = PaperSearchMatches.new(ids, school_id: integer_param(:search_school))

@@ -34,6 +34,7 @@ Feature: Search papers by topic
   @story_13
   Scenario: A paper stored as a preprint and a published version appears once
     Given "Imitation learning from human video" is also stored as a 2023 preprint
+    And I am viewing worldwide rankings for all areas from 2023 through 2024
     And the embedding service places "teaching robots by showing them" at concept 0
     When I search for "teaching robots by showing them"
     Then "Imitation learning from human video" should appear once in the results
