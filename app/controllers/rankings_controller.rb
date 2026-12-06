@@ -1,6 +1,7 @@
 class RankingsController < ApplicationController
   MAX_QUERY = 300 # characters; longer searches are cut so each new query stays a small Voyage call
   FACULTY_MATCH_LIMIT = 5
+  SCHOOLS_PER_PAGE = 10
   TOPIC_FACULTY = 30 # professors ranked by topic score for the faculty cards (10 pages of 3)
 
   before_action :set_view_state, only: %i[index faculty]
@@ -81,9 +82,20 @@ class RankingsController < ApplicationController
   # Browse schools for a topic and rank individual faculty after a school is selected.
   def topic_rankings
     topic = TopicSearch.new(@query, @filters)
-    return topic.professors(limit: TOPIC_FACULTY, university_id: @search_school.id).presence if @search_school
+    @topic_school_page = [integer_param(:topic_school_page), 1].max
+    if @search_school
+      ranked = topic.professors(limit: TOPIC_FACULTY, university_id: @search_school.id).presence
+      @back_to_topic_schools = ranked.present? || integer_param(:topic_school_page).positive?
+      return ranked
+    end
 
-    @universities = topic.universities
+    schools = topic.universities
+    @search_schools = (@search_schools | schools.map(&:university)).sort_by { |school| [school.name, school.id] }
+    @topic_school_count = schools.size
+    @topic_school_pages = [schools.size.fdiv(SCHOOLS_PER_PAGE).ceil, 1].max
+    @topic_school_page = @topic_school_page.clamp(1, @topic_school_pages)
+    @topic_school_offset = (@topic_school_page - 1) * SCHOOLS_PER_PAGE
+    @universities = schools.slice(@topic_school_offset, SCHOOLS_PER_PAGE)
     nil
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Topic ranking unavailable, listing faculty by matching papers: #{e.class}: #{e.message}")

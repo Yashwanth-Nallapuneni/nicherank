@@ -24,6 +24,9 @@ Feature: Find professors working on a research topic
     When I search for "teaching robots by showing them"
     And I open the matching faculty at "Southfield University"
     Then "Bob Newcomer" should be the top professor for the topic
+    When I follow "Back to schools"
+    Then I should see "Schools by matching faculty"
+    And I should see "Showing 1–2 of 2 matching schools"
 
   @story_14
   Scenario: A search unrelated to research lists faculty from the matching papers instead
