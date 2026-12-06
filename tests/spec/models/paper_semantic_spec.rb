@@ -19,6 +19,39 @@ RSpec.describe Paper, "semantic and hybrid search" do
     expect(Paper.semantic_ids("teaching robots by showing them")).to eq([robots.id, near_robots.id, databases.id])
   end
 
+  it "uses the compact index only when enabled and returns scoped full-precision distances" do
+    query = Paper.query_vector("teaching robots by showing them")
+    scope = Paper.where(year: 2023..2024)
+    expected = SemanticIndex.nearest(query, limit: 2, scope:)
+    sql = Rails.root.join("db/semantic_search_compact_index.sql").read.sub("CONCURRENTLY ", "")
+    PaperEmbedding.connection.execute(sql)
+
+    allow(ENV).to receive(:[]).and_call_original
+    allow(ENV).to receive(:[]).with("SEMANTIC_COMPACT_INDEX").and_return(nil)
+    allow(SemanticIndex).to receive(:compact_nearest).and_call_original
+    expect(SemanticIndex).to be_compact_index_ready
+    expect(SemanticIndex.nearest(query, limit: 2, scope:)).to eq(expected)
+    expect(SemanticIndex).not_to have_received(:compact_nearest)
+
+    allow(ENV).to receive(:[]).with("SEMANTIC_COMPACT_INDEX").and_return("1")
+    expect(SemanticIndex.nearest(query, limit: 2, scope:)).to eq(expected)
+    expect(SemanticIndex).to have_received(:compact_nearest).once
+    expect(expected.map(&:first)).to eq([near_robots.id, databases.id])
+  end
+
+  it "keeps the legacy search when the enabled compact index name has a different definition" do
+    allow(ENV).to receive(:[]).and_call_original
+    allow(ENV).to receive(:[]).with("SEMANTIC_COMPACT_INDEX").and_return("1")
+    PaperEmbedding.connection.execute(<<~SQL)
+      CREATE INDEX index_paper_embeddings_on_half_embedding
+      ON public.paper_embeddings USING hnsw ((embedding::halfvec(512)) halfvec_l2_ops)
+    SQL
+
+    expect(SemanticIndex).not_to be_compact_index_ready
+    expect(SemanticIndex).not_to receive(:compact_nearest)
+    expect(Paper.semantic_ids("teaching robots by showing them")).to eq([robots.id, near_robots.id, databases.id])
+  end
+
   it "skips papers that have no embedding yet" do
     unembedded = paper("Teaching robots by showing them")
     expect(Paper.semantic_ids("teaching robots by showing them")).not_to include(unembedded.id)
