@@ -28,4 +28,9 @@ class VenueRankingBuildTest < Minitest::Test
     rows = [mapping('X', 'article', 'era2010', '10', 'B'), mapping('X', 'conference-paper', 'icore2026', '1', 'A*')]
     assert_raises(RuntimeError) { B.build(rows, LISTS) }
   end
+
+  def test_rejects_source_and_kind_mismatch
+    error = assert_raises(RuntimeError) { B.build([mapping('C', 'article', 'icore2026', '1', 'A*')], LISTS) }
+    assert_includes error.message, 'kind journal is invalid for icore2026'
+  end
 end

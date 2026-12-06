@@ -10,6 +10,7 @@ module NicheRank
   module VenueRankingBuild
     HEADERS = %w[venue kind source source_id ranking match_method notes].freeze
     KIND = { 'conference-paper' => 'conference', 'article' => 'journal' }.freeze
+    SOURCE_KINDS = { 'icore2026' => 'conference', 'era2010' => 'journal', 'scimago2025' => 'journal' }.freeze
     LISTS = { 'icore2026' => ['icore2026.csv', 'core_id'], 'era2010' => ['era2010_journals.csv', 'core_id'],
           'scimago2025' => ['scimago_cs_q1.csv', 'sourceid'] }.freeze
 ALLOWED = { 'icore2026' => TIERS, 'era2010' => TIERS, 'scimago2025' => ['Q1'].freeze }.freeze
@@ -30,6 +31,7 @@ ALLOWED = { 'icore2026' => TIERS, 'era2010' => TIERS, 'scimago2025' => ['Q1'].fr
       rows.group_by { |r| [r['venue'], r['source']] }.each { |k, v| errors << "duplicate #{k.inspect}" if v.size > 1 }
       rows.each do |r|
         errors << "blank venue" if r['venue'].to_s.strip.empty?
+        errors << "#{r['venue']}: kind #{r['kind']} is invalid for #{r['source']}" unless SOURCE_KINDS[r['source']] == r['kind']
         errors << "#{r['venue']}: ranking #{r['ranking'].inspect} is not allowed for #{r['source']}" unless ALLOWED.fetch(r['source'], []).include?(r['ranking'])
         entry = lists.fetch(r['source'], {})[r['source_id']]
         if entry.nil? then errors << "#{r['venue']}: #{r['source']} id #{r['source_id']} not in saved list"
