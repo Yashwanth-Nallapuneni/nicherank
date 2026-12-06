@@ -17,10 +17,10 @@ namespace :embeddings do
     connection = ActiveRecord::Base.connection
     connection.execute(Rails.root.join("db/semantic_search_compact_index.sql").read)
     unless SemanticIndex.compact_index_ready?(connection)
-      abort "The compact search index is invalid. Check for an active build or drop the invalid index concurrently and retry."
+      abort "The compact search index is missing, incomplete, or has an unexpected definition. Inspect it before retrying."
     end
 
-    puts "The compact semantic search index is ready"
+    puts "The compact semantic search index is ready. Set SEMANTIC_COMPACT_INDEX=1 on the app to use it."
   end
 
   desc "Rebuild professor_embeddings (mean of each professor's paper embeddings)"

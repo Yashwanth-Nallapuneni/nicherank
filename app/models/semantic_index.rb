@@ -10,7 +10,9 @@ module SemanticIndex
       PaperEmbedding.connection.execute("SET LOCAL hnsw.iterative_scan = strict_order")
       PaperEmbedding.connection.execute("SET LOCAL hnsw.max_scan_tuples = 60000")
 
-      next compact_nearest(vector, distance, limit:, scope:) if compact_index_ready?
+      if ENV["SEMANTIC_COMPACT_INDEX"] == "1" && compact_index_ready?
+        next compact_nearest(vector, distance, limit:, scope:)
+      end
 
       PaperEmbedding.joins(:paper).merge(scope).order(Arel.sql(distance)).limit(limit)
                     .pluck(:paper_id, Arel.sql(distance))
@@ -20,10 +22,16 @@ module SemanticIndex
   def self.compact_index_ready?(connection = PaperEmbedding.connection)
     connection.select_value(<<~SQL)
       SELECT EXISTS (
-        SELECT 1 FROM pg_index
-        WHERE indexrelid = to_regclass('public.index_paper_embeddings_on_half_embedding')
-          AND indrelid = to_regclass('public.paper_embeddings')
-          AND indisvalid
+        SELECT 1 FROM pg_index AS idx
+        JOIN pg_class AS relation ON relation.oid = idx.indexrelid
+        JOIN pg_am AS method ON method.oid = relation.relam
+        JOIN pg_opclass AS operator_class ON operator_class.oid = idx.indclass[0]
+        WHERE idx.indexrelid = to_regclass('public.index_paper_embeddings_on_half_embedding')
+          AND idx.indrelid = to_regclass('public.paper_embeddings')
+          AND idx.indisvalid AND idx.indisready AND idx.indislive
+          AND idx.indnatts = 1 AND idx.indpred IS NULL
+          AND method.amname = 'hnsw' AND operator_class.opcname = 'halfvec_cosine_ops'
+          AND pg_get_expr(idx.indexprs, idx.indrelid) = '(embedding)::halfvec(512)'
       )
     SQL
   end
