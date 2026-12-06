@@ -1,76 +1,104 @@
-# Semantic search handoff
+# Semantic search and topic ranking handoff
 
-What is live on `main` and Heroku (`nicherank-app`) as of commit 13c90da, and what you need to build semantic ranking on top of it.
+What is live on `main` and Heroku (`nicherank-app`, release v21, commit 8a2734a), how it works, how to keep it running, and where to change it.
 
 ## What it does
 
-The search box has three modes (`RankingsController::MODES`):
-
-| Mode | Label on the site | How papers are ranked |
-|---|---|---|
-| `keyword` | Keyword | Postgres full-text search (`papers.search_vector`, `ts_rank`). Unchanged from Iteration 1. |
-| `semantic` | Meaning (semantic) | The 200 papers whose embeddings are closest to the query's embedding (cosine distance). |
-| `hybrid` | Both (hybrid) | Top 200 keyword hits and top 200 semantic hits merged with Reciprocal Rank Fusion. |
-
-Semantic and hybrid results reuse the normal results table, sort options and pagination.
+1. **One search box, ranked by meaning and keywords.** Every search merges full-text keyword matches with the papers closest in meaning to the query (Voyage embeddings), so papers that describe a topic in different words still show up. There are no modes any more.
+2. **Faculty ranked by topic.** The "Faculty working on this topic" cards above the papers are ordered by how much of each professor's work is about the query, with a per-paper score breakdown. "Universities strongest in this topic" sits under them.
+3. **Profiles.** A professor page opened from a search lists their own papers on the topic, with match percentages and a by-year timeline. Every profile lists 8 professors with similar research.
+4. **Each work listed once.** A preprint and its published version, or journal and conference records of one paper, show as one result ("Also listed as preprint (2023)").
 
 ## How it works
 
-**Offline (once per paper).** Each paper's title and abstract (`PaperEmbedding.text_for`, abstract cut at 6,000 characters) is sent to Voyage AI, model `voyage-4-lite`, 512 dimensions, `input_type: "document"`. The vector is stored in `paper_embeddings`. All 223,694 papers in `nicherank-db` are embedded.
+**Offline (once per paper).** Each paper's title and abstract (`PaperEmbedding.text_for`, abstract cut at 6,000 characters) is embedded by Voyage AI (`voyage-4-lite`, 512 dimensions, `input_type: "document"`) and stored in `paper_embeddings`. Each professor's mean paper embedding is stored in `professor_embeddings`.
 
-**Per search.**
-1. The query is cut to 300 characters and embedded with the same model (`input_type: "query"`). `Paper.query_embedding` caches it in `Rails.cache` for a week, so repeating a search makes no API call. The query is normalized first (`Paper.normalize_query`: NFKC, lowercase, single spaces), so searches that differ only in case or spacing share one embedding and one cache entry. Punctuation and accents are kept.
-2. `Paper.semantic_ids` runs `ORDER BY embedding <=> query_vector LIMIT 200` on `paper_embeddings`. `<=>` is pgvector's cosine distance; the HNSW index makes this a few milliseconds. `hnsw.ef_search` is raised to 400 inside the transaction so all 200 neighbours come back.
-3. Hybrid only: `Paper.hybrid_ids` scores each paper as the sum of `1 / (60 + rank)` over the keyword list and the semantic list, then keeps the top 200. Ranks are used instead of raw scores because `ts_rank` and cosine distance are not on the same scale. A paper ranked high in both lists wins.
-4. `Paper.collapse_versions` lists each work once (see "Duplicate versions" below).
-5. `Paper.ranked_page` loads one page of those ids in ranked order (`array_position`), or in the chosen sort.
+**Paper results (`RankingsController#hybrid_search`).**
+1. The query is cut to 300 characters (`MAX_QUERY`), normalized (`Paper.normalize_query`: NFKC, lowercase, single spaces) and embedded (`Paper.query_embedding`, cached for a week). `Paper.query_vector` rejects a malformed or all-zero vector.
+2. `Paper.semantic_ids`: the 200 nearest papers by cosine distance. Without a venue rating filter it walks the HNSW index (`SemanticIndex`). With one, it compares the eligible papers exactly.
+3. `Paper.hybrid_ids`: the top 200 keyword matches (`paper_keyword_search`) and the 200 nearest papers merged with Reciprocal Rank Fusion (score = sum of 1 / (60 + rank)). Ranks are used because `ts_rank` and cosine distance are on different scales.
+4. `Paper.collapse_versions` keeps one copy per work (see below). `Paper.hybrid_versions` caches the result for 10 minutes. `Paper.ranked_page` loads one page in ranked order or in the chosen sort.
 
-**Failure handling.** If Voyage errors or times out (3 s, no retries on the request path) or the embeddings table can't be read, `RankingsController#meaning_search` logs it and shows keyword results with the notice "Search by meaning is unavailable right now, so these are keyword results."
+**Topic ranking (`TopicSearch` + `TopicRanking`, used by the faculty cards and profiles).**
+1. **On-topic papers.** `SemanticIndex.nearest` returns the 300 nearest papers (`CANDIDATES`) with their distances. Voyage's reranker (`rerank-2.5-lite`, title + abstract cut at 1,500 characters) scores each 0 to 1. Papers below 0.5 (`ON_TOPIC`) are dropped. If even the best is below 0.6 (`GATE`), the query is not about research here (a name, "banana bread") and nothing is ranked. A paper's relevance is its score rescaled so the best paper is 1 and 0.5 is 0.
+2. **Professor score** = sum over their on-topic papers of relevance × recency × venue grade × author role.
+   - Recency: 1 for this year, halving towards 0.5 every 6 years.
+   - Venue grade: the best of `papers.venue_tier` and the `venue_rankings` that apply to the paper type (`VenueRating#applies_to?`, the same rule as the venue filter). A* 1, A or Q1 0.85, B 0.7, C 0.6, unrated 0.7, preprint 0.5.
+   - Role: middle authors 0.6, first and last authors 1.
+   - Copies of one work count once; the authors of every copy get credit, each with their strongest role.
+3. **University score**: the professors' contributions, with a paper shared by colleagues counted once per university.
+4. **Cards** (`PaperSearchMatches#faculty(ranked:)`): the top 30 professors (`RankingsController::TOPIC_FACULTY`), 3 per page. Each card shows the professor's two strongest papers on the topic and an expandable breakdown. The School filter ranks only that school. Professors already shown as name matches are skipped.
+5. **Profiles** (`TopicSearch#papers_by`): the professor's own 100 nearest papers (`PROFESSOR_CANDIDATES`), scored the same way without the gate. They are not shown after a name search (`return_to=faculty_matches`). Similar professors: `ProfessorEmbedding.similar_to`.
+
+Only the venue rating filter applies to search, matching the paper results; the year and area filters apply to the institution rankings only.
+
+## Failure handling
+
+| What fails | What the user sees |
+|---|---|
+| Voyage embeddings (error, 3 s timeout, missing key) or `paper_embeddings` unreadable | Keyword results with "Search by meaning is unavailable right now, so these are keyword results." Faculty cards fall back to faculty from the matching papers. For 30 s after a failure (`Paper::VOYAGE_PAUSE`) searches skip Voyage instead of waiting on it. |
+| More than 20 new searches per minute from one IP (`VoyageQuota`) | Keyword results with a notice. Repeated searches are cached and don't count. |
+| Reranker only | Topic scores use cosine similarity instead: papers within 0.2 of the nearest are on topic (`FALLBACK_SPAN`), none if the nearest is farther than 0.45 (`FALLBACK_GATE`). Cached for 5 minutes only, so reranked results return when Voyage does. |
+| `professor_embeddings` unreadable | The profile loads without the similar professors section. |
+| Voyage fails on a profile | The profile loads with "papers on your topic are hidden". |
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `app/models/voyage_client.rb` | HTTP client for the Voyage embeddings API. Retries 429/5xx and network errors when `retries:` is given. |
-| `app/models/paper_embedding.rb` | Model for `paper_embeddings`; `text_for` defines the exact embedded text. Changing it means re-embedding every paper. |
-| `app/models/paper.rb` | `semantic_ids`, `hybrid_ids`, `ranked_page`, `query_embedding` (constants `SEMANTIC_LIMIT = 200`, `RRF_K = 60`). |
-| `app/controllers/rankings_controller.rb` | Mode selection, `MAX_QUERY`, keyword fallback. |
+| `app/models/voyage_client.rb` | Voyage embeddings and rerank API client. Retries 429/5xx and network errors when `retries:` is given. |
+| `app/models/voyage_quota.rb` | Per-IP cap on new Voyage searches. |
+| `app/models/paper_embedding.rb` | `paper_embeddings`; `text_for` defines the embedded text (changing it means re-embedding every paper). |
+| `app/models/paper.rb` | `query_embedding`, `query_vector`, `semantic_ids`, `hybrid_ids`, `hybrid_versions`, `collapse_versions`, `ranked_page`. |
+| `app/models/semantic_index.rb` | Nearest papers with distances inside a scope (HNSW, `ef_search` 400, iterative scan). |
+| `app/models/topic_search.rb` | One topic search: nearest papers, reranking, cutoff, gate, duplicate copies, caching, reranker fallback. |
+| `app/models/topic_ranking.rb` | Professor and university scores and the per-paper breakdown. All weights are here (`Params`, `TIERS`). |
+| `app/models/paper_search_matches.rb` | Faculty cards: ranked by topic, or from the matching papers. |
+| `app/models/professor_embedding.rb` | `rebuild`, `similar_to`, and `nearest` for the `/faculty` page. |
+| `app/controllers/rankings_controller.rb` | `hybrid_search`, keyword fallback, `topic_faculty`. |
+| `app/controllers/professors_controller.rb` | Topic papers and similar professors on profiles. |
+| `app/views/professors/_search_result.html.erb` | Faculty card, including the score breakdown. |
+| `app/views/rankings/_topic_universities.html.erb` | Universities by topic. |
 | `db/semantic_search.sql` | Creates `paper_embeddings` (HNSW index) and `professor_embeddings`. Additive and safe to re-run. |
-| `lib/tasks/embeddings.rake` | `create_table`, `status`, `backfill`. |
+| `lib/tasks/embeddings.rake` | `create_table`, `status`, `backfill` (then rebuilds professors), `professors`. |
+| `lib/tasks/semantic.rake` | `semantic:eval`, the quality benchmark (`tests/eval/topics.yml`, `tests/eval/papers.yml`). |
 
 ## Database
 
-Table in `nicherank-db` (additive, no existing table changed):
+Two additive tables in `nicherank-db`; no existing table was changed.
 
 ```sql
-paper_embeddings (
-  paper_id    bigint PRIMARY KEY REFERENCES papers(id) ON DELETE CASCADE,
-  embedding   vector(512) NOT NULL,
-  model       text NOT NULL,
-  embedded_at timestamptz NOT NULL DEFAULT now()
-)
--- index: hnsw (embedding vector_cosine_ops)
+paper_embeddings (paper_id bigint PRIMARY KEY REFERENCES papers ON DELETE CASCADE,
+                  embedding vector(512) NOT NULL, model text NOT NULL, embedded_at timestamptz)
+-- index: hnsw (embedding vector_cosine_ops), about 1.2 GB with the table
+professor_embeddings (professor_id bigint PRIMARY KEY REFERENCES professors ON DELETE CASCADE,
+                      embedding vector(512) NOT NULL, papers integer NOT NULL, computed_at timestamptz)
 ```
 
-About 1.2 GB with the index. Rails reads the vector column as a string (`"[x,y,...]"`), so the "unknown OID" warning in logs is expected.
+Rails reads vector columns as strings, so the "unknown OID" warning in logs is expected.
 
-## Keeping embeddings current
+## Keeping it current
 
-New papers are invisible to semantic search until they are embedded. After any data load, run against the real database:
+New papers are invisible to meaning search and topic ranking until embedded. After any data load or cleanup, run against the real database:
 
 ```sh
 export DATABASE_URL="$(heroku config:get DATABASE_URL -a nicherank-db)"
 export VOYAGE_API_KEY="$(heroku config:get VOYAGE_API_KEY -a nicherank-app)"
 bin/rails embeddings:status                  # how many papers are missing
 DRY_RUN=1 bin/rails embeddings:backfill      # token estimate, no API calls
-bin/rails embeddings:backfill                # embeds only missing papers; safe to re-run
+bin/rails embeddings:backfill                # embeds only missing papers, then rebuilds professor_embeddings
+bin/rails embeddings:professors              # rebuild professor_embeddings only (after papers are deleted or reassigned)
 ```
 
-Papers Voyage rejects on their own are skipped and listed, so one bad text can't block the run. To re-embed a paper, delete its row and run the backfill again.
+Papers Voyage rejects are skipped and listed. To re-embed a paper, delete its row and run the backfill again. Do not save either value in a file or in the repo; Heroku can rotate the database password, so fetch it each time. This login can write to the live database: new tables only, and check schema changes with Suhruth and Joon.
 
-Do not save either value in a file or in the repo. Heroku can rotate the database password, so fetch it each time.
+## Tuning and measuring
 
-## Running locally
+`bin/rails semantic:eval` (about 2 minutes, real database and Voyage key) prints, for 79 topics with known experts, whether an expert is in the top 10 and their rank, and for 14 papers described in other words, where meaning and keyword search place them. Current numbers: a known expert in the top 10 for 96% of topics, recall@10 0.80, MRR 0.68; papers in the top 5 for 71% of descriptions (keyword search alone: 7%).
+
+What was tried: summing contributions beat saturating variants (decay, top-k); 500 candidates were not clearly better than 300 and slower. Change one weight at a time and re-run the eval. Bump `TopicSearch::CACHE_VERSION` when `Hit`, `Result` or the ranking rows change shape.
+
+## Running locally and tests
 
 ```sh
 export DATABASE_URL="$(heroku config:get DATABASE_URL -a nicherank-db)"
@@ -78,18 +106,15 @@ export VOYAGE_API_KEY="$(heroku config:get VOYAGE_API_KEY -a nicherank-app)"
 bin/rails server
 ```
 
-This login can write to the live database the site uses. No schema changes without checking with Suhruth and Joon; new tables only.
+Without `VOYAGE_API_KEY`, search falls back to keywords.
 
-Without `VOYAGE_API_KEY`, semantic and hybrid fall back to keyword search.
+No test calls Voyage. `tests/spec/support/embedding_helpers.rb` builds hand-made 512-dim vectors (`concept_vector`, `embed_paper!`) and stubs the query embedding and the reranker (`stub_query_embedding(vectors, rerank_scores)`; unlisted papers keep the embedding order). The test database needs pgvector (README has the setup).
 
-## Tests
-
-No test calls Voyage. `tests/spec/support/embedding_helpers.rb` builds hand-made 512-dim vectors (`concept_vector`, `embed_paper!`) and stubs `Paper.query_embedding` (`stub_query_embedding`). The test database needs pgvector (README has the setup).
-
-- `tests/features/semantic_search.feature` (story 13): a meaning search finds a paper sharing no words with the query, hybrid merges both, fallback when Voyage is down.
-- `tests/spec/features/semantic_search_spec.rb`: the same through Capybara, plus mode kept on sort/back, table-missing fallback, long-query cut.
-- `tests/spec/models/paper_semantic_spec.rb`: ordering, papers with no embedding, `ranked_page`, sorts, hybrid, embedding text.
-- `tests/spec/models/voyage_client_spec.rb`: request shape, retries, errors.
+- `tests/features/find_professors_by_topic.feature` (stories 14, 16): ranked cards, universities, School filter, off-topic fallback, reranker outage, profile topic papers and similar professors.
+- `tests/features/semantic_search.feature` (story 13): meaning matches, fallback when Voyage is down, duplicate versions.
+- `tests/spec/features/topic_ranking_spec.rb`: card order and breakdown, fallback, profile topic papers, timeline, match %, name-search profiles, similar professors and their failure cases.
+- `tests/spec/models/topic_search_spec.rb`, `topic_ranking_spec.rb`: cutoff, gate, duplicates, filters, reranker fallback, cache lifetimes, score factors, venue grades.
+- `tests/spec/models/paper_semantic_spec.rb`, `paper_versions_spec.rb`, `paper_query_embedding_spec.rb`, `paper_query_vector_spec.rb`, `professor_embedding_spec.rb`, `voyage_client_spec.rb`, `voyage_quota_spec.rb`.
 
 ```sh
 RAILS_ENV=test bundle exec rspec
@@ -98,39 +123,17 @@ RAILS_ENV=test bundle exec cucumber
 
 ## Known limits
 
-- Semantic mode always returns 200 papers, even for a nonsense query; there is no relevance cutoff.
-- Hybrid caps keyword matches at 200, so a broad query shows at most 200 results in Both but "1000+" in Keyword.
-- `semantic_ids` searches all papers; it does not apply the year or area filters.
-- `semantic_ids` returns ids only, not distances. Any ranking that needs a relevance score per paper has to select `embedding <=> query_vector` as well.
-- The query cache is `:memory_store` (32 MB) and is lost each time the Eco dyno sleeps.
-- After the fallback the mode switches to Keyword, so the next page or sort stays on keyword.
-- Keyword results still list each stored copy of a work. Version collapsing applies to Meaning and Both only.
-- Some papers have scraped full text or no abstract, which hurts their embedding.
+- **Speed.** A brand-new search takes about 1.5 s on Heroku and can reach several seconds when the database has to read the HNSW index from disk (1.2 GB on the Essential-1 plan). Repeats are cached. A larger database plan is the main fix.
+- **Caches are per dyno.** `:memory_store` (32 MB) is lost whenever the Eco dyno sleeps.
+- **Hybrid cap.** Hybrid takes at most 200 keyword matches, so a broad query shows at most 200 papers.
+- **Weak embeddings.** Some papers have scraped full text or no abstract, which weakens their embeddings.
+- **Merged identities.** A professor with merged OpenAlex identities (several people's papers under one name) can rank for topics outside their field.
 
-## Topic ranking (faculty cards and universities)
+## Duplicate versions
 
-Every search also ranks faculty by how much of their work is about the query (`TopicSearch` + `TopicRanking`). The ranking orders the "Faculty working on this topic" cards (`PaperSearchMatches#faculty(ranked:)`) and fills "Universities strongest in this topic".
+`Paper.collapse_versions(ids)` runs on the ranked ids before pagination and on the topic search candidates. Two papers are versions of one work when all of these hold:
+- the same title, ignoring case, accents and punctuation (`Paper.version_key`), with at least 4 words;
+- at least one shared roster author;
+- years at most 3 apart (`VERSION_MAX_YEAR_GAP`).
 
-- **On-topic papers.** The 300 nearest papers (`SemanticIndex`, HNSW with iterative scan) are rescored by Voyage's reranker (`rerank-2.5-lite`). Papers below 0.5 (`ON_TOPIC`) are dropped. If even the best is below 0.6 (`GATE`), the query is not about any research here (a name, "banana bread") and the cards fall back to faculty from the matching papers.
-- **Professor score** = sum over their on-topic papers of relevance x recency x venue grade x author role. Recency is 1 this year, halving towards 0.5 every 6 years. Venue grade is the best of `papers.venue_tier` and the `venue_rankings` that apply to the paper type (A* 1, A or Q1 0.85, B 0.7, C 0.6, unrated 0.7, preprint 0.5). Middle authors count 0.6. Copies of one work count once, and authors of every copy get credit.
-- **Cards.** Top 30 professors, 3 per page, each showing their two strongest papers and an expandable per-paper breakdown. The School filter ranks only that school; professors already shown as name matches are skipped.
-- **Profiles** opened from a search list the professor's own papers on the topic (their 100 nearest, scored the same way) with a by-year timeline. Every profile shows 8 professors with similar research (`professor_embeddings`, rebuilt by `rake embeddings:professors` and after every backfill).
-- **Failures.** Voyage or the embeddings table down: the cards use the matching papers as before. Reranker down: scores use cosine similarity (within 0.2 of the nearest paper, none if the nearest is farther than 0.45), cached 5 minutes.
-- **Caching.** Per normalized query and venue rating, for a day. Only the venue rating filter applies, like the paper results.
-- **Quality.** `bin/rails semantic:eval` (79 topics with known experts, 14 described papers): a known expert in the top 10 for 96% of topics, recall@10 0.81, MRR 0.67.
-
-## Duplicate versions (added on `feature/semantic-search-improvements`)
-
-Some works are stored more than once: a preprint and its published version, or journal and conference records of one paper (common for SIGPLAN papers). Their embeddings are nearly identical, so before this change both copies appeared next to each other in Meaning and Both results.
-
-`Paper.collapse_versions(ids)` runs on the ranked ids before pagination. Two papers are versions of one work when all of these hold:
-- the same title, ignoring case, accents and punctuation (`Paper.version_key`), with at least 4 words. Shorter titles such as "Graph Neural Networks" are too generic to match on.
-- at least one shared roster author.
-- years at most 3 apart (`VERSION_MAX_YEAR_GAP`). Preprints often come a few years earlier.
-
-One copy per work is kept, preferring article or conference paper, then book chapter, then preprint, then the higher-ranked copy. It takes the best rank any copy had. Below the title, the results table says what was left out, for example "Also listed as preprint (2023)". The result count counts works, not copies.
-
-Checked on real data: 12 topics in Meaning and Both mode hid 86 copies, about 10% of "type systems" results. Every merged pair was reviewed and was a real duplicate. The extra cost is two small queries on at most 200 ids.
-
-Tests: `tests/spec/models/paper_versions_spec.rb` (9), `tests/spec/features/semantic_search_versions_spec.rb` (4), and one scenario in `tests/features/semantic_search.feature`.
-
+One copy is kept, preferring article or conference paper, then book chapter, then preprint, then the higher-ranked copy. `copies` lists every id of each kept work so topic ranking can credit all their authors. Keyword-only fallback results still list each stored copy.
