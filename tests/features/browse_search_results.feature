@@ -40,6 +40,18 @@ Feature: Browse paper search results
     When I follow "Rankings"
     Then my research area, year and location filters should be unchanged
 
+  Scenario: Limit matching papers to the selected publication years
+    Given the following qualifying papers are stored:
+      | title             | professor        | year | venue   |
+      | Robotics methods  | Alice Researcher | 2023 | NeurIPS |
+      | Robotics advances | Alice Researcher | 2024 | NeurIPS |
+    And I am viewing worldwide rankings for all areas from 2024 through 2024
+    When I search for "robotics"
+    Then I should see exactly one result for "Robotics advances"
+    And I should not see "Robotics methods" in the search results
+    When I follow "Reset filters"
+    Then I should see "Robotics methods"
+
   # Story 13: Sort matching papers to find newer or older research.
   @story_13
   Scenario: Change the publication-year sort order

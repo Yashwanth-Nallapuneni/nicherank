@@ -102,11 +102,11 @@ RSpec.describe TopicSearch do
     expect(described_class.new(query, filters).papers_by(bob)).to eq([[near_robots, 0.9], [databases, 0.89]])
   end
 
-  it "skips papers without an embedding and, like the paper results, ignores the year and area filters" do
+  it "respects the years, skips papers without an embedding, and leaves research areas to rankings" do
     unembedded = Paper.create!(openalex_id: "W969999", title: query, year: 2022, paper_type: "article")
-    old = paper("Robot arms in 2016", 0, year: 2016)
     ids = described_class.new(query, RankingFilters.new(from: 2022, to: 2024, areas: [VenueArea.areas.first])).paper_ids
-    expect(ids).to include(old.id, robots.id)
+    expect(ids).to eq([near_robots.id, databases.id])
+    expect(described_class.new(query, filters).paper_ids).to include(robots.id)
     expect(ids).not_to include(unembedded.id)
   end
 

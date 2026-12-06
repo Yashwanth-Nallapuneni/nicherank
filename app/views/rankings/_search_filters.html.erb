@@ -1,4 +1,4 @@
-<% @filters.to_params.except(:venue_rating).each do |name, value| %>
+<% @filters.to_params.except(:venue_rating, :from, :to).each do |name, value| %>
   <% Array(value).each do |entry| %>
     <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, entry, id: nil) %>
   <% end %>
@@ -11,6 +11,14 @@
     </div>
   <% end %>
   <div>
+    <%= label_tag :from, "From year" %>
+    <%= select_tag :from, options_for_select(RankingFilters.year_options, @filters.from) %>
+  </div>
+  <div>
+    <%= label_tag :to, "To year" %>
+    <%= select_tag :to, options_for_select(RankingFilters.year_options, @filters.to) %>
+  </div>
+  <div>
     <%= label_tag :venue_rating, "Venue rating" %>
     <%= select_tag :venue_rating, options_for_select(VenueRating::OPTIONS.map { |value, label| [label, value] }, @filters.venue_rating.to_s) %>
   </div>
@@ -18,7 +26,7 @@
   <% if @search_school %>
     <%= link_to "Clear school", root_path(search_navigation_params.except(:search_school, :topic_faculty_page)), class: "reset" %>
   <% end %>
-  <% if @filters.venue_rating %>
-    <%= link_to "Reset filters", root_path(search_navigation_params.except(:search_school, :venue_rating, :topic_faculty_page)), class: "reset" %>
+  <% if @filters.venue_rating || @filters.years_filtered? %>
+    <%= link_to "Reset filters", root_path(search_navigation_params.except(:search_school, :venue_rating, :topic_faculty_page, :from, :to)), class: "reset" %>
   <% end %>
 </div>

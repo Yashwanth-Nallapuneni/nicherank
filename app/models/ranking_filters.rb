@@ -28,6 +28,12 @@ class RankingFilters
 
   def years = from..to
 
+  def years_filtered? = years != (FIRST_YEAR..Date.current.year)
+
+  def search_years
+    years if years_filtered?
+  end
+
   def to_params
     { all_areas: ("1" if all_areas?), areas: (areas unless all_areas?), from:, to:, location:, institution_sort:, venue_rating: }.compact
   end

@@ -52,8 +52,7 @@ class TopicSearch
 
   def universities(limit: 10) = cached("universities", limit) { ranking.universities(limit:) }
 
-  # The papers this search may return. Like the paper results, only the venue rating filter applies.
-  def scope = Paper.with_venue_rating(@filters.venue_rating)
+  def scope = Paper.for_search(venue_rating: @filters.venue_rating, years: @filters.search_years)
 
   private
 
@@ -66,7 +65,7 @@ class TopicSearch
   # Keyed on the query and only the filters that change results (not, say, the institution sort order).
   # Fallback results expire quickly; everything derived from them does too.
   def cached(*parts)
-    key = ["topic-search", CACHE_VERSION, @text, VenueRating.normalize(@filters.venue_rating), *parts]
+    key = ["topic-search", CACHE_VERSION, @text, VenueRating.normalize(@filters.venue_rating), @filters.search_years, *parts]
     value = Rails.cache.read(key)
     return value unless value.nil?
 
