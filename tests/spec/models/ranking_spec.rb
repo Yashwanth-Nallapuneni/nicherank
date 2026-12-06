@@ -137,6 +137,14 @@ RSpec.describe Ranking do
       expect(candidate).not_to receive(:live_scores)
       expect(scores(candidate)).to eq("Northbridge University" => 1.0)
     end
+
+    it "uses live scores when the summary is present without data after a schema-only restore" do
+      paper(alice)
+      refresh_credits
+      Paper.connection.execute("REFRESH MATERIALIZED VIEW public.university_ranking_credits WITH NO DATA")
+
+      expect(scores).to eq("Northbridge University" => 1.0)
+    end
   end
 
   context "with a cache" do

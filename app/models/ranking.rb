@@ -73,8 +73,11 @@ class Ranking
   def precomputed_scores
     connection = Paper.connection
     return unless connection.select_value(<<~SQL)
-      SELECT has_table_privilege(to_regclass('public.university_ranking_invalidations'), 'SELECT')
-         AND has_table_privilege(to_regclass('public.university_ranking_credits'), 'SELECT')
+      SELECT relispopulated
+         AND has_table_privilege(oid, 'SELECT')
+         AND has_table_privilege(to_regclass('public.university_ranking_invalidations'), 'SELECT')
+      FROM pg_catalog.pg_class
+      WHERE oid = to_regclass('public.university_ranking_credits') AND relkind = 'm'
     SQL
 
     totals = papers.from("public.university_ranking_credits AS papers").group("papers.university_id")
