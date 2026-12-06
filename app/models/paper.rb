@@ -99,8 +99,8 @@ class Paper < ApplicationRecord
 
   def self.keyword_candidates(query, sort:, venue_rating:, limit:)
     matches = matching(query).with_venue_rating(venue_rating)
-    # Older databases can serve searches while the additive SQL installer is pending.
-    if connection.data_source_exists?("public.paper_keyword_search")
+    # Keep serving from papers while the table or the reader's SELECT grant is pending.
+    if connection.select_value("SELECT has_table_privilege(to_regclass('public.paper_keyword_search'), 'SELECT')")
       matches = matches.from("public.paper_keyword_search AS papers")
     end
     matches.order(keyword_order(query, sort)).limit(limit).pluck(:id)

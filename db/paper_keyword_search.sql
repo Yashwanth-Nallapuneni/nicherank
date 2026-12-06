@@ -1,4 +1,4 @@
--- Install with bin/rails keyword_search:install or psql --single-transaction -v ON_ERROR_STOP=1.
+-- The data owner can install with bin/rails keyword_search:install or psql --single-transaction -v ON_ERROR_STOP=1.
 -- Hold paper writes until the backfill, index, and trigger are ready in the same transaction.
 LOCK TABLE public.papers IN SHARE ROW EXCLUSIVE MODE;
 
@@ -10,9 +10,14 @@ CREATE TABLE IF NOT EXISTS public.paper_keyword_search (
   search_vector tsvector NOT NULL
 );
 
+-- Writers of papers need no direct write access to the search table.
 CREATE OR REPLACE FUNCTION public.sync_paper_keyword_search() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
+  IF TG_RELID <> 'public.papers'::regclass THEN
+    RAISE EXCEPTION 'sync_paper_keyword_search requires public.papers';
+  END IF;
+
   INSERT INTO public.paper_keyword_search (id, year, venue, paper_type, search_vector)
   VALUES (NEW.id, NEW.year, NEW.venue, NEW.paper_type, NEW.search_vector)
   ON CONFLICT (id) DO UPDATE SET
@@ -21,6 +26,7 @@ BEGIN
   RETURN NULL;
 END;
 $$;
+REVOKE EXECUTE ON FUNCTION public.sync_paper_keyword_search() FROM PUBLIC;
 
 -- An AFTER trigger sees the stored vector, including changes to any of its input columns.
 CREATE OR REPLACE TRIGGER sync_paper_keyword_search
