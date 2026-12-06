@@ -4,7 +4,7 @@
 # If the reranker is unavailable the nearest papers are scored by cosine similarity alone (less precise), and
 # those results are cached only briefly so the reranked ones return as soon as Voyage does.
 class TopicSearch
-  CANDIDATES = 300           # nearest papers sent to the reranker
+  CANDIDATES = SemanticIndex::SEARCH_CANDIDATES # nearest papers sent to the reranker
   PROFESSOR_CANDIDATES = 100 # nearest papers of one professor, for their page
   ON_TOPIC = 0.5             # rerank score below which a paper is not about the query
   GATE = 0.6                 # if even the best paper scores below this, the query matches nothing ("banana bread")
@@ -56,7 +56,14 @@ class TopicSearch
 
   private
 
-  def found = @found ||= cached("hits") { score(nearest(CANDIDATES, scope), gate: true) }
+  def found = @found ||= cached("hits") { score(global_candidates, gate: true) }
+
+  def global_candidates
+    years = @filters.search_years
+    return nearest(CANDIDATES, scope) unless years
+
+    SemanticIndex.dated_candidates(@query, years:, venue_rating: @filters.venue_rating).first(CANDIDATES)
+  end
 
   def ranking = @ranking ||= TopicRanking.new(hits)
 

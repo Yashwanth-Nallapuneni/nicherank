@@ -101,14 +101,17 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_link("Imitation learning from human video")
     select "2025", from: "From year"
     select "2025", from: "To year"
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    allow(SemanticIndex).to receive(:nearest).and_call_original
     click_button "Apply filters"
     expect(page).to have_no_link("Imitation learning from human video")
     click_link "View matching faculty"
     within("#faculty-in-papers") do
       expect(page).to have_text("1 matching paper · latest 2025")
       expect(page).to have_link("Recent methods for imitation learning")
-      click_link alice.name
     end
+    expect(SemanticIndex).to have_received(:nearest).once
+    within("#faculty-in-papers") { click_link alice.name }
     expect(page).to have_link("Recent methods for imitation learning")
     expect(page).to have_no_link("Imitation learning from human video")
   end

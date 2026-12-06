@@ -122,14 +122,13 @@ class Paper < ApplicationRecord
   # Unfiltered searches use the HNSW index (SemanticIndex); with a rating filter, eligible papers are compared
   # exactly rather than dropping matches after an approximate global search.
   def self.semantic_ids(query, venue_rating: nil, years: nil)
-    vector = query_vector(query)
-    scope = for_search(venue_rating:, years:)
-    return SemanticIndex.nearest(vector, limit: SEMANTIC_LIMIT, scope:).map(&:first) unless VenueRating.normalize(venue_rating)
+    if years
+      return SemanticIndex.dated_candidates(query, years:, venue_rating:).first(SEMANTIC_LIMIT).map(&:first)
+    end
 
-    distance = sanitize_sql_array(["paper_embeddings.embedding <=> ?::vector", vector])
-    scope
-      .joins("JOIN paper_embeddings ON paper_embeddings.paper_id = papers.id")
-      .order(Arel.sql("(#{distance}) + 0, papers.id")).limit(SEMANTIC_LIMIT).pluck(:id)
+    rating = VenueRating.normalize(venue_rating)
+    SemanticIndex.nearest(query_vector(query), limit: SEMANTIC_LIMIT,
+                          scope: with_venue_rating(rating), exact: rating.present?).map(&:first)
   end
 
   # Keyword and semantic rankings merged with Reciprocal Rank Fusion: score = sum of 1 / (RRF_K + rank).
