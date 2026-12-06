@@ -2,7 +2,7 @@
 <ul data-testid="faculty-list" class="faculty-list">
   <% professors.each do |professor| %>
     <li data-testid="faculty-row">
-      <span data-testid="faculty-name"><%= professor.homepage_url.present? ? link_to(professor.name, professor.homepage_url) : professor.name %></span>
+      <span data-testid="faculty-name"><%= professor.homepage_url.present? ? external_link_to(professor.name, professor.homepage_url) : professor.name %></span>
       <%= link_to "View papers", professor_path(professor, state), class: "papers-link" %>
     </li>
   <% end %>

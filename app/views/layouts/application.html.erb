@@ -30,8 +30,9 @@
       <%= yield %>
     </main>
     <p class="bookmark-status" data-bookmark-status role="status" hidden></p>
+    <span id="external-link-description" hidden>External website</span>
     <footer class="site-footer">
-      <div class="shell"><span>NicheRank</span><%= link_to "About this project", "https://github.com/Yashwanth-Nallapuneni/nicherank" %></div>
+      <div class="shell"><span>NicheRank</span><%= external_link_to "About this project", "https://github.com/Yashwanth-Nallapuneni/nicherank" %></div>
     </footer>
   </body>
 </html>

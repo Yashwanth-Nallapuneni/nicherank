@@ -19,6 +19,7 @@ a:hover { text-decoration: underline; }
 h1, h2, h3, p { margin: 0; }
 :where(button, a, input, select, summary):focus-visible { outline: 2px solid #4a50cc; outline-offset: 3px; }
 .icon { width: 1rem; height: 1rem; flex-shrink: 0; vertical-align: middle; }
+.external-link .icon { display: inline-block; width: .95em; height: .95em; margin-inline-start: .25em; vertical-align: -.08em; }
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link:focus { position: fixed; z-index: 10; top: .5rem; left: .5rem; background: white; padding: .75rem; }
 .shell { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }

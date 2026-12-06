@@ -6,13 +6,21 @@ module ApplicationHelper
     chevron: "M9 5l7 7-7 7",
     filters: "M3 6h5m4 0h9 M8 3v6 M3 12h11m4 0h3 M14 9v6 M3 18h5m4 0h9 M8 15v6",
     sort: "M5 3v18m-3-3 3 3 3-3 M11 5h10 M11 9h7 M11 13h4",
-    globe: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18"
+    globe: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18",
+    external_link: "M13 5h6v6 M19 5l-8 8 M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"
   }.freeze
 
   def ui_icon(name)
     tag.svg(tag.path(d: ICON_PATHS.fetch(name)), viewBox: "0 0 24 24", class: "icon",
             fill: "none", stroke: "currentColor", "stroke-width": 1.7,
             "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true)
+  end
+
+  def external_link_to(label, url, **options)
+    options[:class] = class_names(options[:class], "external-link")
+    aria = options.fetch(:aria, {})
+    options[:aria] = aria.merge(describedby: token_list(aria[:describedby], "external-link-description"))
+    link_to(safe_join([label, ui_icon(:external_link)]), url, options)
   end
 
   INSTITUTION_LOGOS = {

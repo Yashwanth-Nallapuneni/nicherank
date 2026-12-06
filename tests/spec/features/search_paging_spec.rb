@@ -113,6 +113,13 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
 
     expect(page).to have_link("Graph learning one", href: "https://doi.org/10.1234/graph%28one%29")
     expect(page).to have_link("Graph learning two", href: "https://openalex.org/W940002")
+    within(first('[data-testid="paper-result"]')) do
+      source = find_link("Graph learning one")
+      expect(source).to have_css('svg[aria-hidden="true"]')
+      expect(source["aria-describedby"]).to eq("external-link-description")
+      expect(find_link(alice.name)).to have_no_css("svg")
+      expect(find_link(northbridge.name)).to have_no_css("svg")
+    end
     click_link "Next"
     within('[data-testid="paper-results"]') { click_link alice.name }
     expect(page).to have_css("h1", exact_text: alice.name)

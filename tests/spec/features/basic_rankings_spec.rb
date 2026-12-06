@@ -261,10 +261,10 @@ RSpec.describe "Basic university ranking stories", type: :feature do
     expand_northbridge
 
     within(university_row(:northbridge)) do
-      # Check the target; loading a third-party website is outside this test.
-      expect(page).to have_link(
-        professors.fetch(:alice).name, href: professors.fetch(:alice).homepage_url
-      )
+      alice = professors.fetch(:alice)
+      website = find_link(alice.name, href: alice.homepage_url)
+      expect(website).to have_css('svg[aria-hidden="true"]')
+      expect(find_link("View papers", href: /professors\/#{alice.id}/)).to have_no_css("svg")
     end
   end
 
