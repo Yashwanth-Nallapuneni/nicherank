@@ -71,9 +71,9 @@ Feature: Search stored research papers
     When I follow "Back to faculty matches"
     Then I should see "Josh Alman" from "Columbia University" in the faculty matches
 
-  Scenario: Find a school and browse its faculty from the main search
-    When I search for "Lakeside"
-    Then I should see "Schools matching “Lakeside”"
+  Scenario: Find a school and browse its faculty after mistyping its name
+    When I search for "Lakside"
+    Then I should see "Possible school matches for “Lakside”"
     And I should see "Lakeside University"
     When I follow "View ranking and faculty"
     Then I should see "Lakeside University" at rank 2

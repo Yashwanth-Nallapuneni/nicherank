@@ -18,8 +18,8 @@ class RankingsController < ApplicationController
     return if @query.blank?
 
     @research_query = @query if params[:research_query] == @query
-    @institution_matches = University.matching_search_name(@query) unless @research_query
-    if @institution_matches.present?
+    @institution_search = University.matching_search_name(@query) unless @research_query
+    if @institution_search&.schools&.any?
       return head :not_found if faculty_fragment?
 
       return

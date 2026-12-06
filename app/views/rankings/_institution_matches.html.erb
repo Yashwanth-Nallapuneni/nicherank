@@ -1,10 +1,10 @@
 <section class="results" aria-labelledby="institution-matches-heading">
   <div class="topic-schools-heading">
-    <h2 id="institution-matches-heading">Schools matching “<%= @query %>”</h2>
+    <h2 id="institution-matches-heading"><%= @institution_search.suggestions ? "Possible school matches for" : "Schools matching" %> “<%= @query %>”</h2>
     <%= link_to "Search papers and faculty for “#{@query}”", root_path(@filters.to_params.merge(q: @query, research_query: @query)) %>
   </div>
   <ul class="topic-school-list" role="list">
-    <% @institution_matches.each do |school| %>
+    <% @institution_search.schools.each do |school| %>
       <li class="topic-school">
         <div class="topic-school-heading">
           <%= institution_logo(school) %>

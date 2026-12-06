@@ -33,7 +33,7 @@
       <% end %>
     </div>
 
-    <% if @institution_matches.present? %>
+    <% if @institution_search&.schools&.any? %>
       <% URI.decode_www_form(@filters.to_params.to_query).each do |name, value| %>
         <%= hidden_field_tag name, value, id: nil %>
       <% end %>
@@ -44,7 +44,7 @@
     <% end %>
   <% end %>
 
-  <% if @institution_matches.present? %>
+  <% if @institution_search&.schools&.any? %>
     <%= render "institution_matches" %>
   <% elsif searching %>
     <%= render(@related_professor ? "name_results" : "papers") %>
