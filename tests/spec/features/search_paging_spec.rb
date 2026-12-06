@@ -120,8 +120,9 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
     expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
     within("#faculty-in-papers") do
       expect(page).to have_text("Page 1 of 3")
-      expect(page).to have_no_link("Previous faculty")
-      click_link "Show more faculty"
+      expect(page).to have_no_link("Previous faculty page")
+      expect(find_link("Next faculty page")).to have_css('svg[aria-hidden="true"]')
+      click_link "Next faculty page"
     end
     within("#faculty-in-papers") do
       expect(page).to have_text("Page 2 of 3")
@@ -133,13 +134,13 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
     expect(result_titles).to eq([papers.third.title])
     within("#faculty-in-papers") do
       expect(page).to have_text("Page 2 of 3")
-      click_link "Show more faculty"
+      click_link "Next faculty page"
     end
     within("#faculty-in-papers") do
       expect(page).to have_text("Page 3 of 3")
       expect(page).to have_css('[data-testid="faculty-result"]', count: 1)
-      expect(page).to have_no_link("Show more faculty")
-      click_link "Previous faculty"
+      expect(page).to have_no_link("Next faculty page")
+      click_link "Previous faculty page"
     end
     expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
   end

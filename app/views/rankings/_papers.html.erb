@@ -15,30 +15,8 @@
         </ul>
       </section>
     <% end %>
-    <% if @faculty_in_papers.matches.any? %>
-      <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1">
-        <h2 id="faculty-in-papers-heading">Faculty in matching papers</h2>
-        <ul class="faculty-results">
-          <% @faculty_in_papers.matches.each do |match| %>
-            <%= render "professors/search_result", professor: match.professor, matching_papers: match.papers,
-                       profile_path: professor_path(match.professor, search_state.merge(page: @page, return_to: "faculty_in_papers")),
-                       school_path: root_path(search_state.except(:topic_faculty_page).merge(search_school: match.professor.university_id)) %>
-          <% end %>
-        </ul>
-        <% if @faculty_in_papers.pages > 1 %>
-          <% faculty_state = search_state.merge(page: @page, anchor: "faculty-in-papers") %>
-          <nav class="pagination" aria-label="Matching faculty pages">
-            <% if @faculty_in_papers.number > 1 %>
-              <%= link_to "Previous faculty", root_path(faculty_state.merge(topic_faculty_page: @faculty_in_papers.number - 1)) %>
-            <% end %>
-            <span>Page <%= @faculty_in_papers.number %> of <%= @faculty_in_papers.pages %></span>
-            <% if @faculty_in_papers.number < @faculty_in_papers.pages %>
-              <%= link_to "Show more faculty", root_path(faculty_state.merge(topic_faculty_page: @faculty_in_papers.number + 1)) %>
-            <% end %>
-          </nav>
-        <% end %>
-      </section>
-    <% end %>
+    <%= render "faculty_in_papers" %>
+    <p class="sr-only" data-faculty-page-status role="status"></p>
     <h2 id="matching-papers-heading">Papers matching “<%= @query %>”</h2>
     <% unless @papers.empty? %>
       <div class="results-bar">
@@ -48,7 +26,8 @@
           <p>Showing papers <%= (@page - 1) * Paper::SEARCH_LIMIT + 1 %>–<%= (@page - 1) * Paper::SEARCH_LIMIT + @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> matching papers</p>
         <% end %>
         <%= form_with url: root_path, method: :get, local: true, class: "sort-form" do %>
-          <% search_state.except(:sort).each do |name, value| %>
+          <%= hidden_field_tag :topic_faculty_page, search_state[:topic_faculty_page], id: nil, data: { faculty_page_field: true } %>
+          <% search_state.except(:sort, :topic_faculty_page).each do |name, value| %>
             <% Array(value).each do |v| %>
               <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, v, id: nil) %>
             <% end %>
@@ -81,7 +60,7 @@
                   <ul class="paper-authors">
                     <% paper.professors.each do |professor| %>
                       <li data-testid="paper-author" class="author-cols">
-                        <%= link_to professor.name, professor_path(professor, search_state.merge(page: @page, paper_result: paper.id)) %>
+                        <%= link_to professor.name, professor_path(professor, search_state.merge(page: @page, paper_result: paper.id)), data: { faculty_page_link: true } %>
                         <%= link_to professor.university.name, school_rankings_path(professor.university) %>
                       </li>
                     <% end %>
@@ -94,7 +73,7 @@
         </table>
       </div>
       <% if @pages > 1 %>
-        <nav class="pagination" aria-label="Search result pages" data-expansion-links>
+        <nav class="pagination" aria-label="Search result pages" data-expansion-links data-faculty-page-links>
           <% if @page > 1 %>
             <%= link_to "First", root_path(search_state.merge(page: 1)), aria: { label: "First page" } %>
             <%= link_to "Previous", root_path(search_state.merge(page: @page - 1)), rel: "prev" %>

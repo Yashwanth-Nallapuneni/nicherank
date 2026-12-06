@@ -11,6 +11,7 @@ class RankingsController < ApplicationController
     return if @query.blank?
 
     hybrid_search
+    render partial: "faculty_in_papers" if faculty_fragment?
   end
 
   def faculty
@@ -68,8 +69,10 @@ class RankingsController < ApplicationController
   def paginate
     @pages = [(@total.to_f / Paper::SEARCH_LIMIT).ceil, 1].max
     @page = integer_param(:page).clamp(1, @pages)
-    @papers = yield(@page).load
+    @papers = yield(@page).load unless faculty_fragment?
   end
+
+  def faculty_fragment? = params[:fragment] == "faculty_in_papers"
 
   # A repeated or nested parameter (page[]=2, expand[a]=1) arrives as an Array or Parameters,
   # which have no to_i; treat it as missing instead of raising a 500.

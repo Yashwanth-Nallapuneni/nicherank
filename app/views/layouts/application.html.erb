@@ -8,7 +8,7 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "faculty-search" %>
-    <%= javascript_include_tag "bookmarks", "interface", "faculty-expansion", defer: true %>
+    <%= javascript_include_tag "bookmarks", "interface", "faculty-expansion", "faculty-pagination", defer: true %>
   </head>
   <body data-bookmarks data-saved-view="<%= @saved_view == true %>">
     <a class="skip-link" href="#main-content">Skip to results</a>
