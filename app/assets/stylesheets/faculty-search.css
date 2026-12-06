@@ -10,6 +10,7 @@
 .faculty-results-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 30px 0 14px; }
 .faculty-results-heading h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
 .faculty-results-heading p { color: var(--muted); font-size: .8125rem; }
+.faculty-matches { margin-bottom: 24px; }
 .faculty-results { padding: 0; margin: 0; list-style: none; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .faculty-result { display: flex; gap: 16px; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); }
 .faculty-result:last-child { border-bottom: 0; }

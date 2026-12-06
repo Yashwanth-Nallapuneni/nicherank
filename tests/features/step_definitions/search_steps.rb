@@ -113,6 +113,13 @@ Then("I should see the professor profile for {string}") do |name|
   expect(page).to have_css("h1", exact_text: name)
 end
 
+Then("I should see {string} from {string} in the faculty matches") do |name, university|
+  within(find('#faculty-matches [data-testid="faculty-result"]', text: name)) do
+    expect(page).to have_link(name)
+    expect(page).to have_text(university)
+  end
+end
+
 Then("I should see {string}") do |text|
   expect(page).to have_text(text)
 end

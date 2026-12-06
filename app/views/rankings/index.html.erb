@@ -13,8 +13,8 @@
     <div class="tools">
       <fieldset class="search">
         <%= ui_icon(:search) %>
-        <%= label_tag :q, "Search papers", class: "sr-only" %>
-        <%= search_field_tag :q, @query, placeholder: "Search papers by topic" %>
+        <%= label_tag :q, "Search papers or faculty", class: "sr-only" %>
+        <%= search_field_tag :q, @query, placeholder: "Search a topic or professor" %>
         <%= submit_tag "Search", name: "commit", class: "search-submit" %>
         <%= submit_tag "Clear search", name: "commit", class: "clear-search" if @query.present? %>
       </fieldset>

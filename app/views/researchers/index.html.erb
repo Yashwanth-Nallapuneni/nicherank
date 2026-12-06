@@ -30,15 +30,8 @@
     <ol class="faculty-results" start="<%= (@page - 1) * ProfessorEmbedding::PAGE_SIZE + 1 %>">
       <% @matches.each do |match| %>
         <% professor = match.professor %>
-        <li class="faculty-result" data-testid="faculty-result">
-          <%= institution_logo(professor.university) %>
-          <div>
-            <h3><%= link_to professor.name, professor_path(professor, faculty_q: @query, faculty_institution: @institution, faculty_page: @page) %></h3>
-            <p><%= professor.title %> · <%= professor.university.name %></p>
-            <small>Profile based on <%= number_with_delimiter(match.papers) %> <%= "publication".pluralize(match.papers) %></small>
-          </div>
-          <% if professor.homepage_url.present? %><%= link_to "Website", professor.homepage_url, class: "faculty-website" %><% end %>
-        </li>
+        <%= render "professors/search_result", professor: professor, publication_count: match.papers,
+                   profile_path: professor_path(professor, faculty_q: @query, faculty_institution: @institution, faculty_page: @page) %>
       <% end %>
     </ol>
     <% if @pages > 1 %>
