@@ -42,6 +42,7 @@
       section = replacement;
       syncLinks();
       const label = section.querySelector("[data-faculty-page-label]");
+      status.classList.add("sr-only");
       status.textContent = label ? `Matching faculty. ${label.textContent}.` : "No more matching faculty.";
 
       if (direction) {
@@ -49,8 +50,15 @@
         const control = section.querySelector(`[data-faculty-arrow="${direction}"]`) || section;
         control.focus({ preventScroll: true });
       }
-    } catch (_) {
-      if (!request.signal.aborted) window.location.assign(url);
+    } catch (error) {
+      if (request.signal.aborted) return;
+      if (!direction) {
+        window.location.reload();
+        return;
+      }
+      status.classList.remove("sr-only");
+      status.textContent = "Couldn’t load more faculty. Try the arrow again.";
+      console.warn("Matching faculty request failed", error);
     } finally {
       if (pending === request) {
         section.removeAttribute("aria-busy");
@@ -72,4 +80,6 @@
     if (page !== section.dataset.facultyPage) loadPage(url.href);
     else pending?.abort();
   });
+
+  document.body.setAttribute("data-faculty-pagination-ready", "");
 })();

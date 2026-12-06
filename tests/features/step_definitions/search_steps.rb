@@ -54,6 +54,7 @@ When("I go to the {string} page of search results") do |direction|
 end
 
 When("I use the next faculty arrow") do
+  expect(page).to have_css("body[data-faculty-pagination-ready]")
   page.execute_script(<<~JS)
     window.paperTableBefore = document.querySelector('[data-testid="paper-results"]')
   JS
