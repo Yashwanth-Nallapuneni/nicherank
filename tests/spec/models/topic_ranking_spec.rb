@@ -62,12 +62,14 @@ RSpec.describe TopicRanking do
     carol = Professor.create!(openalex_id: "A97888", name: "Carol", title: "Professor", university_id: other.id, match_confidence: "manual")
     shared = paper(year: now, tier: "A*")
     solo = paper(year: now, tier: "A")
-    [alice, bob].each { |p| Authorship.create!(professor: p, paper: shared, position: "last") }
+    Authorship.create!(professor: alice, paper: shared, position: "middle")
+    Authorship.create!(professor: bob, paper: shared, position: "last")
     Authorship.create!(professor: carol, paper: shared, position: "last")
     Authorship.create!(professor: carol, paper: solo, position: "last")
 
     rows = described_class.new([hit(shared, 1.0), hit(solo, 1.0)]).universities
     expect(rows.map { |r| [r.rank, r.university, r.score, r.professors] }).to eq([[1, other, 1.85, 1], [2, uni, 1.0, 2]])
+    expect(rows.map(&:faculty_names)).to eq([[carol.name], [bob.name, alice.name]])
   end
 
   describe "venue weights" do

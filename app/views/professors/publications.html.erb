@@ -1,0 +1,8 @@
+<div class="profile">
+  <%= render "header", current: :publications %>
+  <section class="profile-publications" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Publications</h2>
+    <p class="metadata"><%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %> · <%= @filters.from %>–<%= @filters.to %></p>
+    <%= render "publications_table" %>
+  </section>
+</div>

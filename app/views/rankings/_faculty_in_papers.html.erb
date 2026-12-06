@@ -3,29 +3,31 @@
 <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1"
          data-faculty-page="<%= faculty.number %>" <%= "hidden" if faculty.matches.empty? %>>
   <div class="faculty-in-papers-header">
-    <h2 id="faculty-in-papers-heading"><%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %></h2>
+    <h2 id="faculty-in-papers-heading">
+      <% if @related_professor %>
+        <%= "Researchers similar to #{@related_professor.name}" %><%= " · #{@search_school.name}" if @search_school %>
+      <% else %>
+        <%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %><%= " at #{@search_school.name}" if @search_school %>
+      <% end %>
+    </h2>
     <% if faculty.pages > 1 %>
       <% faculty_state = search_state.merge(page: @page, anchor: "faculty-in-papers") %>
-      <nav class="pagination faculty-pagination" aria-label="Matching faculty pages">
-        <% if faculty.number > 1 %>
-          <%= link_to root_path(faculty_state.merge(topic_faculty_page: faculty.number - 1)), class: "faculty-page-prev", data: { faculty_arrow: "prev" } do %>
-            <%= ui_icon(:chevron) %><span class="sr-only">Previous faculty page</span>
-          <% end %>
-        <% end %>
-        <span data-faculty-page-label>Page <%= faculty.number %> of <%= faculty.pages %></span>
-        <% if faculty.number < faculty.pages %>
-          <%= link_to root_path(faculty_state.merge(topic_faculty_page: faculty.number + 1)), class: "faculty-page-next", data: { faculty_arrow: "next" } do %>
-            <%= ui_icon(:chevron) %><span class="sr-only">Next faculty page</span>
-          <% end %>
-        <% end %>
-      </nav>
+      <%= render "shared/faculty_pagination", faculty:, label: "Matching faculty pages",
+                 previous_path: root_path(faculty_state.merge(topic_faculty_page: faculty.number - 1)),
+                 next_path: root_path(faculty_state.merge(topic_faculty_page: faculty.number + 1)) %>
     <% end %>
   </div>
   <ul class="faculty-results">
+    <% card_state = search_state.merge(page: @page, return_to: (@related_professor ? "related_faculty" : "faculty_in_papers")) %>
     <% faculty.matches.each do |match| %>
-      <%= render "professors/search_result", professor: match.professor, matching_papers: match.papers, topic: match.topic,
-                 profile_path: professor_path(match.professor, search_state.merge(page: @page, return_to: "faculty_in_papers")),
-                 school_path: root_path(search_state.except(:topic_faculty_page).merge(search_school: match.professor.university_id)) %>
+      <% school_path = root_path(search_state.except(:topic_faculty_page).merge(search_school: match.professor.university_id)) %>
+      <% if @related_professor %>
+        <%= render "professors/search_result", professor: match.professor, related: match, matching_papers: [match.shared_paper].compact,
+                   profile_path: professor_path(match.professor, card_state), school_path: %>
+      <% else %>
+        <%= render "professors/search_result", professor: match.professor, topic: match.topic, matching_papers: match.papers,
+                   profile_path: professor_path(match.professor, card_state), school_path: %>
+      <% end %>
     <% end %>
   </ul>
 </section>

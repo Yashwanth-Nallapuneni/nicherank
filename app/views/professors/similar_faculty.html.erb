@@ -1,0 +1,11 @@
+<div class="profile">
+  <%= render "header", current: :similar_faculty %>
+  <section class="similar-professors" aria-labelledby="similar-heading">
+    <h2 id="similar-heading">Professors with similar research</h2>
+    <% if @related_faculty.any? %>
+      <%= render "related_faculty_cards", matches: @related_faculty, full_list: true %>
+    <% else %>
+      <p>No similar faculty found.</p>
+    <% end %>
+  </section>
+</div>

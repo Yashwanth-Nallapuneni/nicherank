@@ -1,6 +1,10 @@
 module ApplicationHelper
-  # "2019: 2 · 2021: 3": how many of the papers came out each year.
-  def topic_timeline(papers) = papers.filter_map(&:year).tally.sort.map { |year, count| "#{year}: #{count}" }.join(" · ")
+  def topic_paper_summary(papers)
+    latest = papers.filter_map(&:year).max
+    [pluralize(papers.size, "matching paper"), ("latest #{latest}" if latest)].compact.join(" · ")
+  end
+
+  def topic_timeline(papers) = papers.filter_map(&:year).tally.sort.reverse
 
   ICON_PATHS = {
     chart: "M3 13h4v8H3z M10 7h4v14h-4z M17 2h4v19h-4z",
@@ -115,6 +119,10 @@ module ApplicationHelper
                                     topic_faculty_page: (@faculty_in_papers.number if @faculty_in_papers.number > 1),
                                     expand: (@expanded if @expanded.positive?),
                                     sort: (@sort if @sort != "relevance")).compact
+  end
+
+  def profile_page_params
+    @profile_context.merge(related_faculty_page: (@related_faculty_page if @related_faculty_page > 1)).compact
   end
 
   def ranking_navigation_params

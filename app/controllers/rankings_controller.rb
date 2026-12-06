@@ -57,11 +57,16 @@ class RankingsController < ApplicationController
     @search_schools = matches.schools
     @search_school = matches.school
 
-    names = Professor.matching_name(@query)
-    names = names.where(university: @search_school) if @search_school
-    @faculty_matches = names.includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
-    @faculty_in_papers = matches.faculty(page: integer_param(:topic_faculty_page), excluding: @faculty_matches.map(&:id),
-                                         ranked: topic_faculty)
+    names = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT)
+    @faculty_matches = (@search_school ? names.where(university: @search_school) : names).to_a
+    name_matches = names.to_a
+    @related_professor = name_matches.first if name_matches.one?
+    faculty_page = integer_param(:topic_faculty_page)
+    @faculty_in_papers = if @related_professor
+                          RelatedFaculty.new(@related_professor, university_id: @search_school&.id).page(faculty_page)
+                        else
+                          matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: topic_faculty)
+                        end
 
     @total_capped = capped && !@search_school
     @total = matches.paper_ids.size
@@ -69,7 +74,7 @@ class RankingsController < ApplicationController
   end
 
   # Professors ranked by their work on the query (TopicSearch), or nil when that is unavailable or the query
-  # matches no research (a name, "banana bread"): the cards then list faculty from the matching papers.
+  # matches no research: the cards then list faculty from the matching papers.
   def topic_faculty
     @topic = TopicSearch.new(@query, @filters)
     rows = @topic.professors(limit: TOPIC_FACULTY, university_id: @search_school&.id)

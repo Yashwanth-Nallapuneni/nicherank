@@ -22,12 +22,12 @@ class ProfessorEmbedding < ApplicationRecord
 
   # Professors whose research is closest to this one's, nearest first.
   # Empty when the professor has no embedding (no embedded papers).
-  def self.similar_to(professor, limit: 8)
-    Professor.joins("JOIN professor_embeddings pe ON pe.professor_id = professors.id")
-             .joins(sanitize_sql_array(["JOIN professor_embeddings target ON target.professor_id = ?", professor.id]))
-             .where.not(id: professor.id)
-             .order(Arel.sql("pe.embedding <=> target.embedding, professors.id"))
-             .limit(limit).includes(:university)
+  def self.similar_to(professor, limit: 8, excluding: [], university_id: nil)
+    scope = Professor.joins("JOIN professor_embeddings pe ON pe.professor_id = professors.id")
+                     .joins(sanitize_sql_array(["JOIN professor_embeddings target ON target.professor_id = ?", professor.id]))
+                     .where.not(id: [professor.id, *excluding])
+    scope = scope.where(university_id:) if university_id
+    scope.order(Arel.sql("pe.embedding <=> target.embedding, professors.id")).limit(limit).includes(:university)
   end
 
   def self.with_profiles(institution = nil)

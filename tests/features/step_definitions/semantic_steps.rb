@@ -42,9 +42,9 @@ Given("professor research profiles are up to date") do
   ProfessorEmbedding.rebuild
 end
 
-When("I choose the school {string} for the search") do |name|
-  select name, from: "School"
-  click_button "Apply filters"
+When("I open the matching faculty at {string}") do |name|
+  within('[data-testid="topic-university"]', text: name) { click_link "View matching faculty" }
+  expect(page).to have_select("School", selected: name)
 end
 
 When("I open {string} from the matching faculty") do |name|
@@ -56,9 +56,9 @@ Then("{string} should be the top professor for the topic") do |name|
 end
 
 Then("{string} should be the strongest university for the topic") do |name|
-  expect(first('[data-testid="topic-university"]').text).to start_with(name)
+  expect(first('[data-testid="topic-university"] h3').text).to eq(name)
 end
 
 Then("{string} should be the most similar professor") do |name|
-  expect(first('[data-testid="similar-professors"] li').text).to start_with(name)
+  expect(first('[data-testid="similar-professors"] h3').text).to eq(name)
 end

@@ -1,0 +1,14 @@
+<section id="related-faculty" class="faculty-matches similar-professors" aria-labelledby="similar-heading" tabindex="-1"
+         data-faculty-page="<%= @similar.number %>" data-faculty-page-param="related_faculty_page"
+         data-faculty-fragment="related_faculty" <%= "hidden" if @similar.matches.empty? %>>
+  <div class="faculty-in-papers-header">
+    <h2 id="similar-heading">Professors with similar research</h2>
+    <% if @similar.pages > 1 %>
+      <% page_state = @profile_context.merge(anchor: "related-faculty") %>
+      <%= render "shared/faculty_pagination", faculty: @similar, label: "Related faculty pages",
+                 previous_path: professor_path(@professor, page_state.merge(related_faculty_page: @similar.number - 1)),
+                 next_path: professor_path(@professor, page_state.merge(related_faculty_page: @similar.number + 1)) %>
+    <% end %>
+  </div>
+  <%= render "related_faculty_cards", matches: @similar.matches, full_list: false %>
+</section>
