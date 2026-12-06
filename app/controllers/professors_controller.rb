@@ -15,7 +15,11 @@ class ProfessorsController < ApplicationController
   end
 
   def publications
-    @papers = publications_for_professor.load
+    papers = publications_for_professor.to_a
+    versions = Paper.collapse_versions(papers.map(&:id))
+    by_id = papers.index_by(&:id)
+    @papers = papers.select { |paper| versions.copies.key?(paper.id) }
+    @publication_versions = versions.copies.transform_values { |ids| by_id.values_at(*ids) }
   end
 
   private

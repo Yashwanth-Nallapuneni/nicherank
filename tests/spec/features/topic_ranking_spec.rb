@@ -203,7 +203,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_no_link("Next faculty page")
     click_link "Publications"
     expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
-    expect(page).to have_css('[data-testid="professor-paper"]', count: 7)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 5)
+    expect(page).to have_css("details summary", exact_text: "2 other versions")
     expect(page).to have_link("Early experiments in robotics")
     click_link "Back to profile"
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)

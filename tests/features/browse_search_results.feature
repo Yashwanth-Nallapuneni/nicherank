@@ -26,6 +26,20 @@ Feature: Browse paper search results
     And I use the next faculty arrow
     Then I should see the second faculty page with the same paper table
 
+  @javascript
+  Scenario: Read a paper result and its links on a narrow screen
+    Given the following qualifying papers are stored:
+      | title                          | professor        | year | venue   |
+      | Robotics perception and control | Alice Researcher | 2024 | NeurIPS |
+    And I am viewing worldwide rankings for all areas from 2024 through 2024
+    And I am browsing on a narrow screen
+    When I search for "robotics"
+    Then I should see exactly one result for "Robotics perception and control"
+    And that result should link to these authors and their universities:
+      | author           | university             |
+      | Alice Researcher | Northbridge University |
+    And the paper results should fit without horizontal scrolling
+
   # Story 12: Browse papers beyond the first page of search results.
   @story_12
   Scenario: Move to the next results page and return
