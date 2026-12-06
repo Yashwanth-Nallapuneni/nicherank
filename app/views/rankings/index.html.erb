@@ -41,7 +41,7 @@
   <% end %>
 
   <% if searching %>
-    <%= render "papers" %>
+    <%= render(@related_professor ? "name_results" : "papers") %>
   <% else %>
     <%= render "institution_rankings", rows: rows %>
   <% end %>

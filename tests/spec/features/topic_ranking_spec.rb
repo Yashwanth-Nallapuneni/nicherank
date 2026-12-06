@@ -113,10 +113,14 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
   it "lists preprints and other venues when opening publications from a name search" do
     paper_by(alice, "Robot learning without a simulator", concept_vector(0)).update!(paper_type: "preprint", venue: "arXiv")
     paper_by(alice, "Open questions in robot learning", concept_vector(0)).update!(paper_type: "article", venue: "Research notes")
+    paper_by(professor_named("Bob Newcomer"), "A different robotics paper", concept_vector(0))
     VenueRating.create!(venue: "NeurIPS", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
+    expect(Paper).not_to receive(:hybrid_versions)
     search(alice.name)
-    within("#faculty-matches") { click_link alice.name }
-    click_link "Publications", exact: true
+    expect(page).to have_css("h2", text: "Recent publications by Alice Researcher")
+    expect(page).to have_no_link("A different robotics paper")
+    expect(page).to have_no_css('[data-testid="paper-results"]')
+    click_link "View all publications"
 
     within('[data-testid="professor-papers"]') do
       expect(page).to have_link("Robot learning without a simulator")

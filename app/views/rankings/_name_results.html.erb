@@ -1,0 +1,17 @@
+<div class="results">
+  <% professor = @related_professor %>
+  <% profile_state = search_navigation_params.merge(return_to: "faculty_matches") %>
+  <section id="faculty-matches" class="faculty-matches" aria-labelledby="faculty-matches-heading" tabindex="-1">
+    <h2 id="faculty-matches-heading">Faculty matching “<%= @query %>”</h2>
+    <ul class="faculty-results">
+      <%= render "professors/search_result", professor:, profile_path: professor_path(professor, profile_state) %>
+    </ul>
+  </section>
+  <section class="profile-publications" aria-labelledby="name-publications-heading">
+    <h2 id="name-publications-heading">Recent publications by <%= professor.name %></h2>
+    <p><%= link_to "View all publications", publications_professor_path(professor, profile_state) %></p>
+    <%= render "professors/publications_table" %>
+  </section>
+  <%= render "faculty_in_papers" %>
+  <p class="notice sr-only" data-faculty-page-status role="status"></p>
+</div>

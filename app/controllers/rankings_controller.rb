@@ -11,7 +11,9 @@ class RankingsController < ApplicationController
     @focused_school = University.find_by(id: school_id) if school_id.positive?
     return if @query.blank?
 
-    hybrid_search
+    @name_matches = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT)
+    @related_professor = professor_for_name_search
+    @related_professor ? name_search : hybrid_search
     if faculty_fragment?
       return head :not_found unless @faculty_in_papers
 
@@ -42,6 +44,25 @@ class RankingsController < ApplicationController
     load_matches(ids.first(Paper::COUNT_CAP), sort: "relevance", capped: ids.size > Paper::COUNT_CAP)
   end
 
+  def professor_for_name_search
+    name = @query.squish
+    return unless name.split.size > 1
+
+    exact = @name_matches.select { |professor| professor.name.squish.casecmp?(name) }
+    return exact.first if exact.one?
+
+    @name_matches.first if @name_matches.one?
+  end
+
+  def name_search
+    related = RelatedFaculty.new(@related_professor)
+    @search_schools = related.all.map { |match| match.professor.university }.uniq.sort_by(&:name)
+    @search_school = @search_schools.find { |school| school.id == integer_param(:search_school) }
+    related = RelatedFaculty.new(@related_professor, university_id: @search_school.id) if @search_school
+    @faculty_in_papers = related.page(integer_param(:topic_faculty_page))
+    @papers = @related_professor.listed_publications(@filters).limit(5).load unless faculty_fragment?
+  end
+
   def hybrid_search
     versions = Paper.hybrid_versions(@query, venue_rating: @filters.venue_rating)
     @other_versions = versions.hidden
@@ -61,17 +82,12 @@ class RankingsController < ApplicationController
     @search_schools = matches.schools
     @search_school = matches.school
 
-    names = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT)
-    @faculty_matches = (@search_school ? names.where(university: @search_school) : names).to_a
-    name_matches = names.to_a
-    @related_professor = name_matches.first if name_matches.one?
+    @faculty_matches = (@search_school ? @name_matches.where(university: @search_school) : @name_matches).to_a
     faculty_page = integer_param(:topic_faculty_page)
-    ranked_faculty = topic_rankings unless @related_professor
-    @faculty_in_papers = if @related_professor
-                          RelatedFaculty.new(@related_professor, university_id: @search_school&.id).page(faculty_page)
-                        elsif @universities.blank?
-                          matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: ranked_faculty)
-                        end
+    ranked_faculty = topic_rankings
+    if @universities.blank?
+      @faculty_in_papers = matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: ranked_faculty)
+    end
 
     @total_capped = capped && !@search_school
     @total = matches.paper_ids.size
