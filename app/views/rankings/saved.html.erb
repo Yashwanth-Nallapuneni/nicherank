@@ -6,8 +6,8 @@
   <%= form_with url: root_path, method: :get, local: true, class: "controls" do %>
     <fieldset class="search">
       <%= ui_icon(:search) %>
-      <%= label_tag :q, "Search all papers or faculty", class: "sr-only" %>
-      <%= search_field_tag :q, nil, placeholder: "Search all topics or professors" %>
+      <%= label_tag :q, "Search all papers, faculty, or schools", class: "sr-only" %>
+      <%= search_field_tag :q, nil, placeholder: "Topic, professor, or school" %>
       <%= submit_tag "Search", class: "search-submit" %>
     </fieldset>
   <% end %>

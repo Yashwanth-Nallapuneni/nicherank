@@ -14,11 +14,12 @@
     <%= hidden_field_tag :was_all, "1", id: nil if @filters.all_areas? %>
     <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
     <%= hidden_field_tag :sort, @sort, id: nil if @sort != "relevance" %>
+    <%= hidden_field_tag :research_query, @research_query, id: nil if @research_query %>
     <div class="tools">
       <fieldset class="search">
         <%= ui_icon(:search) %>
-        <%= label_tag :q, "Search papers or faculty", class: "sr-only" %>
-        <%= search_field_tag :q, @query, placeholder: "Search a topic or professor" %>
+        <%= label_tag :q, "Search papers, faculty, or schools", class: "sr-only" %>
+        <%= search_field_tag :q, @query, placeholder: "Topic, professor, or school" %>
         <%= submit_tag "Search", name: "commit", class: "search-submit" %>
         <%= submit_tag "Clear search", name: "commit", class: "clear-search" if @query.present? %>
       </fieldset>
@@ -32,14 +33,20 @@
       <% end %>
     </div>
 
-    <% if searching %>
+    <% if @institution_matches.present? %>
+      <% URI.decode_www_form(@filters.to_params.to_query).each do |name, value| %>
+        <%= hidden_field_tag name, value, id: nil %>
+      <% end %>
+    <% elsif searching %>
       <%= render "search_filters" %>
     <% else %>
       <%= render "ranking_filters" %>
     <% end %>
   <% end %>
 
-  <% if searching %>
+  <% if @institution_matches.present? %>
+    <%= render "institution_matches" %>
+  <% elsif searching %>
     <%= render(@related_professor ? "name_results" : "papers") %>
   <% else %>
     <%= render "institution_rankings", rows: rows %>

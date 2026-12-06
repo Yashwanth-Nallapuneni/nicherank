@@ -8,7 +8,7 @@ RSpec.describe "Saved navigation", type: :feature do
     visit "/?view=saved"
     expect(page).to have_css("h1", exact_text: "Saved")
     expect(page).to have_no_field("From year")
-    fill_in "Search all papers or faculty", with: "graph"
+    fill_in "Search all papers, faculty, or schools", with: "graph"
     click_button "Search"
     expect(page).to have_css("h1", exact_text: "Search results")
     expect(page).to have_field("Search papers", with: "graph")
