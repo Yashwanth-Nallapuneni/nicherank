@@ -1,7 +1,9 @@
-<%# Universities ranked by their professors' work on the query (TopicRanking#universities). %>
 <% if @universities.present? %>
   <section id="topic-schools" class="topic-universities" aria-labelledby="topic-universities-heading" tabindex="-1">
-    <h2 id="topic-universities-heading">Schools with matching research</h2>
+    <div class="topic-schools-heading">
+      <h2 id="topic-universities-heading">Schools by matching faculty</h2>
+      <%= link_to "Jump to papers", "#matching-papers-heading" %>
+    </div>
     <ol class="topic-school-list" data-testid="topic-universities" role="list">
       <% @universities.each do |row| %>
         <li class="topic-school" data-testid="topic-university">
@@ -9,14 +11,16 @@
             <%= institution_logo(row.university) %>
             <div>
               <h3><%= row.university.name %></h3>
-              <p class="topic-school-count"><%= pluralize(row.professors, "matching faculty member") %></p>
+              <p class="topic-school-faculty"><%= row.faculty_names.to_sentence %></p>
             </div>
           </div>
-          <p class="topic-school-faculty"><%= row.faculty_names.to_sentence %></p>
-          <%= link_to root_path(search_navigation_params.except(:topic_faculty_page).merge(search_school: row.university.id, anchor: "faculty-in-papers")),
-                      class: "topic-school-link" do %>
-            View matching faculty <span class="sr-only">at <%= row.university.name %></span><%= ui_icon(:chevron) %>
-          <% end %>
+          <div class="topic-school-actions">
+            <p class="topic-school-count"><%= pluralize(row.professors, "matching faculty member") %></p>
+            <%= link_to root_path(search_navigation_params.merge(search_school: row.university.id, anchor: "faculty-in-papers")),
+                        class: "topic-school-link" do %>
+              View matching faculty <span class="sr-only">at <%= row.university.name %></span><%= ui_icon(:chevron) %>
+            <% end %>
+          </div>
         </li>
       <% end %>
     </ol>

@@ -57,7 +57,7 @@ RSpec.describe TopicRanking do
     expect(rows.map { |r| [r.professor, r.score, r.contributions.map(&:paper)] }).to eq([[alice, 1.0, [kept]], [bob, 1.0, [kept]]])
   end
 
-  it "ranks universities, counting a paper shared by colleagues once" do
+  it "ranks universities by unique matching faculty, counting a prolific professor once" do
     other = University.create!(openalex_id: "I970002", name: "Southfield University")
     carol = Professor.create!(openalex_id: "A97888", name: "Carol", title: "Professor", university_id: other.id, match_confidence: "manual")
     shared = paper(year: now, tier: "A*")
@@ -68,8 +68,8 @@ RSpec.describe TopicRanking do
     Authorship.create!(professor: carol, paper: solo, position: "last")
 
     rows = described_class.new([hit(shared, 1.0), hit(solo, 1.0)]).universities
-    expect(rows.map { |r| [r.rank, r.university, r.score, r.professors] }).to eq([[1, other, 1.85, 1], [2, uni, 1.0, 2]])
-    expect(rows.map(&:faculty_names)).to eq([[carol.name], [bob.name, alice.name]])
+    expect(rows.map { |row| [row.university, row.professors] }).to eq([[uni, 2], [other, 1]])
+    expect(rows.map(&:faculty_names)).to eq([[bob.name, alice.name], [carol.name]])
   end
 
   describe "venue weights" do

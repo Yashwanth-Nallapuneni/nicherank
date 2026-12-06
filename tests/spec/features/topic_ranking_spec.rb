@@ -44,18 +44,13 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     stub_query_embedding(topic_query => concept_vector(0))
   end
 
-  it "orders the faculty cards by topic score and shows each card's strongest papers" do
+  it "starts with schools and shows ranked faculty with evidence after choosing a school" do
     bob = professor_named("Bob Newcomer")
     paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
     search(topic_query)
 
-    expect(page).to have_css("h2", text: "Faculty working on this topic")
-    expect(card_names).to eq(["Alice Researcher", "Bob Newcomer"])
-    within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
-      expect(page).to have_text("2 matching papers · latest 2024")
-      expect(page).to have_link("Imitation learning from human video")
-      expect(page).to have_no_css("summary", exact_text: "Why this match?", visible: :all)
-    end
+    expect(page).to have_css("h2", exact_text: "Schools by matching faculty")
+    expect(page).to have_no_css("#faculty-in-papers")
     within('[data-testid="topic-university"]') do
       expect(page).to have_css("h3", exact_text: "Northbridge University")
       expect(page).to have_text("Alice Researcher and Bob Newcomer")
@@ -64,6 +59,12 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     end
     expect(page).to have_select("School", selected: uni.name)
     expect(page).to have_field("Search papers", with: topic_query)
+    expect(page).to have_css("h2", exact_text: "Matching faculty at Northbridge University")
+    expect(card_names).to eq(["Alice Researcher", "Bob Newcomer"])
+    within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
+      expect(page).to have_text("2 matching papers · latest 2024")
+      expect(page).to have_link("Imitation learning from human video")
+    end
   end
 
   it "lists faculty from the matching papers when the query matches no research" do
@@ -78,6 +79,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
   it "lists a professor's papers on the topic, best match first, with a timeline and match percentages" do
     reranker_scores("Imitation learning from human video" => 0.9, "Query optimization for column stores" => 0.8)
     search(topic_query)
+    click_link "View matching faculty"
     within("#faculty-in-papers") { click_link "Alice Researcher" }
 
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")

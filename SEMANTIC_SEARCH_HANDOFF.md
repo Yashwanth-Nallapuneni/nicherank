@@ -5,7 +5,7 @@ What is live on `main` and Heroku (`nicherank-app`, release v21, commit 8a2734a)
 ## What it does
 
 1. **One search box, ranked by meaning and keywords.** Every search merges full-text keyword matches with the papers closest in meaning to the query (Voyage embeddings), so papers that describe a topic in different words still show up. There are no modes any more.
-2. **Faculty ranked by topic.** The "Faculty working on this topic" cards above the papers are ordered by how much of each professor's work is about the query, with a per-paper score breakdown. "Universities strongest in this topic" sits under them.
+2. **Schools by matching faculty.** Topic results show schools in descending order by the number of matching faculty. Open a school to see its faculty, ranked by their work on the query, and their matching papers.
 3. **Profiles.** A professor page opened from a search lists their own papers on the topic, with match percentages and a by-year timeline. Every profile lists 8 professors with similar research.
 4. **Each work listed once.** A preprint and its published version, or journal and conference records of one paper, show as one result ("Also listed as preprint (2023)").
 
@@ -26,7 +26,7 @@ What is live on `main` and Heroku (`nicherank-app`, release v21, commit 8a2734a)
    - Venue grade: the best of `papers.venue_tier` and the `venue_rankings` that apply to the paper type (`VenueRating#applies_to?`, the same rule as the venue filter). A* 1, A or Q1 0.85, B 0.7, C 0.6, unrated 0.7, preprint 0.5.
    - Role: middle authors 0.6, first and last authors 1.
    - Copies of one work count once; the authors of every copy get credit, each with their strongest role.
-3. **University score**: the professors' contributions, with a paper shared by colleagues counted once per university.
+3. **University order** follows the number of distinct matching faculty. Schools with the same count appear alphabetically.
 4. **Cards** (`PaperSearchMatches#faculty(ranked:)`): the top 30 professors (`RankingsController::TOPIC_FACULTY`), 3 per page. Each card shows the professor's two strongest papers on the topic and an expandable breakdown. The School filter ranks only that school. Professors already shown as name matches are skipped.
 5. **Profiles** (`TopicSearch#papers_by`): the professor's own 100 nearest papers (`PROFESSOR_CANDIDATES`), scored the same way without the gate. They are not shown after a name search (`return_to=faculty_matches`). Similar professors: `ProfessorEmbedding.similar_to`.
 
@@ -52,7 +52,7 @@ Only the venue rating filter applies to search, matching the paper results; the 
 | `app/models/paper.rb` | `query_embedding`, `query_vector`, `semantic_ids`, `hybrid_ids`, `hybrid_versions`, `collapse_versions`, `ranked_page`. |
 | `app/models/semantic_index.rb` | Nearest papers with distances inside a scope (HNSW, `ef_search` 400, iterative scan). |
 | `app/models/topic_search.rb` | One topic search: nearest papers, reranking, cutoff, gate, duplicate copies, caching, reranker fallback. |
-| `app/models/topic_ranking.rb` | Professor and university scores and the per-paper breakdown. All weights are here (`Params`, `TIERS`). |
+| `app/models/topic_ranking.rb` | Professor scores and university counts. Faculty scoring weights are in `Params` and `TIERS`. |
 | `app/models/paper_search_matches.rb` | Faculty cards: ranked by topic, or from the matching papers. |
 | `app/models/professor_embedding.rb` | `rebuild`, `similar_to`, and `nearest` for the `/faculty` page. |
 | `app/controllers/rankings_controller.rb` | `hybrid_search`, keyword fallback, `topic_faculty`. |

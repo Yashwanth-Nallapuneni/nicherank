@@ -6,8 +6,10 @@
     <h2 id="faculty-in-papers-heading">
       <% if @related_professor %>
         <%= "Researchers similar to #{@related_professor.name}" %><%= " · #{@search_school.name}" if @search_school %>
+      <% elsif @search_school %>
+        <%= "Matching faculty at #{@search_school.name}" %>
       <% else %>
-        <%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %><%= " at #{@search_school.name}" if @search_school %>
+        Faculty in matching papers
       <% end %>
     </h2>
     <% if faculty.pages > 1 %>

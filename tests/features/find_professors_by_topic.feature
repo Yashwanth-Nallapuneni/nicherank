@@ -1,5 +1,4 @@
-# Topic ranking: the faculty cards of a search are ordered by how much of each professor's work is about
-# the query (Voyage embeddings + reranker), with universities ranked the same way.
+# Topic ranking groups matching faculty by university. Each school's faculty are ordered by their work on the query.
 Feature: Find professors working on a research topic
   Background:
     Given the following papers by professors are stored with embeddings:
@@ -11,15 +10,14 @@ Feature: Find professors working on a research topic
     And the embedding service places "teaching robots by showing them" at concept 0
     And I am viewing worldwide rankings for all areas from 2024 through 2024
 
-  # Story 14: As a student, I want professors ranked by how much of their work is about my topic,
-  # so that I can find the right advisor even when papers use different words.
+  # Story 14: As a student, I want to compare schools by how many faculty work on my topic and see their papers.
   @story_14
-  Scenario: Rank faculty and universities for a topic
+  Scenario: Compare schools by the number of matching faculty
+    Given "Carol Systems" from "Southfield University" is also an author of "Learning from kinesthetic teaching"
     When I search for "teaching robots by showing them"
-    Then I should see "Faculty working on this topic"
-    And "Alice Researcher" should be the top professor for the topic
-    And "Northbridge University" should be the strongest university for the topic
-    And I should see "2 matching papers · latest 2024"
+    Then I should see "Schools by matching faculty"
+    And "Southfield University" should be the first school by matching faculty
+    And I should see "2 matching faculty members"
 
   @story_14
   Scenario: Rank only one school's faculty
@@ -32,19 +30,20 @@ Feature: Find professors working on a research topic
     Given the reranker finds nothing relevant
     When I search for "teaching robots by showing them"
     Then I should see "Faculty in matching papers"
-    And I should not see "Schools with matching research"
+    And I should not see "Schools by matching faculty"
 
   @story_14
-  Scenario: Faculty are still ranked when the reranker is unavailable
+  Scenario: School results are still available when the reranker is unavailable
     Given the reranker is unavailable
     When I search for "teaching robots by showing them"
-    Then "Alice Researcher" should be the top professor for the topic
+    Then "Northbridge University" should be the first school by matching faculty
 
   # Story 16: As a student, I want to see professors with similar research, so that I can widen my shortlist.
   @story_16
   Scenario: See professors with similar research and their papers on my topic
     Given professor research profiles are up to date
     When I search for "teaching robots by showing them"
+    And I open the matching faculty at "Northbridge University"
     And I open "Alice Researcher" from the matching faculty
     Then I should see "Papers on “teaching robots by showing them”"
     And I should see "2 matching papers · latest 2024"
