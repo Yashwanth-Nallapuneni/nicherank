@@ -1,0 +1,13 @@
+<li class="faculty-result" data-testid="faculty-result">
+  <%= institution_logo(professor.university) %>
+  <div>
+    <h3><%= link_to professor.name, profile_path %></h3>
+    <p><%= professor.title %> · <%= link_to professor.university.name, school_rankings_path(professor.university) %></p>
+    <% if local_assigns[:publication_count] %>
+      <small>Profile based on <%= number_with_delimiter(publication_count) %> <%= "publication".pluralize(publication_count) %></small>
+    <% end %>
+  </div>
+  <% if professor.homepage_url.present? %>
+    <%= link_to "Website", professor.homepage_url, class: "faculty-website", aria: { label: "#{professor.name} website" } %>
+  <% end %>
+</li>

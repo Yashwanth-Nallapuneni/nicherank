@@ -1,5 +1,6 @@
 class RankingsController < ApplicationController
   MAX_QUERY = 300 # characters; longer searches are cut so each new query stays a small Voyage call
+  FACULTY_MATCH_LIMIT = 5
 
   before_action :set_view_state, only: %i[index faculty]
 
@@ -9,6 +10,7 @@ class RankingsController < ApplicationController
     @focused_school = University.find_by(id: school_id) if school_id.positive?
     return if @query.blank?
 
+    @faculty_matches = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
     hybrid_search
   end
 

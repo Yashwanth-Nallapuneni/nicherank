@@ -57,6 +57,17 @@ Feature: Search stored research papers
     Then I should see "No papers found"
     And I should see no paper results
 
+  Scenario: Find an advisor by name from the main search
+    Given the following universities and professors exist:
+      | university          | professor  |
+      | Columbia University | Josh Alman |
+    When I search for "josh alman"
+    Then I should see "Josh Alman" from "Columbia University" in the faculty matches
+    When I follow "Josh Alman"
+    Then I should see the professor profile for "Josh Alman"
+    When I follow "Back to faculty matches"
+    Then I should see "Josh Alman" from "Columbia University" in the faculty matches
+
   # Story 5: As a visitor, I want to clear my search so that I can return to the rankings.
   @story_5
   Scenario Outline: Clear a search

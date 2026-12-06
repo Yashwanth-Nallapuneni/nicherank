@@ -2,6 +2,8 @@
 <% if @faculty_back %><p><%= link_to "Back to faculty results", faculty_path(@faculty_back) %></p><% end %>
 <% if @return_paper_id %>
   <p><%= link_to "Back to paper results", root_path(@back.merge(anchor: "paper_#{@return_paper_id}")) %></p>
+<% elsif @return_to_faculty_matches %>
+  <p><%= link_to "Back to faculty matches", root_path(@back.merge(anchor: "faculty-matches")) %></p>
 <% else %>
   <p><%= link_to "Back to rankings", root_path(@back) %></p>
 <% end %>

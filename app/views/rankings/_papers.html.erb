@@ -1,5 +1,17 @@
 <% if @query.present? %>
   <section class="results">
+    <% search_state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
+    <% if @faculty_matches.present? %>
+      <section id="faculty-matches" class="faculty-matches" aria-labelledby="faculty-matches-heading" tabindex="-1">
+        <h2 id="faculty-matches-heading">Faculty matching “<%= @query %>”</h2>
+        <ul class="faculty-results">
+          <% @faculty_matches.each do |professor| %>
+            <%= render "professors/search_result", professor: professor,
+                       profile_path: professor_path(professor, search_state.merge(return_to: "faculty_matches")) %>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
     <h2>Papers matching “<%= @query %>”</h2>
     <% if @notice %>
       <p class="notice" role="status"><%= @notice %></p>
@@ -29,7 +41,6 @@
     <% if @papers.empty? %>
       <p>No papers found</p>
     <% else %>
-      <% search_state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
       <table data-testid="paper-results" class="papers-table">
         <thead>
           <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col">Venue</th></tr>

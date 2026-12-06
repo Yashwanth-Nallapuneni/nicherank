@@ -12,12 +12,14 @@ class ProfessorsController < ApplicationController
     query = params[:q].presence if params[:q].is_a?(String)
     paper_result = Integer(params[:paper_result], exception: false)
     @return_paper_id = paper_result if query && paper_result&.positive?
+    @return_to_faculty_matches = query.present? && params[:return_to] == "faculty_matches"
+    from_search_results = @return_paper_id || @return_to_faculty_matches
     @back = @filters.to_params.merge(
-      expand: (@professor.university_id unless @return_paper_id),
+      expand: (@professor.university_id unless from_search_results),
       view: ("saved" if params[:view] == "saved"),
       q: query,
-      sort: (params[:sort].presence_in(Paper::SORTS.keys) if @return_paper_id),
-      page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if @return_paper_id)
+      sort: (params[:sort].presence_in(Paper::SORTS.keys) if from_search_results),
+      page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if from_search_results)
     ).compact
   end
 end
