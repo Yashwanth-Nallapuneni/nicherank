@@ -5,7 +5,7 @@ require_relative "../support/ranking_helpers"
 require_relative "../support/embedding_helpers"
 
 # Story: As a student, I want the faculty for my search ordered by how much of their work is about my topic,
-# with the papers behind each score, so that I can find the right advisor.
+# with the papers that connect them to the query, so that I can find the right advisor.
 RSpec.describe "Topic ranking of faculty", type: :feature do
   include RankingHelpers
   include EmbeddingHelpers
@@ -44,7 +44,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     stub_query_embedding(topic_query => concept_vector(0))
   end
 
-  it "orders the faculty cards by topic score, with each card's strongest papers and a per-paper breakdown" do
+  it "orders the faculty cards by topic score and shows each card's strongest papers" do
     bob = professor_named("Bob Newcomer")
     paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
     search(topic_query)
@@ -53,10 +53,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(card_names).to eq(["Alice Researcher", "Bob Newcomer"])
     within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
       expect(page).to have_text("2 matching papers · latest 2024")
-      expect(page).to have_css("summary", exact_text: "Why this match?")
-      expect(page).to have_css('[data-testid="topic-professor-score"]', text: /\d/, visible: :all)
       expect(page).to have_link("Imitation learning from human video")
-      expect(all('[data-testid="score-breakdown"] li', visible: :all).size).to eq(2)
+      expect(page).to have_no_css("summary", exact_text: "Why this match?", visible: :all)
     end
     within('[data-testid="topic-university"]') do
       expect(page).to have_css("h3", exact_text: "Northbridge University")
@@ -73,7 +71,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     search(topic_query)
 
     expect(page).to have_css("h2", text: "Faculty in matching papers")
-    expect(page).not_to have_css('[data-testid="topic-score"]')
+    expect(page).not_to have_css(".topic-faculty-context")
     expect(page).not_to have_css('[data-testid="topic-universities"]')
   end
 
