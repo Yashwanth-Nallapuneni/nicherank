@@ -17,7 +17,7 @@
   </div>
   <% if @professor.title.present? %><p><%= @professor.title %></p><% end %>
   <p><%= link_to @professor.university.name, school_rankings_path(@professor.university) %><% if @professor.homepage_url.present? %> · <%= external_link_to "Website", @professor.homepage_url %><% end %></p>
-  <% if @filters.venue_rating %><p class="metadata">Venue rating: <%= VenueRating::OPTIONS.fetch(@filters.venue_rating) %></p><% end %>
+  <% if @filters.venue_rating && current != :publications %><p class="metadata">Venue rating: <%= VenueRating::OPTIONS.fetch(@filters.venue_rating) %></p><% end %>
 </header>
 
 <% context = profile_page_params %>

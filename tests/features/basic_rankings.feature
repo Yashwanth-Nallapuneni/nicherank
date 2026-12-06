@@ -129,3 +129,13 @@ Feature: Browse and filter university rankings
       | Neural models  | 2024 | NeurIPS |
     And I should not see "Neural baselines" or another professor's papers in that list
     And I should not see "Query planning" because it is outside the selected research area
+
+  Scenario: Filter a professor's publications before returning to my ranking selection
+    Given I am viewing rankings for only "Machine learning" from 2022 through 2024
+    When I expand "Northbridge University" and view Alice Researcher's papers
+    And I filter publications from 2019 through 2019
+    Then I should see exactly these papers with their years and venues:
+      | title            | year | venue   |
+      | Neural baselines | 2019 | NeurIPS |
+    When I follow "Back to rankings"
+    Then only "Machine learning" should remain selected

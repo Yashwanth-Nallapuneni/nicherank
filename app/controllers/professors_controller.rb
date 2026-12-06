@@ -15,7 +15,14 @@ class ProfessorsController < ApplicationController
   end
 
   def publications
-    papers = publications_for_professor.to_a
+    selection = params[:publication_filters]
+    overrides = if selection.is_a?(ActionController::Parameters)
+                  selection.permit(:from, :to, :venue_rating).to_h.symbolize_keys
+                else
+                  {}
+                end
+    @publication_filters = RankingFilters.new(@filters.to_params.merge(overrides))
+    papers = publications_for_professor(@publication_filters).to_a
     versions = Paper.collapse_versions(papers.map(&:id))
     by_id = papers.index_by(&:id)
     @papers = papers.select { |paper| versions.copies.key?(paper.id) }
@@ -32,7 +39,6 @@ class ProfessorsController < ApplicationController
     end
     @professor = Professor.includes(:university).find(params[:id])
     @filters = RankingFilters.new(params)
-    @publication_years_filtered = @filters.years_filtered?
     @saved_view = params[:view] == "saved"
     query = params[:q].strip.first(RankingsController::MAX_QUERY).presence if params[:q].is_a?(String)
     @query = query.to_s
@@ -64,10 +70,10 @@ class ProfessorsController < ApplicationController
     ).compact
   end
 
-  def publications_for_professor
-    return Ranking.new(@filters).papers_for(@professor) if @ranking_publications
+  def publications_for_professor(filters = @filters)
+    return Ranking.new(filters).papers_for(@professor) if @ranking_publications
 
-    @professor.listed_publications(@filters)
+    @professor.listed_publications(filters)
   end
 
   # The professor's papers on the searched topic; nil, with a notice, when search by meaning is unavailable.

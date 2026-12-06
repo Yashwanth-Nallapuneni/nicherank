@@ -10,18 +10,7 @@
       <%= select_tag :search_school, options_from_collection_for_select(@search_schools, :id, :name, @search_school&.id), include_blank: "All schools" %>
     </div>
   <% end %>
-  <div>
-    <%= label_tag :from, "From year" %>
-    <%= select_tag :from, options_for_select(RankingFilters.year_options, @filters.from) %>
-  </div>
-  <div>
-    <%= label_tag :to, "To year" %>
-    <%= select_tag :to, options_for_select(RankingFilters.year_options, @filters.to) %>
-  </div>
-  <div>
-    <%= label_tag :venue_rating, "Venue rating" %>
-    <%= select_tag :venue_rating, options_for_select(VenueRating::OPTIONS.map { |value, label| [label, value] }, @filters.venue_rating.to_s) %>
-  </div>
+  <%= render "shared/paper_filter_fields", filters: @filters, scope: nil %>
   <%= submit_tag "Apply filters", name: nil %>
   <% if @search_school %>
     <%= link_to "Clear school", root_path(search_navigation_params.except(:search_school, :topic_faculty_page)), class: "reset" %>

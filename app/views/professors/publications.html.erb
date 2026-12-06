@@ -3,10 +3,9 @@
   <section class="profile-publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading">Publications</h2>
     <% if @ranking_publications %>
-      <p class="metadata">Papers included in rankings · <%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %> · <%= @filters.from %>–<%= @filters.to %></p>
-    <% elsif @publication_years_filtered %>
-      <p class="metadata"><%= @filters.from %>–<%= @filters.to %></p>
+      <p class="metadata">Papers included in rankings · <%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %></p>
     <% end %>
+    <%= render "publication_filters" %>
     <%= render "publications_table" %>
   </section>
 </div>
