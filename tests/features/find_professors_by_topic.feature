@@ -19,12 +19,12 @@ Feature: Find professors working on a research topic
     Then I should see "Faculty working on this topic"
     And "Alice Researcher" should be the top professor for the topic
     And "Northbridge University" should be the strongest university for the topic
-    And I should see "from 2 on-topic papers, newest 2024"
+    And I should see "2 matching papers · latest 2024"
 
   @story_14
   Scenario: Rank only one school's faculty
     When I search for "teaching robots by showing them"
-    And I choose the school "Southfield University" for the search
+    And I open the matching faculty at "Southfield University"
     Then "Bob Newcomer" should be the top professor for the topic
 
   @story_14
@@ -32,7 +32,7 @@ Feature: Find professors working on a research topic
     Given the reranker finds nothing relevant
     When I search for "teaching robots by showing them"
     Then I should see "Faculty in matching papers"
-    And I should not see "Universities strongest in this topic"
+    And I should not see "Schools with matching research"
 
   @story_14
   Scenario: Faculty are still ranked when the reranker is unavailable
@@ -47,5 +47,5 @@ Feature: Find professors working on a research topic
     When I search for "teaching robots by showing them"
     And I open "Alice Researcher" from the matching faculty
     Then I should see "Papers on “teaching robots by showing them”"
-    And I should see "By year: 2024: 2"
+    And I should see "2 matching papers · latest 2024"
     And "Bob Newcomer" should be the most similar professor

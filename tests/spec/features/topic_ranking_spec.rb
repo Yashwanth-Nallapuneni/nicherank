@@ -52,12 +52,20 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_css("h2", text: "Faculty working on this topic")
     expect(card_names).to eq(["Alice Researcher", "Bob Newcomer"])
     within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
-      expect(page).to have_css('[data-testid="topic-professor-score"]', text: /\d/)
-      expect(page).to have_text("from 2 on-topic papers, newest 2024")
+      expect(page).to have_text("2 matching papers · latest 2024")
+      expect(page).to have_css("summary", exact_text: "Why this match?")
+      expect(page).to have_css('[data-testid="topic-professor-score"]', text: /\d/, visible: :all)
       expect(page).to have_link("Imitation learning from human video")
       expect(all('[data-testid="score-breakdown"] li', visible: :all).size).to eq(2)
     end
-    expect(page).to have_css('[data-testid="topic-university"]', text: "Northbridge University")
+    within('[data-testid="topic-university"]') do
+      expect(page).to have_css("h3", exact_text: "Northbridge University")
+      expect(page).to have_text("Alice Researcher and Bob Newcomer")
+      expect(page).to have_text("2 matching faculty members")
+      click_link "View matching faculty"
+    end
+    expect(page).to have_select("School", selected: uni.name)
+    expect(page).to have_field("Search papers", with: topic_query)
   end
 
   it "lists faculty from the matching papers when the query matches no research" do
@@ -75,7 +83,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     within("#faculty-in-papers") { click_link "Alice Researcher" }
 
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")
-    expect(page).to have_css('[data-testid="topic-timeline"]', text: "By year: 2024: 2")
+    expect(page).to have_text("2 matching papers · latest 2024")
+    expect(page).to have_css('[data-testid="topic-timeline"] li', text: "2024 · 2 papers", visible: :all)
     rows = all('[data-testid="professor-topic-paper"]')
     expect(rows.map { |row| row.find('[data-testid="paper-title"]').text }).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     expect(rows.map { |row| row.find('[data-testid="topic-match"]').text }).to eq(%w[90% 80%])
@@ -100,13 +109,18 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="professor-topic-papers"]')
   end
 
-  it "shows professors with similar research, nearest first" do
+  it "shows similar professors before the general publication list and keeps the search context" do
     paper_by(professor_named("Bob Similar"), "Imitation from demonstrations", concept_vector(0, toward: 2, weight: 1.0))
     paper_by(professor_named("Carol Distant"), "Sparse linear algebra", concept_vector(4))
     ProfessorEmbedding.rebuild
-    visit professor_path(alice)
+    visit professor_path(alice, q: topic_query, search_school: uni.id, return_to: "faculty_in_papers")
 
-    expect(all('[data-testid="similar-professors"] li').map { |li| li.text[/\A[\w ]+/] }).to eq(["Bob Similar", "Carol Distant"])
+    expect(all('[data-testid="similar-professors"] a').map(&:text)).to eq(["Bob Similar", "Carol Distant"])
+    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research", "Publications"])
+    click_link "Bob Similar"
+    click_link "Back to matching faculty"
+    expect(page).to have_select("School", selected: uni.name)
+    expect(page).to have_field("Search papers", with: topic_query)
   end
 
   it "still shows a professor page when similar professors can't be read" do

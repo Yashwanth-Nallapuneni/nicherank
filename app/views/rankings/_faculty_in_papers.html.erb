@@ -3,7 +3,9 @@
 <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1"
          data-faculty-page="<%= faculty.number %>" <%= "hidden" if faculty.matches.empty? %>>
   <div class="faculty-in-papers-header">
-    <h2 id="faculty-in-papers-heading"><%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %></h2>
+    <h2 id="faculty-in-papers-heading">
+      <%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %><%= " at #{@search_school.name}" if @search_school %>
+    </h2>
     <% if faculty.pages > 1 %>
       <% faculty_state = search_state.merge(page: @page, anchor: "faculty-in-papers") %>
       <nav class="pagination faculty-pagination" aria-label="Matching faculty pages">
