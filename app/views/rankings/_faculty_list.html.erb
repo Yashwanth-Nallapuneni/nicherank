@@ -3,7 +3,10 @@
   <% professors.each do |professor| %>
     <li data-testid="faculty-row">
       <span data-testid="faculty-name"><%= professor.homepage_url.present? ? external_link_to(professor.name, professor.homepage_url) : professor.name %></span>
-      <%= link_to "View papers", publications_professor_path(professor, state), class: "papers-link" %>
+      <div class="bookmark-actions">
+        <%= link_to "View papers", publications_professor_path(professor, state), class: "papers-link" %>
+        <%= render "shared/save_button", record: professor %>
+      </div>
     </li>
   <% end %>
 </ul>

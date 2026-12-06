@@ -4,12 +4,17 @@
 <% elsif @faculty_return %>
   <% label, anchor = @faculty_return %>
   <p><%= link_to label, root_path(@back.merge(anchor: anchor)) %></p>
+<% elsif @saved_view %>
+  <p><%= link_to "Back to Saved", root_path(view: "saved") %></p>
 <% else %>
   <p><%= link_to "Back to rankings", root_path(@back) %></p>
 <% end %>
 
 <header class="profile-header">
-  <h1><%= @professor.name %></h1>
+  <div class="profile-name">
+    <h1><%= @professor.name %></h1>
+    <%= render "shared/save_button", record: @professor %>
+  </div>
   <% if @professor.title.present? %><p><%= @professor.title %></p><% end %>
   <p><%= link_to @professor.university.name, school_rankings_path(@professor.university) %><% if @professor.homepage_url.present? %> · <%= external_link_to "Website", @professor.homepage_url %><% end %></p>
   <% if @filters.venue_rating %><p class="metadata">Venue rating: <%= VenueRating::OPTIONS.fetch(@filters.venue_rating) %></p><% end %>

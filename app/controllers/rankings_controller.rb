@@ -6,6 +6,11 @@ class RankingsController < ApplicationController
   before_action :set_view_state, only: %i[index faculty]
 
   def index
+    if @saved_view
+      @saved_schools = University.order(:name, :id)
+      return render "saved"
+    end
+
     @expanded = integer_param(:expand)
     school_id = integer_param(:school)
     @focused_school = University.find_by(id: school_id) if school_id.positive?
@@ -30,7 +35,7 @@ class RankingsController < ApplicationController
     @filters = RankingFilters.new(params)
     @ranking = Ranking.new(@filters)
     @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
-    @saved_view = params[:view] == "saved"
+    @saved_view = params[:view] == "saved" && @query.blank?
     @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
   end
 

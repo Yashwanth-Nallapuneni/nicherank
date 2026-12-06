@@ -16,7 +16,7 @@ Feature: Explore publications by venue quality
       | NeurIPS | conference | icore2026 | A*      |
     And I am viewing worldwide rankings for all areas from 2024 through 2024
 
-  Scenario: Keep a rating selection while browsing faculty, paper sorting and Saved
+  Scenario: Keep a rating selection while browsing faculty and sorting papers
     Given the embedding service is down
     When I choose the venue rating "ICORE 2026 · A*"
     And I search for "learning"
@@ -28,8 +28,6 @@ Feature: Explore publications by venue quality
     And I should see "Learning at NeurIPS"
     And I should not see "Learning at SIGMOD"
     When I follow "Back to matching faculty"
-    Then the venue rating selection should be "ICORE 2026 · A*"
-    When I open the saved version of these rated rankings
     Then the venue rating selection should be "ICORE 2026 · A*"
 
   Scenario: Distinguish journal sources and avoid duplicate search results
