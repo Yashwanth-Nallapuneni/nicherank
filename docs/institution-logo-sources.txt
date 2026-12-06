@@ -6,8 +6,9 @@ ApplicationHelper::INSTITUTION_LOGOS. Logos remain the property of their
 respective institutions; their inclusion identifies schools in the rankings.
 The font license does not apply to these marks.
 
-Carnegie Mellon University (I74973139), cmu.ico
-https://www.cmu.edu/themes/custom/cmu_base/favicon.ico
+Carnegie Mellon University (I74973139), cmu.png
+https://live-cmu-brand.pantheonsite.io/sites/default/files/cmu-brand-files/inline-images/cmu-wordmark-square-w-on-r%201.png
+https://www.cmu.edu/brand/brand-guidelines/visual-identity/logos.html
 
 Massachusetts Institute of Technology (I63966007), mit.svg
 https://www.mit.edu/
@@ -33,10 +34,10 @@ https://www.washington.edu/wp-content/themes/uw_brand/inc/logo-generator/logo-w.
 https://www.washington.edu/brand/brand-elements/logos/
 
 Cornell University (I205783295), cornell.png
-https://www.cornell.edu/favicon-96x96.png
+https://www.cornell.edu/apple-touch-icon.png
 
-University of California San Diego (I36258959), ucsd.ico
-https://ucsd.edu/favicon.ico
+University of California San Diego (I36258959), ucsd.png
+https://ucsdtritons.com/images/logos/site/site.png
 
 University of Michigan (I27837315), michigan.svg
 https://commons.wikimedia.org/wiki/File:Michigan_Wolverines_logo.svg
@@ -59,17 +60,21 @@ https://www.utexas.edu/apple-touch-icon.png
 University of Wisconsin-Madison (I135310074), wisc.svg
 https://brand.wisc.edu/content/themes/uw-theme-gutenberg/assets/images/favicon.svg
 
-Princeton University (I20089843), princeton.ico
-https://www.princeton.edu/favicon.ico
+Princeton University (I20089843), princeton.png
+https://mbraverm.princeton.edu/media/princeton-shield-square.png
+https://visualidentity.princeton.edu/about/about
 
 University of Pennsylvania (I79576946), upenn.ico
 https://www.upenn.edu/themes/custom/penn_global/assets/img/simplified-shield.ico
 
-Columbia University (I78577930), columbia.png
-https://www.columbia.edu/content/themes/custom/columbia/favicon-crown.png
+Columbia University (I78577930), columbia.svg
+https://visualidentity.columbia.edu/themes/custom/columbia/assets/img/cu-blue-logo.svg
+The vector path elements for the crown from the university site.
 
-University of California Los Angeles (I161318765), ucla.png
-https://www.ucla.edu/img/apple-touch-icon.png
+University of California Los Angeles (I161318765), ucla.svg
+https://www.ucla.edu/img/logo-ucla.svg
+https://brand.ucla.edu/identity/logos-and-marks/campus-logo
+The original white SVG artwork is presented on a UCLA Blue tile.
 
 University of Southern California (I1174212), usc.png
 https://www.usc.edu/wp-content/themes/usc-communications-2023/favicon/apple-touch-icon.png
@@ -93,8 +98,8 @@ University of California Riverside (I103635307), ucr.png
 https://academicpersonnel.ucr.edu/sites/default/files/ucr_icon_whtbg.png
 https://brand.ucr.edu/ucr-monogram
 
-University of Virginia (I51556381), virginia.ico
-https://www.virginia.edu/assets/images/favicon.ico
+University of Virginia (I51556381), virginia.svg
+https://commons.wikimedia.org/wiki/File:University_of_Virginia_Rotunda_logo.svg
 
 Rutgers University (I102322142), rutgers.ico
 https://www.rutgers.edu/themes/custom/rutgers_edu/favicon.ico
@@ -108,8 +113,9 @@ https://www.duke.edu/wp-content/uploads/2025/12/cropped-dfavicon-1-180x180.png
 Brown University (I27804330), brown.png
 https://www.brown.edu/themes/custom/brown/static/apple-touch-icon.png
 
-Boston University (I111088046), bu.png
-https://www.bu.edu/home/img/apple-touch-icon-precomposed.png
+Boston University (I111088046), bu.svg
+https://www.bu.edu/devcom/files/2010/04/BUBrand_Guidelines_book.pdf#page=7
+The vector artwork for the BU icon from the published brand guide.
 
 University at Buffalo (I63190737), buffalo.svg
 https://commons.wikimedia.org/wiki/File:Buffalo_Bulls_logo.svg
@@ -124,8 +130,10 @@ https://www.cs.jhu.edu/wp-content/themes/wse/favicons/apple-touch-icon.png
 Pennsylvania State University (I130769515), psu.png
 https://www.psu.edu/favicon.ico?favicon.17szk1izblhmq.ico
 
-University of California Santa Barbara (I154570441), ucsb.png
-https://www.ucsb.edu/themes/ucsb/favicon.ico
+University of California Santa Barbara (I154570441), ucsb.svg
+https://www.case.org/system/files/media/file/2019-UC-Santa-Barbara-Visual-Identity-Guidelines.pdf#page=11
+https://brand.ucsb.edu/visual-identity/university-marks/secondary-tab
+The navy secondary tab vector artwork from the published brand guide.
 
 University of California Santa Cruz (I185103710), ucsc.png
 https://www.ucsc.edu/wp-content/uploads/2023/09/UCSC-Logo-White-reversed-copy-240x240.png
@@ -164,10 +172,11 @@ North Carolina State University (I137902535), ncsu.svg
 https://cdn.ncsu.edu/brand-assets/favicons/favicon.svg
 
 University of Colorado Boulder (I188538660), colorado.png
-https://www.colorado.edu/themes/custom/boulder_base/favicon.png
+https://www.colorado.edu/imc/sites/default/files/2025-07/athletics%20interlocking%20CU.png
+https://www.colorado.edu/imc/cu-boulder-brand/campus-lockups-and-marks
 
-Arizona State University (I55732556), asu.ico
-https://www.asu.edu/themes/custom/asu_edu/favicon.ico
+Arizona State University (I55732556), asu.png
+https://engineering.asu.edu/wp-content/uploads/sites/36/2018/12/favicon-196x196.png
 
 Ohio State University (I52357470), osu.svg
 https://library.osu.edu/themes/custom/cletus/design-system/bux-composer/dist/images/favicons/icon.svg
