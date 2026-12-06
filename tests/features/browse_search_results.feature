@@ -17,9 +17,10 @@ Feature: Browse paper search results
     Then I should see "Robotics study" papers numbered 1 through 50 in order
     When I go to the "Next" page of search results
     Then I should see "Robotics study" papers numbered 51 through 51 in order
-    And my research area, year and location filters should be unchanged
     When I go to the "Previous" page of search results
     Then I should see "Robotics study" papers numbered 1 through 50 in order
+    When I follow "Rankings"
+    Then my research area, year and location filters should be unchanged
 
   # Story 13: Sort matching papers to find newer or older research.
   @story_13

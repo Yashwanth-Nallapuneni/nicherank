@@ -22,25 +22,24 @@ RSpec.describe "Institution sorting", type: :feature do
 
   it "keeps institution sorting separate from paper sorting and pagination" do
     open_rankings(areas: ["Machine learning"])
+    select "Lowest score", from: "Sort institutions"
+    click_button "Update rankings"
+    expect(names).to eq(["Alpha University", "Zebra University"])
+
     fill_in "Search papers", with: "graph"
     click_button "Search"
     select "Year (newest first)", from: "Sort by"
     click_button "Sort"
 
-    select "Lowest score", from: "Sort institutions"
-    click_button "Update rankings"
-    expect(names).to eq(["Alpha University", "Zebra University"])
     expect(page).to have_select("Sort by", selected: "Year (newest first)")
-    expect(page).to have_checked_field("Machine learning")
-    expect(page).to have_field("Search papers", with: "graph")
+    expect(page).to have_no_select("Sort institutions")
 
     click_link "Next"
-    expect(page).to have_select("Sort institutions", selected: "Lowest score")
     select "Relevance", from: "Sort by"
     click_button "Sort"
-    expect(names).to eq(["Alpha University", "Zebra University"])
     click_button "Clear search"
     expect(page).to have_select("Sort institutions", selected: "Lowest score")
+    expect(page).to have_checked_field("Machine learning")
     expect(names).to eq(["Alpha University", "Zebra University"])
   end
 end

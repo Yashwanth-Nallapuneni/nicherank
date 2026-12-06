@@ -120,6 +120,17 @@ Then("I should see {string} from {string} in the faculty matches") do |name, uni
   end
 end
 
+Then("I should see {string} with {string} in the matching faculty") do |name, title|
+  within(find('#faculty-in-papers [data-testid="faculty-result"]', text: name)) do
+    expect(page).to have_link(name)
+    expect(page).to have_link(title)
+  end
+end
+
+When("I follow {string} in the matching faculty") do |label|
+  within("#faculty-in-papers") { click_link label }
+end
+
 Then("I should see {string}") do |text|
   expect(page).to have_text(text)
 end

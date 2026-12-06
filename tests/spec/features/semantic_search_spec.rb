@@ -48,9 +48,8 @@ RSpec.describe "Default paper search", type: :feature do
     click_button "Sort"
     expect(titles).to include("Imitation learning from human video")
 
-    within(find('[data-testid="ranking-row"]', text: "Northbridge University")) { click_button "Show faculty" }
-    click_link "View papers"
-    click_link "Back to rankings"
+    within("#faculty-in-papers") { click_link alice.name }
+    click_link "Back to matching faculty"
     expect(titles).to include("Imitation learning from human video")
   end
 

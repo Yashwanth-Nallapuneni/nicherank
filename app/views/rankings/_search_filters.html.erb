@@ -1,0 +1,21 @@
+<% @filters.to_params.except(:venue_rating).each do |name, value| %>
+  <% Array(value).each do |entry| %>
+    <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, entry, id: nil) %>
+  <% end %>
+<% end %>
+<div class="search-filters">
+  <% if @search_schools.any? %>
+    <div>
+      <%= label_tag :search_school, "School" %>
+      <%= select_tag :search_school, options_from_collection_for_select(@search_schools, :id, :name, @search_school&.id), include_blank: "All schools" %>
+    </div>
+  <% end %>
+  <div>
+    <%= label_tag :venue_rating, "Venue rating" %>
+    <%= select_tag :venue_rating, options_for_select(VenueRating::OPTIONS.map { |value, label| [label, value] }, @filters.venue_rating.to_s) %>
+  </div>
+  <%= submit_tag "Apply filters", name: nil %>
+  <% if @search_school || @filters.venue_rating %>
+    <%= link_to "Reset", root_path(search_navigation_params.except(:search_school, :venue_rating)), class: "reset" %>
+  <% end %>
+</div>

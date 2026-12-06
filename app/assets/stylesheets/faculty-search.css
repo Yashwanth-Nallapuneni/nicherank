@@ -18,6 +18,10 @@
 .faculty-result h3 { font-size: 1rem; margin-bottom: 5px; overflow-wrap: anywhere; }
 .faculty-result p { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
 .faculty-result small { display: block; color: var(--muted); margin-top: 7px; }
+.faculty-paper-links { margin: 8px 0 0; padding: 0; list-style: none; font-size: .875rem; overflow-wrap: anywhere; }
+.faculty-paper-links li + li { margin-top: 4px; }
+.faculty-paper-links span { margin-inline-start: .25em; color: var(--muted); white-space: nowrap; }
+#faculty-in-papers .faculty-result { align-items: flex-start; }
 .faculty-website { margin-left: auto; font-size: .8125rem; }
 @media (max-width: 720px) {
   .topbar-inner { height: auto; min-height: 66px; flex-wrap: wrap; gap: 10px; padding-top: 12px; }

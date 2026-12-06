@@ -68,6 +68,16 @@ Feature: Search stored research papers
     When I follow "Back to faculty matches"
     Then I should see "Josh Alman" from "Columbia University" in the faculty matches
 
+  # Story 15: As a prospective PhD student, I want to see faculty and the papers connecting them
+  # to my search so that I can find potential advisors at a school I am considering.
+  Scenario: Find faculty through matching papers and narrow the search to their school
+    When I search for "neural"
+    Then I should see "Ben Researcher" with "Graph neural networks" in the matching faculty
+    When I follow "Lakeside University" in the matching faculty
+    Then I should see "Ben Researcher" with "Graph neural networks" in the matching faculty
+    And I should see exactly one result for "Graph neural networks"
+    And I should not see "Learning representations" in the search results
+
   # Story 5: As a visitor, I want to clear my search so that I can return to the rankings.
   @story_5
   Scenario Outline: Clear a search

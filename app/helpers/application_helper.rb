@@ -107,9 +107,14 @@ module ApplicationHelper
     @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence).compact
   end
 
+  def search_navigation_params
+    faculty_navigation_params.merge(search_school: @search_school&.id,
+                                    expand: (@expanded if @expanded.positive?),
+                                    sort: (@sort if @sort != "relevance")).compact
+  end
+
   def ranking_navigation_params
     return @back.except(:expand) if @back
-    @filters.to_params.merge(q: @query.presence, sort: @sort,
-                             page: @page, expand: (@expanded if @expanded.to_i.positive?)).compact
+    @filters.to_params.merge(expand: (@expanded if @expanded.to_i.positive?)).compact
   end
 end

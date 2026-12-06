@@ -15,11 +15,11 @@ RSpec.describe "Saved institution navigation", type: :feature do
 
   it "carries the saved view through search sorting, pagination, clearing and filters" do
     visit "/?view=saved&q=graph&from=2022&to=2024"
-    expect(page).to have_css("h1", exact_text: "Saved institutions")
+    expect(page).to have_css("h1", exact_text: "Search results")
     select "Year (newest first)", from: "Sort by"
     click_button "Sort"
     click_link "Next"
-    expect(page).to have_css("h1", exact_text: "Saved institutions")
+    expect(page).to have_css("h1", exact_text: "Search results")
     expect(page).to have_field("Search papers", with: "graph")
     click_button "Clear search"
     expect(page).to have_css("h1", exact_text: "Saved institutions")

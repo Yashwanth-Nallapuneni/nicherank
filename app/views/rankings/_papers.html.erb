@@ -1,21 +1,33 @@
 <% if @query.present? %>
   <section class="results">
-    <% search_state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
+    <% search_state = search_navigation_params %>
+    <% if @notice %>
+      <p class="notice" role="status"><%= @notice %></p>
+    <% end %>
     <% if @faculty_matches.present? %>
       <section id="faculty-matches" class="faculty-matches" aria-labelledby="faculty-matches-heading" tabindex="-1">
         <h2 id="faculty-matches-heading">Faculty matching “<%= @query %>”</h2>
         <ul class="faculty-results">
           <% @faculty_matches.each do |professor| %>
             <%= render "professors/search_result", professor: professor,
-                       profile_path: professor_path(professor, search_state.merge(return_to: "faculty_matches")) %>
+                       profile_path: professor_path(professor, search_state.merge(page: @page, return_to: "faculty_matches")) %>
           <% end %>
         </ul>
       </section>
     <% end %>
-    <h2>Papers matching “<%= @query %>”</h2>
-    <% if @notice %>
-      <p class="notice" role="status"><%= @notice %></p>
+    <% if @faculty_in_papers.any? %>
+      <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1">
+        <h2 id="faculty-in-papers-heading">Faculty in matching papers</h2>
+        <ul class="faculty-results">
+          <% @faculty_in_papers.each do |match| %>
+            <%= render "professors/search_result", professor: match.professor, matching_papers: match.papers,
+                       profile_path: professor_path(match.professor, search_state.merge(page: @page, return_to: "faculty_in_papers")),
+                       school_path: root_path(search_state.merge(search_school: match.professor.university_id)) %>
+          <% end %>
+        </ul>
+      </section>
     <% end %>
+    <h2 id="matching-papers-heading">Papers matching “<%= @query %>”</h2>
     <% unless @papers.empty? %>
       <div class="results-bar">
         <% if @page == 1 && @total > @papers.size %>
@@ -24,10 +36,7 @@
           <p>Showing papers <%= (@page - 1) * Paper::SEARCH_LIMIT + 1 %>–<%= (@page - 1) * Paper::SEARCH_LIMIT + @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> matching papers</p>
         <% end %>
         <%= form_with url: root_path, method: :get, local: true, class: "sort-form" do %>
-          <%= hidden_field_tag :view, "saved", id: nil if @saved_view %>
-          <%= hidden_field_tag :q, @query, id: nil %>
-          <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
-          <% @filters.to_params.each do |name, value| %>
+          <% search_state.except(:sort).each do |name, value| %>
             <% Array(value).each do |v| %>
               <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, v, id: nil) %>
             <% end %>
@@ -41,41 +50,42 @@
     <% if @papers.empty? %>
       <p>No papers found</p>
     <% else %>
-      <table data-testid="paper-results" class="papers-table">
-        <thead>
-          <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col">Venue</th></tr>
-        </thead>
-        <tbody>
-          <% @papers.each do |paper| %>
-            <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result">
-              <td class="year"><%= paper.year %></td>
-              <td>
-                <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
-                <% if (others = @other_versions[paper.id]) %>
-                  <span data-testid="other-versions" class="other-versions">Also listed as <%= others.map { |type, year| "#{type.tr('-', ' ')} (#{year})" }.to_sentence %></span>
-                <% end %>
-              </td>
-              <td>
-                <ul class="paper-authors">
-                  <% paper.professors.each do |professor| %>
-                    <li data-testid="paper-author" class="author-cols">
-                      <%= link_to professor.name, professor_path(professor, search_state.merge(paper_result: paper.id)) %>
-                      <%= link_to professor.university.name, school_rankings_path(professor.university) %>
-                    </li>
+      <div class="table-scroll" role="region" aria-labelledby="matching-papers-heading" tabindex="0">
+        <table data-testid="paper-results" class="papers-table">
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col">Venue</th></tr>
+          </thead>
+          <tbody>
+            <% @papers.each do |paper| %>
+              <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result">
+                <td class="year"><%= paper.year %></td>
+                <td>
+                  <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+                  <% if (others = @other_versions[paper.id]) %>
+                    <span data-testid="other-versions" class="other-versions">Also listed as <%= others.map { |type, year| "#{type.tr('-', ' ')} (#{year})" }.to_sentence %></span>
                   <% end %>
-                </ul>
-              </td>
-              <td><%= render "papers/venue", paper: paper %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
+                </td>
+                <td>
+                  <ul class="paper-authors">
+                    <% paper.professors.each do |professor| %>
+                      <li data-testid="paper-author" class="author-cols">
+                        <%= link_to professor.name, professor_path(professor, search_state.merge(page: @page, paper_result: paper.id)) %>
+                        <%= link_to professor.university.name, school_rankings_path(professor.university) %>
+                      </li>
+                    <% end %>
+                  </ul>
+                </td>
+                <td><%= render "papers/venue", paper: paper %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
       <% if @pages > 1 %>
-        <% page_state = search_state.merge(expand: (@expanded if @expanded.positive?)).compact %>
         <nav class="pagination" aria-label="Search result pages" data-expansion-links>
           <% if @page > 1 %>
-            <%= link_to "First", root_path(page_state.merge(page: 1)), aria: { label: "First page" } %>
-            <%= link_to "Previous", root_path(page_state.merge(page: @page - 1)), rel: "prev" %>
+            <%= link_to "First", root_path(search_state.merge(page: 1)), aria: { label: "First page" } %>
+            <%= link_to "Previous", root_path(search_state.merge(page: @page - 1)), rel: "prev" %>
           <% end %>
           <%# Page numbers: always 1 and the last page, plus two either side of the current page. %>
           <% shown = ([1, @pages] + ((@page - 2)..(@page + 2)).to_a).select { |n| n.between?(1, @pages) }.uniq.sort %>
@@ -85,13 +95,13 @@
             <% if n == @page %>
               <span class="current" aria-current="page"><%= n %></span>
             <% else %>
-              <%= link_to n, root_path(page_state.merge(page: n)), aria: { label: "Page #{n}" } %>
+              <%= link_to n, root_path(search_state.merge(page: n)), aria: { label: "Page #{n}" } %>
             <% end %>
             <% previous = n %>
           <% end %>
           <% if @page < @pages %>
-            <%= link_to "Next", root_path(page_state.merge(page: @page + 1)), rel: "next" %>
-            <%= link_to "Last", root_path(page_state.merge(page: @pages)), aria: { label: "Last page" } %>
+            <%= link_to "Next", root_path(search_state.merge(page: @page + 1)), rel: "next" %>
+            <%= link_to "Last", root_path(search_state.merge(page: @pages)), aria: { label: "Last page" } %>
           <% end %>
         </nav>
       <% end %>
