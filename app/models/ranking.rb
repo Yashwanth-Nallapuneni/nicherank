@@ -58,8 +58,14 @@ class Ranking
     end
   end
 
+  # Every page shows the ranking, and computing it scans all qualifying papers, so scores are
+  # cached per filter selection. The key holds everything `papers` depends on. A data load
+  # shows up within CACHE_FOR (or at once after a restart, since the cache is in memory).
+  CACHE_FOR = 10.minutes
+
   def scores
-    @scores ||= begin
+    @scores ||= Rails.cache.fetch(["ranking-scores", @filters.venue_rating, @filters.from, @filters.to, @filters.areas.sort],
+                                  expires_in: CACHE_FOR) do
       # Attach each author's institution before calculating credit. Joining professors
       # after grouping papers can make PostgreSQL rescan all credited authors per professor.
       credit = Authorship.joins(:professor).where(paper_id: papers.select(:id))

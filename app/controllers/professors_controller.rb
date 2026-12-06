@@ -12,7 +12,7 @@ class ProfessorsController < ApplicationController
     @back = @filters.to_params.merge(
       expand: @professor.university_id,
       view: ("saved" if params[:view] == "saved"),
-      q: params[:q].presence,
+      q: (params[:q].presence if params[:q].is_a?(String)), # q[a]=b would break url_for in the back link
       mode: params[:mode].presence_in(%w[semantic hybrid])
     ).compact
   end

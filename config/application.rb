@@ -38,5 +38,9 @@ module Repo
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Gzip pages and assets for browsers that accept it. Result pages are 130-185 KB of HTML.
+    # Placed before ActionDispatch::Static so stylesheets and scripts are compressed too.
+    config.middleware.insert_before ActionDispatch::Static, Rack::Deflater
   end
 end
