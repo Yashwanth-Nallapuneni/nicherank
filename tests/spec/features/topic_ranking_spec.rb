@@ -76,15 +76,15 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="topic-universities"]')
   end
 
-  it "lists a professor's papers on the topic, best match first, with a timeline and match percentages" do
+  it "lists a professor's papers on the topic, best match first, with match percentages" do
     reranker_scores("Imitation learning from human video" => 0.9, "Query optimization for column stores" => 0.8)
     search(topic_query)
     click_link "View matching faculty"
     within("#faculty-in-papers") { click_link "Alice Researcher" }
 
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")
+    expect(page).to have_no_css('[data-testid="professor-papers"]')
     expect(page).to have_text("2 matching papers · latest 2024")
-    expect(page).to have_css('[data-testid="topic-timeline"] li', text: "2024 · 2 papers", visible: :all)
     rows = all('[data-testid="professor-topic-paper"]')
     expect(rows.map { |row| row.find('[data-testid="paper-title"]').text }).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     expect(rows.map { |row| row.find('[data-testid="topic-match"]').text }).to eq(%w[90% 80%])
@@ -99,6 +99,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     visit professor_path(bob, q: topic_query)
 
     expect(page).to have_css('[data-testid="no-topic-papers"]', text: "No papers by Bob Systems on “#{topic_query}”")
+    expect(page).to have_css('[data-testid="professor-papers"]', text: "Join ordering for column stores")
   end
 
   it "shows no topic papers after a search for the professor's name" do
@@ -194,7 +195,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     visit professor_path(alice, q: topic_query, search_school: uni.id, return_to: "faculty_in_papers")
 
     expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to eq(["Bob Similar", "Carol Distant"])
-    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research", "Recent publications"])
+    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research"])
     click_link "Bob Similar"
     click_link "Back to matching faculty"
     expect(page).to have_select("School", selected: uni.name)

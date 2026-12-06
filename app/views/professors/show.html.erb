@@ -6,17 +6,7 @@
   <% if @topic_papers&.any? %>
     <section class="topic-papers" aria-labelledby="topic-papers-heading">
       <h2 id="topic-papers-heading" tabindex="-1">Papers on “<%= @query %>”</h2>
-      <% matched_papers = @topic_papers.map(&:first) %>
-      <p class="metadata"><%= topic_paper_summary(matched_papers) %></p>
-      <% years = topic_timeline(matched_papers) %>
-      <% if years.any? %>
-        <details class="topic-timeline">
-          <summary>Publications by year</summary>
-          <ul data-testid="topic-timeline">
-            <% years.each do |year, count| %><li><%= year %> · <%= pluralize(count, "paper") %></li><% end %>
-          </ul>
-        </details>
-      <% end %>
+      <p class="metadata"><%= topic_paper_summary(@topic_papers.map(&:first)) %></p>
       <div class="table-scroll">
         <table data-testid="professor-topic-papers" class="papers-table">
           <caption class="sr-only">Papers on this topic, best match first</caption>
@@ -45,8 +35,10 @@
     <p class="notice sr-only" data-faculty-page-status role="status"></p>
   <% end %>
 
-  <section class="profile-publications" aria-labelledby="publications-heading">
-    <h2 id="publications-heading">Recent publications</h2>
-    <%= render "publications_table" %>
-  </section>
+  <% if @papers %>
+    <section class="profile-publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Recent publications</h2>
+      <%= render "publications_table" %>
+    </section>
+  <% end %>
 </div>
