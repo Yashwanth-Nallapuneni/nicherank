@@ -6,16 +6,14 @@
     <% end %>
     <% unless @papers.empty? %>
       <div class="results-bar">
-        <% found = @mode == "keyword" ? "matching papers" : "closest papers" %>
         <% if @page == 1 && @total > @papers.size %>
-          <p>Showing the top <%= @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> <%= found %></p>
+          <p>Showing the top <%= @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> matching papers</p>
         <% elsif @page > 1 && @papers.any? %>
-          <p>Showing papers <%= (@page - 1) * Paper::SEARCH_LIMIT + 1 %>–<%= (@page - 1) * Paper::SEARCH_LIMIT + @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> <%= found %></p>
+          <p>Showing papers <%= (@page - 1) * Paper::SEARCH_LIMIT + 1 %>–<%= (@page - 1) * Paper::SEARCH_LIMIT + @papers.size %> of <%= @total_capped ? "#{@total}+" : @total %> matching papers</p>
         <% end %>
         <%= form_with url: root_path, method: :get, local: true, class: "sort-form" do %>
           <%= hidden_field_tag :view, "saved", id: nil if @saved_view %>
           <%= hidden_field_tag :q, @query, id: nil %>
-          <%= hidden_field_tag :mode, @mode, id: nil if @mode != "keyword" %>
           <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
           <% @filters.to_params.each do |name, value| %>
             <% Array(value).each do |v| %>
@@ -58,7 +56,7 @@
         </tbody>
       </table>
       <% if @pages > 1 %>
-        <% page_state = @filters.to_params.merge(view: ("saved" if @saved_view), q: @query, mode: (@mode if @mode != "keyword"), sort: (@sort if @sort != "relevance"), expand: (@expanded if @expanded.positive?)).compact %>
+        <% page_state = @filters.to_params.merge(view: ("saved" if @saved_view), q: @query, sort: (@sort if @sort != "relevance"), expand: (@expanded if @expanded.positive?)).compact %>
         <nav class="pagination" aria-label="Search result pages" data-expansion-links>
           <% if @page > 1 %>
             <%= link_to "First", root_path(page_state.merge(page: 1)), aria: { label: "First page" } %>

@@ -84,13 +84,12 @@ module ApplicationHelper
   def faculty_search_active? = controller_name == "researchers" || @faculty_back.present?
 
   def faculty_navigation_params
-    @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence,
-                             mode: (@mode if @mode != "keyword" && @query.present?)).compact
+    @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence).compact
   end
 
   def ranking_navigation_params
     return @back.except(:expand) if @back
-    @filters.to_params.merge(q: @query.presence, mode: @mode, sort: @sort,
+    @filters.to_params.merge(q: @query.presence, sort: @sort,
                              page: @page, expand: (@expanded if @expanded.to_i.positive?)).compact
   end
 end

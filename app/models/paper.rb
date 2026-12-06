@@ -15,6 +15,7 @@ class Paper < ApplicationRecord
   COUNT_CAP = 1000
   SEMANTIC_LIMIT = 200 # semantic and hybrid modes rank the closest 200 papers
   RRF_K = 60           # Reciprocal Rank Fusion constant (Cormack et al. 2009)
+  HYBRID_CACHE_FOR = 10.minutes
 
   # Versions of one work (see collapse_versions). Published versions are kept over chapters and preprints.
   VERSION_PREFERENCE = { "conference-paper" => 0, "article" => 0, "book-chapter" => 1, "preprint" => 2 }.freeze
@@ -118,13 +119,24 @@ class Paper < ApplicationRecord
 
   # Keyword and semantic rankings merged with Reciprocal Rank Fusion: score = sum of 1 / (RRF_K + rank).
   def self.hybrid_ids(query, venue_rating: nil)
+    # If meaning search fails, the keyword fallback ranks its own results.
+    semantic = semantic_ids(query, venue_rating: venue_rating)
     keyword = matching(query).with_venue_rating(venue_rating).order(Arel.sql("ts_rank(papers.search_vector, #{tsquery(query)}) DESC, papers.id"))
                              .limit(SEMANTIC_LIMIT).pluck(:id)
     scores = Hash.new(0.0)
-    [keyword, semantic_ids(query, venue_rating: venue_rating)].each do |ids|
+    [keyword, semantic].each do |ids|
       ids.each_with_index { |id, i| scores[id] += 1.0 / (RRF_K + i + 1) }
     end
     scores.sort_by { |id, score| [-score, id] }.first(SEMANTIC_LIMIT).map(&:first)
+  end
+
+  # Sorting and paging only change how this ranked set is displayed. Keep the
+  # original text in the key because it also drives the PostgreSQL keyword search.
+  def self.hybrid_versions(query, venue_rating: nil)
+    rating = VenueRating.normalize(venue_rating)
+    Rails.cache.fetch(["hybrid-versions", VoyageClient::MODEL, query, rating], expires_in: HYBRID_CACHE_FOR) do
+      collapse_versions(hybrid_ids(query, venue_rating: rating))
+    end
   end
 
   # Ranked ids with each work listed once. Some works are stored more than once (a preprint and

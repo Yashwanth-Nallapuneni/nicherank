@@ -17,14 +17,12 @@ Feature: Explore publications by venue quality
     And I am viewing worldwide rankings for all areas from 2024 through 2024
 
   Scenario: Keep a rating selection while browsing faculty, paper sorting and Saved
+    Given the embedding service is down
     When I choose the venue rating "ICORE 2026 · A*"
     And I search for "learning"
-    Then I should see exactly one result for "Learning at NeurIPS"
-    And I should see "ICORE 2026 · A*"
-    Given the embedding service is down
-    When I search by "Meaning (semantic)" for "learning"
     Then I should see "Search by meaning is unavailable right now"
     And I should see exactly one result for "Learning at NeurIPS"
+    And I should see "ICORE 2026 · A*"
     When I sort the rated papers and browse their professor
     Then I should see "Venue rating: ICORE 2026 · A*"
     And I should see "Learning at NeurIPS"

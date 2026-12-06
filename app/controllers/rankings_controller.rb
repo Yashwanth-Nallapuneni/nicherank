@@ -1,15 +1,13 @@
 class RankingsController < ApplicationController
   MAX_QUERY = 300 # characters; longer searches are cut so each new query stays a small Voyage call
-  MODES = { "keyword" => "Keyword", "semantic" => "Meaning (semantic)", "hybrid" => "Both (hybrid)" }.freeze
 
   before_action :set_view_state, only: %i[index faculty]
 
   def index
     @expanded = integer_param(:expand)
-    @other_versions = {} # kept paper id => versions left out of meaning results (Paper.collapse_versions)
     return if @query.blank?
 
-    @mode == "keyword" ? keyword_search : meaning_search
+    hybrid_search
   end
 
   def faculty
@@ -25,10 +23,10 @@ class RankingsController < ApplicationController
     @saved_view = params[:view] == "saved"
     @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
     @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
-    @mode = MODES.key?(params[:mode]) ? params[:mode] : "keyword"
   end
 
   def keyword_search
+    @other_versions = {}
     # At most COUNT_CAP + 1 ids, so broad queries stay bounded and show "1000+".
     ids = Paper.keyword_ids(@query, sort: @sort, venue_rating: @filters.venue_rating)
     @total_capped = ids.size > Paper::COUNT_CAP
@@ -37,11 +35,8 @@ class RankingsController < ApplicationController
     paginate { |page| Paper.ranked_page(ids, page: page) } # ids are already in display order
   end
 
-  # Semantic and hybrid modes need the Voyage API and the embeddings table; fall back to keywords without them.
-  def meaning_search
-    options = @filters.venue_rating ? { venue_rating: @filters.venue_rating } : {}
-    ids = @mode == "semantic" ? Paper.semantic_ids(@query, **options) : Paper.hybrid_ids(@query, **options)
-    versions = Paper.collapse_versions(ids)
+  def hybrid_search
+    versions = Paper.hybrid_versions(@query, venue_rating: @filters.venue_rating)
     @other_versions = versions.hidden
     @total = versions.ids.size
     paginate { |page| Paper.ranked_page(versions.ids, page: page, sort: @sort) }
@@ -52,8 +47,6 @@ class RankingsController < ApplicationController
               else
                 "Search by meaning is unavailable right now, so these are keyword results."
               end
-    @mode = "keyword"
-    @other_versions = {}
     keyword_search
   end
 
