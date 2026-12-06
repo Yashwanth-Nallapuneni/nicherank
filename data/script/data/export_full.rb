@@ -115,6 +115,8 @@ if $PROGRAM_NAME == __FILE__
   output = File.join(root, 'data/output/full')
   exporter = NicheRank::Exporter.new(universities: universities, professors: professors, aliases: aliases, works: works.values,
     tiers: NicheRank.read_csv(File.join(manual, 'venue_tiers.csv')), cutoff: cutoff, keep_empty_professors: true,
+    venue_backfill: File.exist?(File.join(manual, 'venue_backfill.csv')) ? NicheRank.read_csv(File.join(manual, 'venue_backfill.csv')).to_h { |r| [r['openalex_id'], r['venue']] } : {},
+    paper_merges: File.exist?(File.join(manual, 'paper_merges.csv')) ? NicheRank.read_csv(File.join(manual, 'paper_merges.csv')) : [],
     dedup_series_titles: File.exist?(File.join(manual, 'dedup_series_titles.csv')) ? NicheRank.read_csv(File.join(manual, 'dedup_series_titles.csv')).map { |r| r['venue'] } : nil)
   scope = universities.size == 10 ? 'ten_school_available_profiles' : "#{universities.size}_school_available_profiles"
   manifest = exporter.export(output, scope: scope, extra_review: extra)
