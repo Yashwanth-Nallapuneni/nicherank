@@ -145,6 +145,19 @@ RSpec.describe Ranking do
 
       expect(scores).to eq("Northbridge University" => 1.0)
     end
+
+    it "fails immediately when another transaction is writing ranking data" do
+      # The test transaction already holds a write lock from creating the professors.
+      connection_options = Paper.connection.raw_connection.conninfo_hash.compact_blank
+      PG.connect(connection_options) do |refresh_connection|
+        expect do
+          refresh_connection.transaction do |connection|
+            connection.exec("SET LOCAL statement_timeout = '2s'")
+            connection.exec(Rails.root.join("db/university_ranking_credits.sql").read)
+          end
+        end.to raise_error(PG::LockNotAvailable)
+      end
+    end
   end
 
   context "with a cache" do

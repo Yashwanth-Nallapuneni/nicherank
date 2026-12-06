@@ -1,6 +1,7 @@
 -- Run in one transaction as the data owner via bin/rails rankings:precompute.
--- Keep source writes and another refresh from racing with the snapshot.
-LOCK TABLE public.professors, public.papers, public.authorships IN SHARE ROW EXCLUSIVE MODE;
+-- Take the source locks before changing the summary. Waiting for a writer here
+-- could deadlock if that writer still needs a table already locked by the refresh.
+LOCK TABLE public.professors, public.papers, public.authorships IN SHARE ROW EXCLUSIVE MODE NOWAIT;
 
 CREATE TABLE IF NOT EXISTS public.university_ranking_invalidations (
   transaction_id xid8 PRIMARY KEY
