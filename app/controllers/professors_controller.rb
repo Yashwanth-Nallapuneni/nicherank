@@ -6,7 +6,7 @@ class ProfessorsController < ApplicationController
     @related_faculty_page = @similar.number
     return render partial: "related_faculty" if params[:fragment] == "related_faculty"
 
-    @papers = publications_for_professor.limit(3).load
+    @papers = publications_for_professor.limit(5).load
     @topic_papers = topic_papers if @query.present? && !params[:return_to].in?(%w[faculty_matches related_faculty])
   end
 

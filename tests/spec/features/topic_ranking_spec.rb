@@ -114,6 +114,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     preprint.update!(paper_type: "preprint", year: 2023)
     second_work = paper_by(alice, "Query optimization for distributed stores", concept_vector(2))
     [published, preprint, second_work].each { |paper| Authorship.create!(professor: collaborator, paper:) }
+    paper_by(alice, "Early experiments in robotics", concept_vector(0)).update!(year: 2020)
+    paper_by(alice, "Recent experiments in robotics", concept_vector(0)).update!(year: 2025)
     ["Bob Similar", "Carol Similar", "Evan Similar"].each do |name|
       paper_by(professor_named(name), "Robot demonstrations by #{name}", concept_vector(0))
     end
@@ -141,7 +143,11 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
       click_link "Next faculty page"
     end
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
-    expect(page).to have_css('[data-testid="professor-paper"]', count: 3)
+    within('[data-testid="professor-papers"]') do
+      expect(page).to have_css('[data-testid="professor-paper"]', count: 5)
+      expect(first('[data-testid="paper-title"]').text).to eq("Recent experiments in robotics")
+      expect(page).to have_no_link("Early experiments in robotics")
+    end
     click_link "Similar faculty"
     expect(page).to have_current_path(similar_faculty_professor_path(alice), ignore_query: true)
     expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to include(collaborator.name, *remaining)
@@ -149,7 +155,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_no_link("Next faculty page")
     click_link "Publications"
     expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
-    expect(page).to have_css('[data-testid="professor-paper"]', count: 4)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 6)
+    expect(page).to have_link("Early experiments in robotics")
     click_link "Back to profile"
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
     click_link "Back to faculty matches"
