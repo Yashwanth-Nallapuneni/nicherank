@@ -1,6 +1,6 @@
 <% context = profile_page_params %>
 <%= form_with url: publications_professor_path(@professor), method: :get, local: true,
-              class: "search-filters", aria: { label: "Publication filters" } do %>
+              html: { class: "search-filters", aria: { label: "Publication filters" } } do %>
   <% context.each do |name, value| %>
     <% Array(value).each do |entry| %>
       <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, entry, id: nil) %>
