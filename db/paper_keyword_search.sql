@@ -27,6 +27,10 @@ CREATE OR REPLACE TRIGGER sync_paper_keyword_search
 AFTER INSERT OR UPDATE OF id, year, venue, paper_type, search_vector ON public.papers
 FOR EACH ROW EXECUTE FUNCTION public.sync_paper_keyword_search();
 
+-- A restore that bypasses triggers can also bypass the cascading delete.
+DELETE FROM public.paper_keyword_search AS document
+WHERE NOT EXISTS (SELECT 1 FROM public.papers WHERE papers.id = document.id);
+
 INSERT INTO public.paper_keyword_search AS document (id, year, venue, paper_type, search_vector)
 SELECT id, year, venue, paper_type, search_vector FROM public.papers
 ON CONFLICT (id) DO UPDATE SET

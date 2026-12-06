@@ -33,4 +33,27 @@ RSpec.describe "The keyword search table" do
 
     expect(Paper.keyword_ids('"distributed consensus"')).to eq([paper.id])
   end
+
+  it "reconciles missing, stale and orphaned search rows when reinstalled" do
+    connection = Paper.connection
+    stale = Paper.create!(openalex_id: "W956003", title: "Old title", year: 2024, paper_type: "article")
+    connection.execute("ALTER TABLE public.papers DISABLE TRIGGER sync_paper_keyword_search")
+    stale.update!(title: "Revised title")
+    missing = Paper.create!(openalex_id: "W956004", title: "Imported paper", year: 2024, paper_type: "article")
+
+    # Simulate a bypassed cascade without requiring a superuser in the test database.
+    connection.execute("ALTER TABLE public.paper_keyword_search DROP CONSTRAINT paper_keyword_search_id_fkey")
+    connection.execute(<<~SQL)
+      INSERT INTO public.paper_keyword_search (id, year, paper_type, search_vector)
+      VALUES (-1, 2024, 'article', to_tsvector('english', 'Removed paper'))
+    SQL
+    connection.execute(Rails.root.join("db/paper_keyword_search.sql").read)
+
+    expect(Paper.keyword_ids('"removed paper"')).to be_empty
+    expect(Paper.keyword_ids('"old title"')).to be_empty
+    expect(Paper.keyword_ids('"revised title"')).to eq([stale.id])
+    expect(Paper.keyword_ids('"imported paper"')).to eq([missing.id])
+    missing.update!(title: "Later edit")
+    expect(Paper.keyword_ids('"later edit"')).to eq([missing.id])
+  end
 end
