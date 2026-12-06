@@ -1,14 +1,28 @@
 <div class="table-scroll">
-  <table data-testid="professor-papers" class="papers-table">
-    <thead>
-      <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">Venue</th></tr>
+  <table data-testid="professor-papers" class="papers-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader">Venue</th></tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       <% @papers.each do |paper| %>
-        <tr data-testid="professor-paper">
-        <td data-testid="paper-year" class="year"><%= paper.year || "—" %></td>
-          <td data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
-          <td><%= render "papers/venue", paper: paper %></td>
+        <tr data-testid="professor-paper" role="row">
+          <td data-testid="paper-year" class="year" role="cell"><%= paper.year || "—" %></td>
+          <td class="paper-title" role="cell">
+            <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+            <% if @publication_versions && @publication_versions.fetch(paper.id).size > 1 %>
+              <details class="publication-versions">
+                <% versions = @publication_versions.fetch(paper.id).reject { |version| version.id == paper.id } %>
+                <summary><%= pluralize(versions.size, "other version") %></summary>
+                <ul>
+                  <% versions.each do |version| %>
+                    <% label = [version.paper_type.tr("-", " ").capitalize, version.year, VenueName.display(version.venue)].compact.join(" · ") %>
+                    <li><%= external_link_to label, paper_source_url(version) %></li>
+                  <% end %>
+                </ul>
+              </details>
+            <% end %>
+          </td>
+          <td class="paper-venue" role="cell"><%= render "papers/venue", paper: paper %></td>
         </tr>
       <% end %>
     </tbody>
