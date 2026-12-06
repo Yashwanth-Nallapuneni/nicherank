@@ -8,16 +8,14 @@ class ProfessorsController < ApplicationController
     @professor = Professor.includes(:university).find(params[:id])
     @filters = RankingFilters.new(params)
     @saved_view = params[:view] == "saved"
-    @papers = Ranking.new(@filters).papers_for(@professor)
     query = params[:q].strip.first(RankingsController::MAX_QUERY).presence if params[:q].is_a?(String)
     @query = query.to_s
-    @topic_papers = topic_papers if query && params[:return_to] != "faculty_matches" # not after a name search
-    @similar = similar_professors
     paper_result = Integer(params[:paper_result], exception: false)
     @return_paper_id = paper_result if query && paper_result&.positive?
     @faculty_return = {
       "faculty_matches" => ["Back to faculty matches", "faculty-matches"],
-      "faculty_in_papers" => ["Back to matching faculty", "faculty-in-papers"]
+      "faculty_in_papers" => ["Back to matching faculty", "faculty-in-papers"],
+      "related_faculty" => ["Back to similar faculty", "faculty-in-papers"]
     }[params[:return_to]] if query
     from_search_results = @return_paper_id || @faculty_return
     @back = @filters.to_params.merge(
@@ -29,6 +27,12 @@ class ProfessorsController < ApplicationController
       sort: (params[:sort].presence_in(Paper::SORTS.keys) if from_search_results),
       page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if from_search_results)
     ).compact
+
+    @similar = RelatedFaculty.new(@professor).page(Integer(params[:related_faculty_page], exception: false).to_i)
+    return render partial: "related_faculty" if params[:fragment] == "related_faculty"
+
+    @papers = Ranking.new(@filters).papers_for(@professor)
+    @topic_papers = topic_papers if query && !params[:return_to].in?(%w[faculty_matches related_faculty])
   end
 
   private
@@ -40,13 +44,5 @@ class ProfessorsController < ApplicationController
     Rails.logger.warn("Topic papers unavailable: #{e.class}: #{e.message}")
     @notice = "Search by meaning is unavailable right now, so papers on your topic are hidden."
     nil
-  end
-
-  # Similar professors need only the database; the page still loads if professor_embeddings is missing.
-  def similar_professors
-    ProfessorEmbedding.similar_to(@professor).load
-  rescue ActiveRecord::StatementInvalid => e
-    Rails.logger.warn("Similar professors unavailable: #{e.class}: #{e.message}")
-    []
   end
 end

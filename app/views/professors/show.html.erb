@@ -17,10 +17,10 @@
   </header>
 
   <% if @notice %><p class="notice" role="status"><%= @notice %></p><% end %>
-  <% if @topic_papers&.any? || @similar.any? %>
+  <% if @topic_papers&.any? || @similar.matches.any? %>
     <nav class="section-links" aria-label="Jump to profile sections">
       <%= link_to "Topic papers", "#topic-papers-heading" if @topic_papers&.any? %>
-      <%= link_to "Similar faculty", "#similar-heading" if @similar.any? %>
+      <%= link_to "Similar faculty", "#similar-heading" if @similar.matches.any? %>
       <%= link_to "Publications", "#publications-heading" %>
     </nav>
   <% end %>
@@ -62,19 +62,9 @@
     <p data-testid="no-topic-papers">No papers by <%= @professor.name %> on “<%= @query %>” in this selection.</p>
   <% end %>
 
-  <% if @similar.any? %>
-    <section class="similar-professors" aria-labelledby="similar-heading">
-      <h2 id="similar-heading" tabindex="-1">Professors with similar research</h2>
-      <% profile_context = @back.merge(return_to: (params[:return_to] if @faculty_return), paper_result: @return_paper_id).compact %>
-      <ul data-testid="similar-professors" role="list">
-        <% @similar.each do |professor| %>
-          <li>
-            <%= link_to professor.name, professor_path(professor, profile_context) %>
-            <span><%= professor.university.name %></span>
-          </li>
-        <% end %>
-      </ul>
-    </section>
+  <% if @similar.matches.any? %>
+    <%= render "related_faculty" %>
+    <p class="notice sr-only" data-faculty-page-status role="status"></p>
   <% end %>
 
   <section class="profile-publications" aria-labelledby="publications-heading">

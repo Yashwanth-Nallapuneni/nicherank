@@ -49,3 +49,12 @@ Feature: Find professors working on a research topic
     Then I should see "Papers on “teaching robots by showing them”"
     And I should see "2 matching papers · latest 2024"
     And "Bob Newcomer" should be the most similar professor
+
+  Scenario: Discover a professor's collaborators from a name search
+    Given "Carol Systems" from "Southfield University" is also an author of "Imitation learning from human video"
+    When I search for "Alice Researcher"
+    Then I should see "Researchers similar to Alice Researcher"
+    And "Carol Systems" should be the top professor for the topic
+    And I should see "Coauthored 1 paper"
+    When I follow "Alice Researcher"
+    Then "Carol Systems" should be the most similar professor

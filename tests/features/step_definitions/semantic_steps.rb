@@ -60,5 +60,5 @@ Then("{string} should be the strongest university for the topic") do |name|
 end
 
 Then("{string} should be the most similar professor") do |name|
-  expect(first('[data-testid="similar-professors"] li').text).to start_with(name)
+  expect(first('[data-testid="similar-professors"] h3').text).to eq(name)
 end

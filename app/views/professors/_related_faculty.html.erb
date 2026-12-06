@@ -1,0 +1,23 @@
+<section id="related-faculty" class="faculty-matches similar-professors" aria-labelledby="similar-heading" tabindex="-1"
+         data-faculty-page="<%= @similar.number %>" data-faculty-page-param="related_faculty_page"
+         data-faculty-fragment="related_faculty" <%= "hidden" if @similar.matches.empty? %>>
+  <% context = @back.merge(return_to: (params[:return_to] if @faculty_return), paper_result: @return_paper_id).compact %>
+  <% if @faculty_back %>
+    <% context = context.merge(faculty_q: @faculty_back[:q], faculty_institution: @faculty_back[:institution], faculty_page: @faculty_back[:page]).compact %>
+  <% end %>
+  <div class="faculty-in-papers-header">
+    <h2 id="similar-heading">Professors with similar research</h2>
+    <% if @similar.pages > 1 %>
+      <% page_state = context.merge(anchor: "related-faculty") %>
+      <%= render "shared/faculty_pagination", faculty: @similar, label: "Related faculty pages",
+                 previous_path: professor_path(@professor, page_state.merge(related_faculty_page: @similar.number - 1)),
+                 next_path: professor_path(@professor, page_state.merge(related_faculty_page: @similar.number + 1)) %>
+    <% end %>
+  </div>
+  <ul class="faculty-results" data-testid="similar-professors" role="list">
+    <% @similar.matches.each do |match| %>
+      <%= render "professors/search_result", professor: match.professor, related: match, matching_papers: [match.shared_paper].compact,
+                 profile_path: professor_path(match.professor, context) %>
+    <% end %>
+  </ul>
+</section>

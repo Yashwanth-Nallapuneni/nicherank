@@ -1,0 +1,15 @@
+<% if faculty.pages > 1 %>
+  <nav class="pagination faculty-pagination" aria-label="<%= label %>">
+    <% if faculty.number > 1 %>
+      <%= link_to previous_path, class: "faculty-page-prev", data: { faculty_arrow: "prev" } do %>
+        <%= ui_icon(:chevron) %><span class="sr-only">Previous faculty page</span>
+      <% end %>
+    <% end %>
+    <span data-faculty-page-label>Page <%= faculty.number %> of <%= faculty.pages %></span>
+    <% if faculty.number < faculty.pages %>
+      <%= link_to next_path, class: "faculty-page-next", data: { faculty_arrow: "next" } do %>
+        <%= ui_icon(:chevron) %><span class="sr-only">Next faculty page</span>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>
