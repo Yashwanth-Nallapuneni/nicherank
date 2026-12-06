@@ -1,5 +1,5 @@
 # Creates the local test database and loads Suhruth's frozen schema (data/db/postgres/schema.sql)
-# plus our additive search tables.
+# plus our additive search and ranking tables.
 # Shared by RSpec and Cucumber. Refuses anything but a local test database, because an
 # exported DATABASE_URL overrides config/database.yml and could point at the real data.
 abort "Tests must run with RAILS_ENV=test (got #{Rails.env})." unless Rails.env.test?
@@ -26,6 +26,12 @@ unless ActiveRecord::Base.connection.table_exists?(:paper_keyword_search)
   connection = ActiveRecord::Base.connection
   connection.transaction do
     connection.execute(Rails.root.join("db/paper_keyword_search.sql").read)
+  end
+end
+unless ActiveRecord::Base.connection.table_exists?(:university_ranking_invalidations)
+  connection = ActiveRecord::Base.connection
+  connection.transaction do
+    connection.execute(Rails.root.join("db/university_ranking_credits.sql").read)
   end
 end
 

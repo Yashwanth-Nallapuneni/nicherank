@@ -95,6 +95,50 @@ RSpec.describe Ranking do
     expect(ranking(institution_sort: "name").rows.map(&:university)).to eq([north, lake])
   end
 
+  context "with precomputed credits" do
+    def refresh_credits
+      Paper.connection.execute(Rails.root.join("db/university_ranking_credits.sql").read)
+    end
+
+    it "uses the same credits and filters as the live ranking" do
+      paper([alice, dana, ben], venue: "NeurIPS")
+      paper(ben, year: 2023, venue: "SIGMOD")
+      paper(dana, year: 2023, venue: "NeurIPS", type: "preprint")
+      VenueRating.create!(venue: "NeurIPS", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
+
+      cases = [ranking, ranking(areas: ["Machine learning"], to: "2022", venue_rating: "icore2026:A*"),
+               ranking(areas: ["Databases"], from: "2023", venue_rating: "unrated"), ranking(to: "2015")]
+      expected = cases.map { |candidate| candidate.send(:live_scores) }
+      refresh_credits
+
+      cases.zip(expected).each do |candidate, live|
+        expect(candidate).not_to receive(:live_scores)
+        actual = candidate.rows.to_h { |row| [row.university.id, row.score] }
+        expect(actual).to eq(live.transform_values { |score| score.to_f.round(2) })
+      end
+    end
+
+    it "uses live scores after a source changes and returns to precomputed scores after refresh" do
+      publication = paper([alice, ben])
+      refresh_credits
+      expect(scores).to eq("Northbridge University" => 0.5, "Lakeside University" => 0.5)
+
+      ben.update!(university: north)
+      expect(scores).to eq("Northbridge University" => 1.0)
+      refresh_credits
+
+      Authorship.where(paper_id: publication.id, professor_id: alice.id).delete_all
+      publication.update!(year: 2023)
+      expect(scores(ranking(from: "2023"))).to eq("Northbridge University" => 1.0)
+      expect(scores(ranking(to: "2022"))).to be_empty
+
+      refresh_credits
+      candidate = ranking(from: "2023")
+      expect(candidate).not_to receive(:live_scores)
+      expect(scores(candidate)).to eq("Northbridge University" => 1.0)
+    end
+  end
+
   context "with a cache" do
     include ActiveSupport::Testing::TimeHelpers
 

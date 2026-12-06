@@ -66,14 +66,37 @@ class Ranking
   def scores
     @scores ||= Rails.cache.fetch(["ranking-scores", @filters.venue_rating, @filters.from, @filters.to, @filters.areas.sort],
                                   expires_in: CACHE_FOR) do
-      # Attach each author's institution before calculating credit. Joining professors
-      # after grouping papers can make PostgreSQL rescan all credited authors per professor.
-      credit = Authorship.joins(:professor).where(paper_id: papers.select(:id))
-                         .select("professors.university_id, 1.0 / count(*) OVER (PARTITION BY authorships.paper_id) AS credit")
-      Authorship.from(credit, :credited)
-                .group("credited.university_id")
-                .sum("credited.credit")
-                .transform_values { |score| score.to_f.round(2) }
+      (precomputed_scores || live_scores).transform_values { |score| score.to_f.round(2) }
     end
+  end
+
+  def precomputed_scores
+    connection = Paper.connection
+    return unless connection.select_value(<<~SQL)
+      SELECT has_table_privilege(to_regclass('public.university_ranking_invalidations'), 'SELECT')
+         AND has_table_privilege(to_regclass('public.university_ranking_credits'), 'SELECT')
+    SQL
+
+    totals = papers.from("public.university_ranking_credits AS papers").group("papers.university_id")
+                   .select("papers.university_id, sum(papers.credit) AS score")
+    # Read invalidations and credits in the same snapshot. A clean summary with no matches
+    # still returns one row so the caller can distinguish it from a dirty summary.
+    results = connection.select_rows(<<~SQL)
+      SELECT totals.university_id, totals.score
+      FROM (VALUES (1)) AS snapshot(id)
+      LEFT JOIN (#{totals.to_sql}) AS totals ON TRUE
+      WHERE NOT EXISTS (SELECT 1 FROM public.university_ranking_invalidations)
+    SQL
+    return if results.empty?
+
+    results.filter_map { |id, score| [id.to_i, score] if id }.to_h
+  end
+
+  def live_scores
+    # Attach each author's institution before calculating credit. Joining professors
+    # after grouping papers can make PostgreSQL rescan all credited authors per professor.
+    credit = Authorship.joins(:professor).where(paper_id: papers.select(:id))
+                       .select("professors.university_id, 1.0 / count(*) OVER (PARTITION BY authorships.paper_id) AS credit")
+    Authorship.from(credit, :credited).group("credited.university_id").sum("credited.credit")
   end
 end
