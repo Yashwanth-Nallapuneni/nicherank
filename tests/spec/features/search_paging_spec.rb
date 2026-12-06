@@ -106,6 +106,41 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
     expect(result_titles).to eq(first_page)
   end
 
+  it "links to paper sources and brings an advisor's visitor back to the same search result" do
+    stub_const("Paper::SEARCH_LIMIT", 2)
+    papers.first.update!(doi: "10.1234/graph%28one%29")
+    visit root_path(q: "graph", sort: "year_asc", from: 2022, to: 2024)
+
+    expect(page).to have_link("Graph learning one", href: "https://doi.org/10.1234/graph%28one%29")
+    expect(page).to have_link("Graph learning two", href: "https://openalex.org/W940002")
+    click_link "Next"
+    within('[data-testid="paper-results"]') { click_link alice.name }
+    expect(page).to have_css("h1", exact_text: alice.name)
+    expect(page).to have_link("Graph learning one", href: "https://doi.org/10.1234/graph%28one%29")
+
+    back_url = URI.parse(find_link("Back to paper results")[:href])
+    expect(back_url.fragment).to eq("paper_#{papers.third.id}")
+    expect(URI.decode_www_form(back_url.query).to_h).to include("q" => "graph", "page" => "2", "sort" => "year_asc", "from" => "2022")
+    click_link "Back to paper results"
+    expect(result_titles).to eq(["Graph learning three"])
+  end
+
+  it "explains when the linked school has no rank under the current filters" do
+    open_rankings(areas: ["Databases"])
+    search_for "graph"
+    anchor = "ranking_university_#{northbridge.id}"
+    within('[data-testid="paper-results"]') do
+      school = first(:link, northbridge.name)
+      expect(URI.parse(school[:href]).fragment).to eq(anchor)
+      school.click
+    end
+
+    expect(page).to have_no_css('[data-testid="paper-results"]')
+    expect(find("##{anchor}")).to have_text("Northbridge University has no rank under these filters.")
+    click_link "Reset ranking filters"
+    expect(find("##{anchor}")).to have_css('[data-testid="rank"]', exact_text: "1")
+  end
+
   it "sends an out-of-range page number to the last page instead of failing" do
     stub_const("Paper::SEARCH_LIMIT", 2)
     visit "/?q=graph&page=99999999999999999999999"

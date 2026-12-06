@@ -9,7 +9,7 @@ class Paper < ApplicationRecord
   has_many :venue_ratings, class_name: "VenueRating", primary_key: :venue, foreign_key: :venue
 
   # Result tables do not display abstracts or other large imported text fields.
-  scope :for_listing, -> { select(:id, :title, :year, :paper_type, :venue) }
+  scope :for_listing, -> { select(:id, :openalex_id, :title, :year, :paper_type, :venue, :doi) }
 
   SEARCH_LIMIT = 50
   COUNT_CAP = 1000

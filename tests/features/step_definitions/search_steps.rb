@@ -41,6 +41,10 @@ When("I search for {string}") do |keyword|
   search_for(keyword)
 end
 
+When("I follow {string} in the paper results") do |label|
+  within('[data-testid="paper-results"]') { click_link label }
+end
+
 When("I press {string}") do |button|
   click_button button
 end

@@ -9,10 +9,15 @@ class ProfessorsController < ApplicationController
     @filters = RankingFilters.new(params)
     @saved_view = params[:view] == "saved"
     @papers = Ranking.new(@filters).papers_for(@professor)
+    query = params[:q].presence if params[:q].is_a?(String)
+    paper_result = Integer(params[:paper_result], exception: false)
+    @return_paper_id = paper_result if query && paper_result&.positive?
     @back = @filters.to_params.merge(
-      expand: @professor.university_id,
+      expand: (@professor.university_id unless @return_paper_id),
       view: ("saved" if params[:view] == "saved"),
-      q: (params[:q].presence if params[:q].is_a?(String)) # q[a]=b would break url_for in the back link
+      q: query,
+      sort: (params[:sort].presence_in(Paper::SORTS.keys) if @return_paper_id),
+      page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if @return_paper_id)
     ).compact
   end
 end
