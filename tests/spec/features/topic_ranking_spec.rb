@@ -76,7 +76,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="topic-universities"]')
   end
 
-  it "lists a professor's papers on the topic, best match first, with a timeline and match percentages" do
+  it "lists a professor's papers on the topic, best match first, with match percentages" do
     reranker_scores("Imitation learning from human video" => 0.9, "Query optimization for column stores" => 0.8)
     search(topic_query)
     click_link "View matching faculty"
@@ -85,7 +85,6 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")
     expect(page).to have_no_css('[data-testid="professor-papers"]')
     expect(page).to have_text("2 matching papers · latest 2024")
-    expect(page).to have_css('[data-testid="topic-timeline"] li', text: "2024 · 2 papers", visible: :all)
     rows = all('[data-testid="professor-topic-paper"]')
     expect(rows.map { |row| row.find('[data-testid="paper-title"]').text }).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     expect(rows.map { |row| row.find('[data-testid="topic-match"]').text }).to eq(%w[90% 80%])

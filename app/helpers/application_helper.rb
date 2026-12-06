@@ -4,8 +4,6 @@ module ApplicationHelper
     [pluralize(papers.size, "matching paper"), ("latest #{latest}" if latest)].compact.join(" · ")
   end
 
-  def topic_timeline(papers) = papers.filter_map(&:year).tally.sort.reverse
-
   ICON_PATHS = {
     chart: "M3 13h4v8H3z M10 7h4v14h-4z M17 2h4v19h-4z",
     search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
