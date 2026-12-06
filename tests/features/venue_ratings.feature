@@ -48,6 +48,7 @@ Feature: Explore publications by venue quality
       | title                        |
       | Mapping regression at NeurIPS |
       | Mapping regression at FOCS    |
+    And I should see "Neural Information Processing Systems (NeurIPS)"
     And I should see "ICORE 2026 · A*"
     And I should not see "Mapping regression in a workshop"
     When I choose the venue rating "No listed rating"
