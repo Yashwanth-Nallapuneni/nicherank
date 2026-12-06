@@ -17,7 +17,7 @@
         <%= link_to root_path, class: "wordmark", aria: { label: "NicheRank home" } do %>
           <span class="brand-mark"><%= ui_icon(:chart) %></span><span>NicheRank</span>
         <% end %>
-        <% navigation = ranking_navigation_params.except(:view, :q, :sort, :page, :search_school) %>
+        <% navigation = ranking_navigation_params %>
         <% viewing_search = @query.present? || @back&.key?(:q) || faculty_search_active? %>
         <nav class="bookmark-navigation" aria-label="Institutions" data-expansion-links>
           <%= link_to "Rankings", root_path(navigation), aria: { current: ("page" unless @saved_view || viewing_search) } %>

@@ -1,6 +1,7 @@
 class PaperSearchMatches
   FacultyMatch = Struct.new(:professor, :papers)
-  FACULTY_LIMIT = 3
+  FacultyPage = Struct.new(:matches, :number, :pages)
+  FACULTY_PAGE_SIZE = 3
   EVIDENCE_LIMIT = 2
 
   attr_reader :paper_ids, :school, :schools
@@ -18,16 +19,14 @@ class PaperSearchMatches
     @paper_ids = @school ? ids.select { |id| @authors_by_paper[id].present? } : ids
   end
 
-  def faculty(excluding: [])
+  def faculty(page:, excluding: [])
     evidence = {}
-    featured = []
+    featured = Set.new
     @paper_ids.each do |id|
       authors = @authors_by_paper.fetch(id, []).map { |_, professor_id, _| professor_id } - excluding
       # Favor a range of papers so one collaboration does not fill the cards.
-      if featured.size < FACULTY_LIMIT
-        next_author = (authors - featured).first
-        featured << next_author if next_author
-      end
+      next_author = authors.find { |author| !featured.include?(author) }
+      featured.add(next_author) if next_author
 
       authors.each do |professor_id|
         papers = (evidence[professor_id] ||= [])
@@ -35,13 +34,17 @@ class PaperSearchMatches
       end
     end
 
-    evidence = evidence.slice(*(featured | evidence.keys).first(FACULTY_LIMIT))
+    ordered = featured.to_a | evidence.keys
+    pages = [ordered.size.fdiv(FACULTY_PAGE_SIZE).ceil, 1].max
+    number = page.clamp(1, pages)
+    evidence = evidence.slice(*ordered.slice((number - 1) * FACULTY_PAGE_SIZE, FACULTY_PAGE_SIZE))
     professors = Professor.where(id: evidence.keys).includes(:university).index_by(&:id)
     papers = Paper.for_listing.where(id: evidence.values.flatten).index_by(&:id)
-    evidence.filter_map do |professor_id, ids|
+    matches = evidence.filter_map do |professor_id, ids|
       professor = professors[professor_id]
       matching_papers = ids.filter_map { |id| papers[id] }
       FacultyMatch.new(professor, matching_papers) if professor && matching_papers.any?
     end
+    FacultyPage.new(matches, number, pages)
   end
 end

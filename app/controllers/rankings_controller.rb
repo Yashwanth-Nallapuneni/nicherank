@@ -58,7 +58,7 @@ class RankingsController < ApplicationController
     names = Professor.matching_name(@query)
     names = names.where(university: @search_school) if @search_school
     @faculty_matches = names.includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
-    @faculty_in_papers = matches.faculty(excluding: @faculty_matches.map(&:id))
+    @faculty_in_papers = matches.faculty(page: integer_param(:topic_faculty_page), excluding: @faculty_matches.map(&:id))
 
     @total_capped = capped && !@search_school
     @total = matches.paper_ids.size

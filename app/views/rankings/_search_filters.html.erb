@@ -16,6 +16,6 @@
   </div>
   <%= submit_tag "Apply filters", name: nil %>
   <% if @search_school || @filters.venue_rating %>
-    <%= link_to "Reset", root_path(search_navigation_params.except(:search_school, :venue_rating)), class: "reset" %>
+    <%= link_to "Reset", root_path(search_navigation_params.except(:search_school, :venue_rating, :topic_faculty_page)), class: "reset" %>
   <% end %>
 </div>

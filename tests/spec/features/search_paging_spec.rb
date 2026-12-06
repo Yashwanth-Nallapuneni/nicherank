@@ -106,6 +106,44 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
     expect(result_titles).to eq([papers.third.title])
   end
 
+  it "browses matching faculty three at a time within a school and returns to the same page" do
+    stub_const("Paper::SEARCH_LIMIT", 1)
+    Authorship.create!(professor: ben, paper: papers.first)
+    Authorship.create!(professor: ben, paper: papers.third)
+    6.times do |index|
+      coauthor = Professor.create!(openalex_id: "A94900#{index}", name: "Coauthor #{index}", title: "Professor",
+                                   university: lakeside, match_confidence: "manual")
+      Authorship.create!(professor: coauthor, paper: papers.first)
+    end
+    visit root_path(q: "graph", search_school: lakeside.id, sort: "year_asc", page: 2)
+
+    expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 1 of 3")
+      expect(page).to have_no_link("Previous faculty")
+      click_link "Show more faculty"
+    end
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 2 of 3")
+      expect(page).to have_no_link(ben.name)
+      click_link "Coauthor 2"
+    end
+    click_link "Back to matching faculty"
+    expect(page).to have_select("School", selected: lakeside.name)
+    expect(result_titles).to eq([papers.third.title])
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 2 of 3")
+      click_link "Show more faculty"
+    end
+    within("#faculty-in-papers") do
+      expect(page).to have_text("Page 3 of 3")
+      expect(page).to have_css('[data-testid="faculty-result"]', count: 1)
+      expect(page).to have_no_link("Show more faculty")
+      click_link "Previous faculty"
+    end
+    expect(page).to have_css('#faculty-in-papers [data-testid="faculty-result"]', count: 3)
+  end
+
   it "says how many papers matched when there are more than one page" do
     stub_const("Paper::SEARCH_LIMIT", 2)
     open_rankings

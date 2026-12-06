@@ -109,12 +109,13 @@ module ApplicationHelper
 
   def search_navigation_params
     faculty_navigation_params.merge(search_school: @search_school&.id,
+                                    topic_faculty_page: (@faculty_in_papers.number if @faculty_in_papers.number > 1),
                                     expand: (@expanded if @expanded.positive?),
                                     sort: (@sort if @sort != "relevance")).compact
   end
 
   def ranking_navigation_params
-    return @back.except(:expand) if @back
+    return @back.except(:expand, :view, :q, :sort, :page, :search_school, :topic_faculty_page) if @back
     @filters.to_params.merge(expand: (@expanded if @expanded.to_i.positive?)).compact
   end
 end
