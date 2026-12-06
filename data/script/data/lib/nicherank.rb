@@ -185,7 +185,9 @@ module NicheRank
   class Exporter
     attr_reader :review, :duplicates, :dropped
 
-    def initialize(universities:, professors:, aliases:, works:, tiers: [], cutoff: Date.today.iso8601, keep_empty_professors: false, dedup_series_titles: nil, venue_backfill: {})
+    # paper_merges: rows of db/data/manual/paper_merges.csv (discarded_openalex_id,
+    # retained_openalex_id, reason), reviewed copies of one work that the title rule misses.
+    def initialize(universities:, professors:, aliases:, works:, tiers: [], cutoff: Date.today.iso8601, keep_empty_professors: false, dedup_series_titles: nil, venue_backfill: {}, paper_merges: [])
       @universities, @professors, @aliases, @works = universities, professors, aliases, works
       @cutoff = Date.iso8601(cutoff)
       @keep_empty_professors = keep_empty_professors
@@ -200,6 +202,9 @@ module NicheRank
         @canonical[id] = target
       end
       @venue_backfill = venue_backfill
+      @merge_reason = paper_merges.to_h { |r| [r.fetch('discarded_openalex_id'), r.fetch('reason')] }
+      @merge_target = paper_merges.to_h { |r| [r.fetch('discarded_openalex_id'), r.fetch('retained_openalex_id')] }
+      @merge_kept = paper_merges.map { |r| r.fetch('retained_openalex_id') }.to_set
       @tiers = {}
       @dedup_series_titles = (dedup_series_titles || tiers.map { |r| r['venue'] }).map { |s| NicheRank.normalize(s) }.to_set
       tiers.each do |row|
@@ -277,16 +282,36 @@ module NicheRank
           end
         end
       end
+      # Reviewed merges (paper_merges.csv), applied when both records are present.
+      full_id = valid.to_h { |w| [NicheRank.short_id(w['id'], 'W'), w['id']] }
+      @merge_target.each do |discarded, kept|
+        union.call(full_id[kept], full_id[discarded]) if full_id[kept] && full_id[discarded]
+      end
       papers, authorships = [], []
       valid.group_by { |w| root.call(w['id']) }.each_value do |group|
-        ordered = group.sort_by { |w| [w['type'] == 'preprint' ? 1 : 0, -w.fetch('cited_by_count', 0).to_i, w['id']] }
+        short = ->(w) { NicheRank.short_id(w['id'], 'W') }
+        ordered = group.sort_by { |w| [@merge_kept.include?(short.call(w)) ? 0 : 1, @merge_target.key?(short.call(w)) ? 1 : 0,
+                                       w['type'] == 'preprint' ? 1 : 0, -w.fetch('cited_by_count', 0).to_i, w['id']] }
         retained = ordered.first
         paper_id = NicheRank.short_id(retained['id'], 'W')
         ordered.drop(1).each do |w|
-          @duplicates << { 'discarded_openalex_id' => NicheRank.short_id(w['id'], 'W'), 'retained_openalex_id' => paper_id,
-                           'reason' => NicheRank.doi(w['doi']) != '' && NicheRank.doi(w['doi']) == NicheRank.doi(retained['doi']) ? 'doi' : 'safe_title' }
+          @duplicates << { 'discarded_openalex_id' => short.call(w), 'retained_openalex_id' => paper_id,
+                           'reason' => @merge_reason[short.call(w)] ||
+                                       (NicheRank.doi(w['doi']) != '' && NicheRank.doi(w['doi']) == NicheRank.doi(retained['doi']) ? 'doi' : 'safe_title') }
         end
-        papers << paper_row(retained).merge('citations' => group.map { |w| w.fetch('cited_by_count', 0).to_i }.max)
+        row = paper_row(retained).merge('citations' => group.map { |w| w.fetch('cited_by_count', 0).to_i }.max)
+        if group.any? { |w| @merge_target.key?(short.call(w)) }
+          # A reviewed merge also keeps the removed copy's abstract and PDF link when the kept one has none.
+          others = ordered.drop(1).select { |w| @merge_target.key?(short.call(w)) }
+          if row['abstract'].to_s.strip.empty?
+            row['abstract'] = others.map { |w| NicheRank.abstract(w['abstract_inverted_index']) }.reject { |a| a.to_s.strip.empty? }
+                                    .max_by(&:length) || row['abstract']
+          end
+          if row['oa_url'].to_s.strip.empty?
+            row['oa_url'] = others.sort_by { |w| w['id'] }.map { |w| w.dig('open_access', 'oa_url') }.find { |u| !u.to_s.strip.empty? } || row['oa_url']
+          end
+        end
+        papers << row
         # Retained-record values take precedence; discarded records fill missing authors.
         combined = {}
         ordered.each { |w| links(w).each { |professor, a| combined[professor] ||= a } }
