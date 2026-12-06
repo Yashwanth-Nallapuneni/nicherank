@@ -93,8 +93,17 @@ class Paper < ApplicationRecord
   def self.keyword_ids(query, sort: "relevance", venue_rating: nil)
     venue_rating = VenueRating.normalize(venue_rating)
     Rails.cache.fetch(["keyword-ids", query, sort, venue_rating], expires_in: KEYWORD_CACHE_FOR) do
-      matching(query).with_venue_rating(venue_rating).order(keyword_order(query, sort)).limit(COUNT_CAP + 1).pluck(:id)
+      keyword_candidates(query, sort: sort, venue_rating: venue_rating, limit: COUNT_CAP + 1)
     end
+  end
+
+  def self.keyword_candidates(query, sort:, venue_rating:, limit:)
+    matches = matching(query).with_venue_rating(venue_rating)
+    # Older databases can serve searches while the additive SQL installer is pending.
+    if connection.data_source_exists?("public.paper_keyword_search")
+      matches = matches.from("public.paper_keyword_search AS papers")
+    end
+    matches.order(keyword_order(query, sort)).limit(limit).pluck(:id)
   end
 
   def self.keyword_order(query, sort)
@@ -121,8 +130,7 @@ class Paper < ApplicationRecord
   def self.hybrid_ids(query, venue_rating: nil)
     # If meaning search fails, the keyword fallback ranks its own results.
     semantic = semantic_ids(query, venue_rating: venue_rating)
-    keyword = matching(query).with_venue_rating(venue_rating).order(Arel.sql("ts_rank(papers.search_vector, #{tsquery(query)}) DESC, papers.id"))
-                             .limit(SEMANTIC_LIMIT).pluck(:id)
+    keyword = keyword_candidates(query, sort: "relevance", venue_rating: venue_rating, limit: SEMANTIC_LIMIT)
     scores = Hash.new(0.0)
     [keyword, semantic].each do |ids|
       ids.each_with_index { |id, i| scores[id] += 1.0 / (RRF_K + i + 1) }
@@ -215,5 +223,5 @@ class Paper < ApplicationRecord
   def self.normalize_query(query) = query.to_s.scrub.unicode_normalize(:nfkc).downcase.squish
 
   def self.tsquery(query) = sanitize_sql_array(["websearch_to_tsquery('english', ?)", query])
-  private_class_method :tsquery, :keyword_order
+  private_class_method :tsquery, :keyword_order, :keyword_candidates
 end
