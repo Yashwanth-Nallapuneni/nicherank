@@ -58,6 +58,7 @@ class ProfessorsController < ApplicationController
       expand: (from_search_results ? Integer(params[:expand], exception: false) : @professor.university_id),
       view: ("saved" if params[:view] == "saved"),
       q: query,
+      research_query: (query if from_search_results && params[:research_query] == query),
       search_school: (Integer(params[:search_school], exception: false) if from_search_results),
       topic_faculty_page: (Integer(params[:topic_faculty_page], exception: false)&.clamp(1, 10_000) if from_search_results),
       topic_school_page: (Integer(params[:topic_school_page], exception: false)&.clamp(1, 10_000) if from_search_results),

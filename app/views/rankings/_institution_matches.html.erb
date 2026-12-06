@@ -1,0 +1,26 @@
+<section class="results" aria-labelledby="institution-matches-heading">
+  <div class="topic-schools-heading">
+    <h2 id="institution-matches-heading"><%= @institution_search.suggestions ? "Possible school matches for" : "Schools matching" %> “<%= @query %>”</h2>
+    <%= link_to "Search papers and faculty for “#{@query}”", root_path(@filters.to_params.merge(q: @query, research_query: @query)) %>
+  </div>
+  <ul class="topic-school-list" role="list">
+    <% @institution_search.schools.each do |school| %>
+      <li class="topic-school">
+        <div class="topic-school-heading">
+          <%= institution_logo(school) %>
+          <div>
+            <h3><%= school.name %></h3>
+            <% location = [school.city, school.state].compact_blank.join(", ") %>
+            <% if location.present? %><p class="topic-school-faculty"><%= location %></p><% end %>
+          </div>
+        </div>
+        <div class="topic-school-actions">
+          <%= link_to school_rankings_path(school, filters: { expand: school.id }), class: "topic-school-link" do %>
+            View ranking and faculty <span class="sr-only">at <%= school.name %></span><%= ui_icon(:chevron) %>
+          <% end %>
+          <%= render "shared/save_button", record: school %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</section>

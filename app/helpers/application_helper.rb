@@ -111,7 +111,7 @@ module ApplicationHelper
   def topic_school_anchor(school_id) = "topic_school_university_#{school_id}"
 
   def faculty_navigation_params
-    @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence).compact
+    @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence, research_query: @research_query).compact
   end
 
   def search_school_options
@@ -162,7 +162,7 @@ module ApplicationHelper
   end
 
   def ranking_navigation_params
-    return @back.except(:expand, :view, :q, :sort, :page, :search_school, :topic_faculty_page, :topic_school_page) if @back
+    return @back.except(:expand, :view, :q, :sort, :page, :search_school, :research_query, :topic_faculty_page, :topic_school_page) if @back
     @filters.to_params.merge(expand: (@expanded if @expanded.to_i.positive?)).compact
   end
 end

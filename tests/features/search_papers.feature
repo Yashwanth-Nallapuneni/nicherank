@@ -71,6 +71,14 @@ Feature: Search stored research papers
     When I follow "Back to faculty matches"
     Then I should see "Josh Alman" from "Columbia University" in the faculty matches
 
+  Scenario: Find a school and browse its faculty after mistyping its name
+    When I search for "Lakside"
+    Then I should see "Possible school matches for “Lakside”"
+    And I should see "Lakeside University"
+    When I follow "View ranking and faculty"
+    Then I should see "Lakeside University" at rank 2
+    And I should see "Ben Researcher"
+
   # Story 15: As a prospective PhD student, I want to see faculty and the papers connecting them
   # to my search so that I can find potential advisors at a school I am considering.
   Scenario: Find faculty through matching papers and narrow the search to their school

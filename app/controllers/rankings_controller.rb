@@ -17,6 +17,14 @@ class RankingsController < ApplicationController
     @focused_school = University.find_by(id: school_id) if school_id.positive?
     return if @query.blank?
 
+    @research_query = @query if params[:research_query] == @query
+    @institution_search = University.matching_search_name(@query) unless @research_query
+    if @institution_search&.schools&.any?
+      return head :not_found if faculty_fragment?
+
+      return
+    end
+
     @name_matches = Professor.matching_name(@query).includes(:university).limit(FACULTY_MATCH_LIMIT)
     @related_professor = professor_for_name_search
     @related_professor ? name_search : hybrid_search

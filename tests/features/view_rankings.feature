@@ -12,4 +12,4 @@ Feature: View university rankings
     When I open NicheRank
     And I view worldwide rankings for all areas from 2024 through 2024
     Then I should see "Northbridge University" at rank 1
-    And I should see a search field labelled "Search papers or faculty"
+    And I should see a search field labelled "Search papers, faculty, or schools"
