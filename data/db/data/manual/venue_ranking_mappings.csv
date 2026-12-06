@@ -1,15 +1,15 @@
 venue,paper_type,source,core_id,core_title,rank,match_method,papers,notes
-neural information processing systems,conference-paper,icore2026,98,Advances in Neural Information Processing Systems (was NIPS),A*,reviewed_alias,3220,ICORE2026 entry 98 (NeurIPS); reviewed alias; no workshop/findings inheritance
+neural information processing systems,conference-paper,icore2026,98,Advances in Neural Information Processing Systems (was NIPS),A*,reviewed_alias,3242,ICORE2026 entry 98 (NeurIPS); reviewed alias; no workshop/findings inheritance
 IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings,conference-paper,icore2026,604,IEEE Conference on Computer Vision and Pattern Recognition,A*,reviewed_alias,2652,ICORE2026 entry 604 (CVPR); reviewed alias; no workshop/findings inheritance
 CHI Conference on Human Factors in Computing Systems,conference-paper,icore2026,1053,International Conference on Human Factors in Computing Systems,A*,reviewed_alias,2300,ICORE2026 entry 1053 (CHI); reviewed alias; no workshop/findings inheritance
 Proceedings of the AAAI Conference on Artificial Intelligence,conference-paper,icore2026,1629,National Conference of the American Association for Artificial Intelligence,A*,reviewed_alias,2269,ICORE2026 entry 1629 (AAAI); reviewed alias; no workshop/findings inheritance
 Proceedings - IEEE International Conference on Robotics and Automation/Proceedings,conference-paper,icore2026,2051,IEEE International Conference on Robotics and Automation,A*,reviewed_alias,2145,ICORE2026 entry 2051 (ICRA); reviewed alias; no workshop/findings inheritance
-Conference on Empirical Methods in Natural Language Processing (EMNLP),conference-paper,icore2026,448,Empirical Methods in Natural Language Processing,A*,reviewed_alias,2029,ICORE2026 entry 448 (EMNLP); reviewed alias; no workshop/findings inheritance
+Conference on Empirical Methods in Natural Language Processing (EMNLP),conference-paper,icore2026,448,Empirical Methods in Natural Language Processing,A*,reviewed_alias,2031,ICORE2026 entry 448 (EMNLP); reviewed alias; no workshop/findings inheritance
 Proceedings of the conference - Association for Computational Linguistics. Meeting,conference-paper,icore2026,196,Association for Computational Linguistics,A*,reviewed_alias,1501,ICORE2026 entry 196 (ACL); reviewed alias; no workshop/findings inheritance
 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS),conference-paper,icore2026,792,IEEE/RSJ International Conference on Intelligent Robots and Systems,A,reviewed_alias,1404,ICORE2026 entry 792 (IROS); reviewed alias; no workshop/findings inheritance
 IEEE/CVF International Conference on Computer Vision (ICCV),conference-paper,icore2026,638,IEEE International Conference on Computer Vision,A*,reviewed_alias,1153,ICORE2026 entry 638 (ICCV); reviewed alias; no workshop/findings inheritance
-ACM Transactions on Graphics,article,scimago2025,24972,ACM Transactions on Graphics,Q1,issn+title,1067,scimago2025 journal 24972; issn+title
 ACM Transactions on Graphics,article,era2010,155,ACM Transactions on Graphics,A*,issn+title,1067,era2010 journal 155; issn+title
+ACM Transactions on Graphics,article,scimago2025,24972,ACM Transactions on Graphics,Q1,issn+title,1067,scimago2025 journal 24972; issn+title
 ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD),conference-paper,icore2026,26,ACM International Conference on Knowledge Discovery and Data Mining,A*,reviewed_alias,1031,ICORE2026 entry 26 (KDD); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Visualization and Computer Graphics,article,era2010,142,IEEE Transactions on Visualization and Computer Graphics,A,issn+title,1002,era2010 journal 142; issn+title
 IEEE Transactions on Visualization and Computer Graphics,article,scimago2025,25535,IEEE Transactions on Visualization and Computer Graphics,Q1,issn+title,1002,scimago2025 journal 25535; issn+title
@@ -18,10 +18,11 @@ Conference of the North American Chapter of the Association for Computational Li
 International World Wide Web Conference (WWW),conference-paper,icore2026,1548,International World Wide Web Conference,A*,reviewed_alias,868,ICORE2026 entry 1548 (WWW); reviewed alias; no workshop/findings inheritance
 Proceedings of the ACM on Programming Languages,article,scimago2025,21101020042,Proceedings of the ACM on Programming Languages,Q1,issn+title,865,scimago2025 journal 21101020042; issn+title
 ACM Symposium on Theory of Computing (STOC),conference-paper,icore2026,65,ACM Symposium on Theory of Computing,A*,reviewed_alias,852,ICORE2026 entry 65 (STOC); reviewed alias; no workshop/findings inheritance
-International Joint Conference on Artificial Intelligence,conference-paper,icore2026,1313,International Joint Conference on Artificial Intelligence,A*,exact_title,833,ICORE2026 entry 1313 (IJCAI); exact title; no workshop/findings inheritance
+International Joint Conference on Artificial Intelligence,conference-paper,icore2026,1313,International Joint Conference on Artificial Intelligence,A*,exact_title,849,ICORE2026 entry 1313 (IJCAI); exact title; no workshop/findings inheritance
 IEEE Robotics and Automation Letters,article,scimago2025,21100900379,IEEE Robotics and Automation Letters,Q1,issn+title,775,scimago2025 journal 21100900379; issn+title
 ACM SIGSAC Conference on Computer and Communications Security (CCS),conference-paper,icore2026,12,ACM Conference on Computer and Communications Security,A*,reviewed_alias,742,ICORE2026 entry 12 (CCS); reviewed alias; no workshop/findings inheritance
 ACM Symposium on User Interface Software and Technology (UIST),conference-paper,icore2026,66,ACM Symposium on User Interface Software and Technology,A*,reviewed_alias,679,ICORE2026 entry 66 (UIST); reviewed alias; no workshop/findings inheritance
+Adaptive Agents and Multi-Agents Systems,conference-paper,icore2026,922,"International Joint Conference on Autonomous Agents and Multiagent Systems (previously the International Conference on Multiagent Systems, ICMAS, changed in 2000)",A,reviewed_alias,652,ICORE2026 entry 922 (AAMAS); reviewed alias; no workshop/findings inheritance
 Annual Symposium on Foundations of Computer Science,conference-paper,icore2026,745,IEEE Symposium on Foundations of Computer Science,A*,reviewed_alias,642,ICORE2026 entry 745 (FOCS); reviewed alias; no workshop/findings inheritance
 Communications of the ACM,article,scimago2025,13675,Communications of the ACM,Q1,issn+title,625,scimago2025 journal 13675; issn+title
 IEEE Symposium on Security and Privacy (S&P),conference-paper,icore2026,750,IEEE Symposium on Security and Privacy,A*,reviewed_alias,598,ICORE2026 entry 750 (SP); reviewed alias; no workshop/findings inheritance
@@ -38,63 +39,64 @@ ACM International Conference on Information and Knowledge Management (CIKM),conf
 IEEE International Symposium on Information Theory (ISIT),conference-paper,icore2026,699,IEEE International Symposium on Information Theory,B,reviewed_alias,447,ICORE2026 entry 699 (ISIT); reviewed alias; no workshop/findings inheritance
 Proceedings of the International AAAI Conference on Web and Social Media,conference-paper,icore2026,2169,International Conference on Web and Social Media,A,reviewed_alias,443,ICORE2026 entry 2169 (ICWSM); reviewed alias; no workshop/findings inheritance
 Proceedings - International Symposium on Computer Architecture/Proceedings,conference-paper,icore2026,32,ACM International Symposium on Computer Architecture,A*,reviewed_alias,429,ICORE2026 entry 32 (ISCA); reviewed alias; no workshop/findings inheritance
-IEEE International Conference on Data Engineering (ICDE),conference-paper,icore2026,986,International Conference on Data Engineering,A*,reviewed_alias,424,ICORE2026 entry 986 (ICDE); reviewed alias; no workshop/findings inheritance
+IEEE International Conference on Data Engineering (ICDE),conference-paper,icore2026,986,International Conference on Data Engineering,A*,reviewed_alias,425,ICORE2026 entry 986 (ICDE); reviewed alias; no workshop/findings inheritance
 Proceedings of the ACM on Interactive Mobile Wearable and Ubiquitous Technologies,article,scimago2025,21101020041,"Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",Q1,issn+title,420,scimago2025 journal 21101020041; issn+title
-Network and Distributed System Security Symposium,conference-paper,icore2026,1840,Usenix Network and Distributed System Security Symposium,A*,reviewed_alias,418,ICORE2026 entry 1840 (NDSS); reviewed alias; no workshop/findings inheritance
-Computer Graphics Forum,article,scimago2025,25023,Computer Graphics Forum,Q1,issn+title,417,scimago2025 journal 25023; issn+title
+Network and Distributed System Security Symposium,conference-paper,icore2026,1840,Usenix Network and Distributed System Security Symposium,A*,reviewed_alias,419,ICORE2026 entry 1840 (NDSS); reviewed alias; no workshop/findings inheritance
 Computer Graphics Forum,article,era2010,185,Computer Graphics Forum: the international journal of the Eurographics Association,B,issn,417,era2010 journal 185; issn
+Computer Graphics Forum,article,scimago2025,25023,Computer Graphics Forum,Q1,issn+title,417,scimago2025 journal 25023; issn+title
 IEEE Transactions on Pattern Analysis and Machine Intelligence,article,scimago2025,24254,IEEE Transactions on Pattern Analysis and Machine Intelligence,Q1,issn+title,401,scimago2025 journal 24254; issn+title
 IEEE Transactions on Pattern Analysis and Machine Intelligence,article,era2010,168,IEEE Transactions on Pattern Analysis and Machine Intelligence,A*,issn+title,401,era2010 journal 168; issn+title
 ACM Conference on Computer Supported Cooperative Work (CSCW),conference-paper,icore2026,13,ACM Conference on Computer Supported Cooperative Work,A,reviewed_alias,392,ICORE2026 entry 13 (CSCW); reviewed alias; no workshop/findings inheritance
 ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE),conference-paper,icore2026,52,"ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)",A*,reviewed_alias,377,ICORE2026 entry 52 (FSE); reviewed alias; no workshop/findings inheritance
 "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",conference-paper,icore2026,77,"International Conference for High Performance Computing, Networking, Storage and Analysis (was Supercomputing Conference)",A,reviewed_alias,377,ICORE2026 entry 77 (SC); reviewed alias; no workshop/findings inheritance
 IEEE/ACM International Symposium on Microarchitecture (MICRO),conference-paper,icore2026,2098,International Symposium on Microarchitecture,A*,reviewed_alias,367,ICORE2026 entry 2098 (MICRO); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Information Theory,article,scimago2025,15107,IEEE Transactions on Information Theory,Q1,issn+title,360,scimago2025 journal 15107; issn+title
 IEEE Transactions on Information Theory,article,era2010,166,IEEE Transactions on Information Theory,A*,issn+title,360,era2010 journal 166; issn+title
+IEEE Transactions on Information Theory,article,scimago2025,15107,IEEE Transactions on Information Theory,Q1,issn+title,360,scimago2025 journal 15107; issn+title
 IEEE Conference on Computer Communications (INFOCOM),conference-paper,icore2026,2074,IEEE International Conference on Computer Communications,A*,reviewed_alias,358,ICORE2026 entry 2074 (INFOCOM); reviewed alias; no workshop/findings inheritance
-SIAM Journal on Computing,article,scimago2025,28540,SIAM Journal on Computing,Q1,issn+title,355,scimago2025 journal 28540; issn+title
 SIAM Journal on Computing,article,era2010,297,SIAM Journal on Computing,A*,issn+title,355,era2010 journal 297; issn+title
+SIAM Journal on Computing,article,scimago2025,28540,SIAM Journal on Computing,Q1,issn+title,355,scimago2025 journal 28540; issn+title
 ACM/IEEE Design Automation Conference (DAC),conference-paper,icore2026,1996,Design Automation Conf,A*,reviewed_alias,353,ICORE2026 entry 1996 (DAC); reviewed alias; no workshop/findings inheritance
 IEEE Access,article,scimago2025,21100374601,IEEE Access,Q1,issn+title,351,scimago2025 journal 21100374601; issn+title
 ACM Annual International Conference on Mobile Computing and Networking (MobiCom),conference-paper,icore2026,27,ACM International Conference on Mobile Computing and Networking,A*,reviewed_alias,342,ICORE2026 entry 27 (MOBICOM); reviewed alias; no workshop/findings inheritance
-International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR),conference-paper,icore2026,29,ACM International Conference on Research and Development in Information Retrieval,A*,reviewed_alias,337,ICORE2026 entry 29 (SIGIR); reviewed alias; no workshop/findings inheritance
+International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR),conference-paper,icore2026,29,ACM International Conference on Research and Development in Information Retrieval,A*,reviewed_alias,339,ICORE2026 entry 29 (SIGIR); reviewed alias; no workshop/findings inheritance
 ACM SIGCOMM Conference (SIGCOMM),conference-paper,icore2026,11,"ACM Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",A*,reviewed_alias,334,ICORE2026 entry 11 (SIGCOMM); reviewed alias; no workshop/findings inheritance
-"Design, Automation, and Test in Europe",conference-paper,icore2026,421,"Design, Automation and Test in Europe Conference",A,reviewed_alias,314,ICORE2026 entry 421 (DATE); reviewed alias; no workshop/findings inheritance
+"Design, Automation, and Test in Europe",conference-paper,icore2026,421,"Design, Automation and Test in Europe Conference",A,reviewed_alias,316,ICORE2026 entry 421 (DATE); reviewed alias; no workshop/findings inheritance
 IEEE International Parallel and Distributed Processing Symposium (IPDPS),conference-paper,icore2026,688,IEEE International Parallel and Distributed Processing Symposium (was IPPS and SPDP),A,reviewed_alias,303,ICORE2026 entry 688 (IPDPS); reviewed alias; no workshop/findings inheritance
 International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS),conference-paper,icore2026,2258,International ACM SIGACCESS Conference on Computers and Accessibility,A,reviewed_alias,302,ICORE2026 entry 2258 (ASSETS); reviewed alias; no workshop/findings inheritance
 ACM Internet Measurement Conference (IMC),conference-paper,icore2026,1551,Internet Measurement Conference,A,reviewed_alias,294,ICORE2026 entry 1551 (IMC); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Knowledge and Data Engineering,article,scimago2025,17362,IEEE Transactions on Knowledge and Data Engineering,Q1,issn+title,281,scimago2025 journal 17362; issn+title
 IEEE Transactions on Knowledge and Data Engineering,article,era2010,415,IEEE Transactions on Knowledge and Data Engineering,A,issn+title,281,era2010 journal 415; issn+title
+IEEE Transactions on Knowledge and Data Engineering,article,scimago2025,17362,IEEE Transactions on Knowledge and Data Engineering,Q1,issn+title,281,scimago2025 journal 17362; issn+title
 IEEE/ACM Transactions on Networking,article,era2010,457,IEEE ACM Transactions on Networking,A*,issn,278,era2010 journal 457; issn
+International Conference on Machine Learning,conference-paper,icore2026,1121,International Conference on Machine Learning,A*,exact_title,276,ICORE2026 entry 1121 (ICML); exact title; no workshop/findings inheritance
 Designing Interactive Systems Conference,conference-paper,icore2026,422,Designing Interactive Systems,A,reviewed_alias,274,ICORE2026 entry 422 (DIS); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Distributed Computing Systems (ICDCS),conference-paper,icore2026,1002,International Conference on Distributed Computing Systems,A,reviewed_alias,266,ICORE2026 entry 1002 (ICDCS); reviewed alias; no workshop/findings inheritance
 ACM International Conference on Web Search and Data Mining (WSDM),conference-paper,icore2026,31,ACM International Conference on Web Search and Data Mining,A,reviewed_alias,265,ICORE2026 entry 31 (WSDM); reviewed alias; no workshop/findings inheritance
 IEEE/ACM International Conference on Automated Software Engineering (ASE),conference-paper,icore2026,279,Automated Software Engineering Conference,A*,reviewed_alias,264,ICORE2026 entry 279 (ASE); reviewed alias; no workshop/findings inheritance
 ACM Conference on Economics and Computation (EC),conference-paper,icore2026,14,ACM Conference on Economics and Computation,A*,reviewed_alias,263,ICORE2026 entry 14 (EC); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI),conference-paper,icore2026,84,ACM-SIGPLAN Conference on Programming Language Design and Implementation,A*,reviewed_alias,262,ICORE2026 entry 84 (PLDI); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Mobile Computing,article,era2010,458,IEEE Transactions on Mobile Computing,A*,issn+title,251,era2010 journal 458; issn+title
 IEEE Transactions on Mobile Computing,article,scimago2025,25038,IEEE Transactions on Mobile Computing,Q1,issn+title,251,scimago2025 journal 25038; issn+title
+IEEE Transactions on Mobile Computing,article,era2010,458,IEEE Transactions on Mobile Computing,A*,issn+title,251,era2010 journal 458; issn+title
 Globecom,conference-paper,icore2026,2030,IEEE Global Telecommunications Conference,B,exact_acronym,250,ICORE2026 entry 2030 (GLOBECOM); exact acronym; no workshop/findings inheritance
 "International Conference on Mobile Systems, Applications, and Services",conference-paper,icore2026,45,"ACM SIGMOBILE International Conference on Mobile Systems, Applications and Services",A,reviewed_alias,249,ICORE2026 entry 45 (Mobisys); reviewed alias; no workshop/findings inheritance
 IEEE International Symposium on High-Performance Computer Architecture (HPCA),conference-paper,icore2026,1386,International Symposium on High Performance Computer Architecture,A*,reviewed_alias,248,ICORE2026 entry 1386 (HPCA); reviewed alias; no workshop/findings inheritance
 Conference of the European Chapter of the Association for Computational Linguistics,conference-paper,icore2026,468,European Association for Computational Linguistics,A,reviewed_alias,247,ICORE2026 entry 468 (EACL); reviewed alias; no workshop/findings inheritance
-International Conference on Machine Learning,conference-paper,icore2026,1121,International Conference on Machine Learning,A*,exact_title,246,ICORE2026 entry 1121 (ICML); exact title; no workshop/findings inheritance
 IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems,article,scimago2025,27724,IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems,Q1,issn+title,245,scimago2025 journal 27724; issn+title
 ACM International Conference on Multimedia (ACM MM),conference-paper,icore2026,37,ACM Multimedia,A*,reviewed_alias,236,ICORE2026 entry 37 (ACMMM); reviewed alias; no workshop/findings inheritance
+USENIX Security Symposium,conference-paper,icore2026,1841,Usenix Security Symposium,A*,exact_title,232,ICORE2026 entry 1841 (USENIX-Security); exact title; no workshop/findings inheritance
 ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL GIS),conference-paper,icore2026,22,ACM International Conference on Advances in Geographic Information Systems,A,reviewed_alias,231,ICORE2026 entry 22 (SIGSPATIAL); reviewed alias; no workshop/findings inheritance
 IEEE Micro,article,scimago2025,15463,IEEE Micro,Q1,issn+title,230,scimago2025 journal 15463; issn+title
 European Conference on Computer Systems,conference-paper,icore2026,525,Eurosys Conference,A,reviewed_alias,221,ICORE2026 entry 525 (EuroSys); reviewed alias; no workshop/findings inheritance
 ACM International Conference on Intelligent User Interfaces (IUI),conference-paper,icore2026,1101,International Conference on Intelligent User Interfaces,A,reviewed_alias,217,ICORE2026 entry 1101 (IUI); reviewed alias; no workshop/findings inheritance
 Proceedings of the AAAI/ACM Conference on AI Ethics and Society,conference-paper,icore2026,2354,"AAAI/ACM Conference on AI, Ethics, and Society",C,reviewed_alias,214,ICORE2026 entry 2354 (AIES); reviewed alias; no workshop/findings inheritance
 ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems (SIGMETRICS),conference-paper,icore2026,39,Measurement and Modeling of Computer Systems,A*,reviewed_alias,210,ICORE2026 entry 39 (SIGMETRICS); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Parallel and Distributed Systems,article,era2010,459,IEEE Transactions on Parallel and Distributed Systems,A*,issn+title,209,era2010 journal 459; issn+title
 IEEE Transactions on Parallel and Distributed Systems,article,scimago2025,26098,IEEE Transactions on Parallel and Distributed Systems,Q1,issn+title,209,scimago2025 journal 26098; issn+title
+IEEE Transactions on Parallel and Distributed Systems,article,era2010,459,IEEE Transactions on Parallel and Distributed Systems,A*,issn+title,209,era2010 journal 459; issn+title
 The International Journal of Robotics Research,article,era2010,836,International Journal of Robotics Research,A*,issn,202,era2010 journal 836; issn
 The International Journal of Robotics Research,article,scimago2025,18050,International Journal of Robotics Research,Q1,issn,202,scimago2025 journal 18050; issn
 Language Resources and Evaluation Conference (LREC),conference-paper,icore2026,2092,Language Resources and Evaluation Conference,B,reviewed_alias,200,ICORE2026 entry 2092 (LREC); reviewed alias; no workshop/findings inheritance
 ACM SIGOPS Symposium on Operating Systems Principles (SOSP),conference-paper,icore2026,48,ACM SIGOPS Symposium on Operating Systems Principles,A*,reviewed_alias,199,ICORE2026 entry 48 (SOSP); reviewed alias; no workshop/findings inheritance
 ACM Symposium on Parallelism in Algorithms and Architectures (SPAA),conference-paper,icore2026,1790,Symposium on Parallelism in Algorithms and Architectures,B,reviewed_alias,199,ICORE2026 entry 1790 (SPAA); reviewed alias; no workshop/findings inheritance
-USENIX Security Symposium,conference-paper,icore2026,1841,Usenix Security Symposium,A*,exact_title,199,ICORE2026 entry 1841 (USENIX-Security); exact title; no workshop/findings inheritance
+IEEE RO-MAN,conference-paper,icore2026,2345,IEEE International Conference on Robot and Human Interactive Communication,B,reviewed_alias,199,ICORE2026 entry 2345 (RO-MAN); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Robotics,article,scimago2025,95101,IEEE Transactions on Robotics,Q1,issn+title,196,scimago2025 journal 95101; issn+title
 IEEE Transactions on Robotics,article,era2010,835,IEEE Transactions on Robotics,A*,issn+title,196,era2010 journal 835; issn+title
 PLoS Computational Biology,article,scimago2025,4000151810,PLOS Computational Biology,Q1,issn+title,195,scimago2025 journal 4000151810; issn+title
@@ -104,8 +106,9 @@ Journal of the ACM,article,era2010,33,Journal of the ACM,A*,issn+title,186,era20
 Journal of the ACM,article,scimago2025,23127,Journal of the ACM,Q1,issn+title,186,scimago2025 journal 23127; issn+title
 Proceedings - International Conference on Image Processing,conference-paper,icore2026,654,IEEE International Conference on Image Processing,B,reviewed_alias,186,ICORE2026 entry 654 (ICIP); reviewed alias; no workshop/findings inheritance
 Transactions of the Association for Computational Linguistics,article,scimago2025,21101049047,Transactions of the Association for Computational Linguistics,Q1,issn+title,178,scimago2025 journal 21101049047; issn+title
-IEEE Transactions on Dependable and Secure Computing,article,era2010,348,IEEE Transactions on Dependable and Secure Computing,A,issn+title,172,era2010 journal 348; issn+title
+National Conference on Artificial Intelligence,conference-paper,icore2026,1629,National Conference of the American Association for Artificial Intelligence,A*,reviewed_alias,173,ICORE2026 entry 1629 (AAAI); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Dependable and Secure Computing,article,scimago2025,28918,IEEE Transactions on Dependable and Secure Computing,Q1,issn+title,172,scimago2025 journal 28918; issn+title
+IEEE Transactions on Dependable and Secure Computing,article,era2010,348,IEEE Transactions on Dependable and Secure Computing,A,issn+title,172,era2010 journal 348; issn+title
 IEEE Transactions on Software Engineering,article,era2010,361,IEEE Transactions on Software Engineering,A*,issn+title,172,era2010 journal 361; issn+title
 IEEE Transactions on Software Engineering,article,scimago2025,18711,IEEE Transactions on Software Engineering,Q1,issn+title,172,scimago2025 journal 18711; issn+title
 ACM SIGGRAPH Conference (SIGGRAPH),conference-paper,icore2026,38,ACM SIG International Conference on Computer Graphics and Interactive Techniques,A*,reviewed_alias,171,ICORE2026 entry 38 (SIGGRAPH); reviewed alias; no workshop/findings inheritance
@@ -117,22 +120,21 @@ INTERNATIONAL CONFERENCE ON MULTIMODAL INTERACTION,conference-paper,icore2026,11
 Journal of Computational Physics,article,scimago2025,13191,Journal of Computational Physics,Q1,issn+title,166,scimago2025 journal 13191; issn+title
 IEEE Conference on Virtual Reality and 3D User Interfaces (VR),conference-paper,icore2026,758,IEEE Conference on Virtual Reality and 3D User Interfaces,A*,reviewed_alias,163,ICORE2026 entry 758 (VR); reviewed alias; no workshop/findings inheritance
 ACM Conference on Innovation and Technology in Computer Science Education (ITiCSE),conference-paper,icore2026,126,Annual Conference on Innovation and Technology in Computer Science Education,B,reviewed_alias,162,ICORE2026 entry 126 (ITiCSE); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Image Processing,article,era2010,165,IEEE Transactions on Image Processing,A*,issn+title,161,era2010 journal 165; issn+title
 IEEE Transactions on Image Processing,article,scimago2025,25534,IEEE Transactions on Image Processing,Q1,issn+title,161,scimago2025 journal 25534; issn+title
+IEEE Transactions on Image Processing,article,era2010,165,IEEE Transactions on Image Processing,A*,issn+title,161,era2010 journal 165; issn+title
 Theoretical Computer Science,article,era2010,291,Theoretical Computer Science,A,issn+title,161,era2010 journal 291; issn+title
 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC),conference-paper,icore2026,752,IEEE Symposium on Visual Languages and Human-Centric Computing (was VL),B,reviewed_alias,158,ICORE2026 entry 752 (VL/HCC); reviewed alias; no workshop/findings inheritance
-National Conference on Artificial Intelligence,conference-paper,icore2026,1629,National Conference of the American Association for Artificial Intelligence,A*,reviewed_alias,157,ICORE2026 entry 1629 (AAAI); reviewed alias; no workshop/findings inheritance
 ACM Asia Conference on Computer and Communications Security (ASIA CCS),conference-paper,icore2026,61,"Asia Conference on Information, Computer and Communications Security",A,reviewed_alias,154,ICORE2026 entry 61 (AsiaCCS); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Algorithms,article,era2010,281,ACM Transactions on Algorithms,A,issn+title,153,era2010 journal 281; issn+title
 IEEE Transactions on Automatic Control,article,scimago2025,17339,IEEE Transactions on Automatic Control,Q1,issn+title,152,scimago2025 journal 17339; issn+title
 International Conference on Supercomputing,conference-paper,icore2026,30,ACM International Conference on Supercomputing,A,reviewed_alias,151,ICORE2026 entry 30 (ICS); reviewed alias; no workshop/findings inheritance
 IEEE Frontiers in Education Conference (FIE),conference-paper,icore2026,2027,Frontiers in Education,C,reviewed_alias,149,ICORE2026 entry 2027 (FIE); reviewed alias; no workshop/findings inheritance
-ACM Transactions on Knowledge Discovery from Data,article,era2010,173,ACM Transactions on Knowledge Discovery from Data,B,issn+title,148,era2010 journal 173; issn+title
 ACM Transactions on Knowledge Discovery from Data,article,scimago2025,5800173377,ACM Transactions on Knowledge Discovery from Data,Q1,issn+title,148,scimago2025 journal 5800173377; issn+title
+ACM Transactions on Knowledge Discovery from Data,article,era2010,173,ACM Transactions on Knowledge Discovery from Data,B,issn+title,148,era2010 journal 173; issn+title
 International Joint Conference on Neural Networks (IJCNN),conference-paper,icore2026,685,IEEE International Joint Conference on Neural Networks,B,reviewed_alias,147,ICORE2026 entry 685 (IJCNN); reviewed alias; no workshop/findings inheritance
 SIAM Journal on Scientific Computing,article,era2010,290,SIAM Journal on Scientific Computing,A,issn+title,147,era2010 journal 290; issn+title
-International Journal of Computer Vision,article,era2010,144,International Journal of Computer Vision,A,issn+title,146,era2010 journal 144; issn+title
 International Journal of Computer Vision,article,scimago2025,72242,International Journal of Computer Vision,Q1,issn+title,146,scimago2025 journal 72242; issn+title
+International Journal of Computer Vision,article,era2010,144,International Journal of Computer Vision,A,issn+title,146,era2010 journal 144; issn+title
 ACM Conference on Recommender Systems (RecSys),conference-paper,icore2026,28,ACM International Conference on Recommender Systems,A,reviewed_alias,145,ICORE2026 entry 28 (RecSys); reviewed alias; no workshop/findings inheritance
 Algorithmica,article,era2010,294,Algorithmica: an international journal in computer science,A*,issn,145,era2010 journal 294; issn
 International Conference on Computer Communications and Networks (ICCCN),conference-paper,icore2026,2038,International Conference on Computer Communication and Networks,B,reviewed_alias,145,ICORE2026 entry 2038 (ICCCN); reviewed alias; no workshop/findings inheritance
@@ -141,18 +143,18 @@ ACM International Conference on Interaction Design and Children (IDC),conference
 Proceedings of the International Symposium on Combinatorial Search,conference-paper,icore2026,2212,The Symposium of Combinatorial Search,B,reviewed_alias,141,ICORE2026 entry 2212 (SoCS); reviewed alias; no workshop/findings inheritance
 ACM Conference on International Computing Education Research (ICER),conference-paper,icore2026,872,International Computing Education Research Workshop,A,reviewed_alias,139,ICORE2026 entry 872 (ICER); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming,conference-paper,icore2026,1691,Principles and Practice of Parallel Programming,B,reviewed_alias,139,ICORE2026 entry 1691 (PPoPP); reviewed alias; no workshop/findings inheritance
-ACM Transactions on Software Engineering and Methodology,article,era2010,359,ACM Transactions on Software Engineering and Methodology,A*,issn+title,137,era2010 journal 359; issn+title
 ACM Transactions on Software Engineering and Methodology,article,scimago2025,18121,ACM Transactions on Software Engineering and Methodology,Q1,issn+title,137,scimago2025 journal 18121; issn+title
-Educational Data Mining,conference-paper,icore2026,446,Educational Data Mining,B,exact_title,136,ICORE2026 entry 446 (EDM); exact title; no workshop/findings inheritance
+ACM Transactions on Software Engineering and Methodology,article,era2010,359,ACM Transactions on Software Engineering and Methodology,A*,issn+title,137,era2010 journal 359; issn+title
+Educational Data Mining,conference-paper,icore2026,446,Educational Data Mining,B,exact_title,137,ICORE2026 entry 446 (EDM); exact title; no workshop/findings inheritance
 IEEE Transactions on Information Forensics and Security,article,era2010,285,IEEE Transactions on Information Forensics and Security,A,issn+title,136,era2010 journal 285; issn+title
 IEEE Transactions on Information Forensics and Security,article,scimago2025,4000149002,IEEE Transactions on Information Forensics and Security,Q1,issn+title,136,scimago2025 journal 4000149002; issn+title
 ACM Symposium on Principles of Distributed Computing (PODC),conference-paper,icore2026,63,ACM Symposium on Principles of Distributed Computing,A*,reviewed_alias,134,ICORE2026 entry 63 (PODC); reviewed alias; no workshop/findings inheritance
 ACM-SIAM Symposium on Discrete Algorithms (SODA),conference-paper,icore2026,80,ACM/SIAM Symposium on Discrete Algorithms,A*,reviewed_alias,134,ICORE2026 entry 80 (SODA); reviewed alias; no workshop/findings inheritance
 AI Magazine,article,era2010,219,AI Magazine,C,issn+title,131,era2010 journal 219; issn+title
-IEEE Transactions on Computers,article,era2010,360,IEEE Transactions on Computers,A*,issn+title,129,era2010 journal 360; issn+title
 IEEE Transactions on Computers,article,scimago2025,25033,IEEE Transactions on Computers,Q1,issn+title,129,scimago2025 journal 25033; issn+title
-ACM Computing Surveys,article,era2010,356,ACM Computing Surveys,A*,issn+title,127,era2010 journal 356; issn+title
+IEEE Transactions on Computers,article,era2010,360,IEEE Transactions on Computers,A*,issn+title,129,era2010 journal 360; issn+title
 ACM Computing Surveys,article,scimago2025,23038,ACM Computing Surveys,Q1,issn+title,127,scimago2025 journal 23038; issn+title
+ACM Computing Surveys,article,era2010,356,ACM Computing Surveys,A*,issn+title,127,era2010 journal 356; issn+title
 Computer,article,era2010,36,Computer,B,issn+title,125,era2010 journal 36; issn+title
 IEEE Journal on Selected Areas in Communications,article,scimago2025,18902,IEEE Journal on Selected Areas in Communications,Q1,issn+title,124,scimago2025 journal 18902; issn+title
 IEEE Transactions on Intelligent Transportation Systems,article,scimago2025,18378,IEEE Transactions on Intelligent Transportation Systems,Q1,issn+title,124,scimago2025 journal 18378; issn+title
@@ -161,6 +163,7 @@ Nature Machine Intelligence,article,scimago2025,21101007236,Nature Machine Intel
 ACM Transactions on Embedded Computing Systems,article,era2010,342,ACM Transactions on Embedded Computing Systems,A,issn+title,122,era2010 journal 342; issn+title
 npj Digital Medicine,article,scimago2025,21101012669,npj Digital Medicine,Q1,issn+title,121,scimago2025 journal 21101012669; issn+title
 ACM Transactions on Architecture and Code Optimization,article,era2010,340,ACM Transactions on Architecture and Code Optimization,A,issn+title,120,era2010 journal 340; issn+title
+International Conference on Artificial Intelligence and Statistics,conference-paper,icore2026,913,International Conference on Artificial Intelligence and Statistics,A,exact_title,120,ICORE2026 entry 913 (AISTATS); exact title; no workshop/findings inheritance
 IEEE International Conference on Computer Design: VLSI in Computers and Processors (ICCD),conference-paper,icore2026,2320,IEEE International Conference on Computer Design,C,reviewed_alias,119,ICORE2026 entry 2320 (ICCD); reviewed alias; no workshop/findings inheritance
 ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA),conference-paper,icore2026,1412,International Symposium on Software Testing and Analysis,A,reviewed_alias,117,ICORE2026 entry 1412 (ISSTA); reviewed alias; no workshop/findings inheritance
 International Conference on Automotive User Interfaces and Interactive Vehicular Applications (AutomotiveUI),conference-paper,icore2026,2349,International ACM Conference on Automotive User Interfaces and Interactive Vehicular Applications,B,reviewed_alias,117,ICORE2026 entry 2349 (Automotive_UI); reviewed alias; no workshop/findings inheritance
@@ -178,39 +181,41 @@ Journal of Medical Internet Research,article,scimago2025,23709,Journal of Medica
 IEEE ... International Conference on Cloud Computing,conference-paper,icore2026,631,IEEE International Conference on Cloud Computing,B,exact_title,113,ICORE2026 entry 631 (CLOUD); exact title; no workshop/findings inheritance
 IEEE International Conference on Cluster Computing (CLUSTER),conference-paper,icore2026,632,IEEE International Conference on Cluster Computing,C,reviewed_alias,113,ICORE2026 entry 632 (CLUSTER); reviewed alias; no workshop/findings inheritance
 Journal of the American Medical Informatics Association,article,era2010,693,Journal of the American Medical Informatics Association,B,issn+title,113,era2010 journal 693; issn+title
-International Conference on Artificial Intelligence and Statistics,conference-paper,icore2026,913,International Conference on Artificial Intelligence and Statistics,A,exact_title,112,ICORE2026 entry 913 (AISTATS); exact title; no workshop/findings inheritance
 Proceedings of the International Conference on Automated Planning and Scheduling,conference-paper,icore2026,919,International Conference on Automated Planning and Scheduling,A*,reviewed_alias,112,ICORE2026 entry 919 (ICAPS); reviewed alias; no workshop/findings inheritance
 ACM International Symposium on High-Performance Parallel and Distributed Computing (HPDC),conference-paper,icore2026,33,ACM International Symposium on High Performance Distributed Computing,A,reviewed_alias,111,ICORE2026 entry 33 (HPDC); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Signal Processing,article,scimago2025,17391,IEEE Transactions on Signal Processing,Q1,issn+title,111,scimago2025 journal 17391; issn+title
 "Proceedings - International Symposium on Mixed and Augmented Reality, ISMAR",conference-paper,icore2026,785,IEEE/ACM International Symposium on Mixed and Augmented Reality,A*,reviewed_alias,111,ICORE2026 entry 785 (ISMAR); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Mobile Ad-Hoc and Sensor Systems (MASS),conference-paper,icore2026,663,IEEE International Conference on Mobile Ad-hoc and Sensor Systems,B,reviewed_alias,110,ICORE2026 entry 663 (MASS); reviewed alias; no workshop/findings inheritance
+British Machine Vision Conference (BMVC),conference-paper,icore2026,296,British Machine Vision Conference,A,reviewed_alias,109,ICORE2026 entry 296 (BMVC); reviewed alias; no workshop/findings inheritance
 International Conference on Dependable Systems & Networks/Proceedings,conference-paper,icore2026,787,IEEE/IFIP International Conference on Dependable Systems and Networks,A,reviewed_alias,109,ICORE2026 entry 787 (DSN); reviewed alias; no workshop/findings inheritance
 Autonomous Robots,article,scimago2025,18016,Autonomous Robots,Q1,issn+title,108,scimago2025 journal 18016; issn+title
 Autonomous Robots,article,era2010,180,Autonomous Robots,B,issn+title,108,era2010 journal 180; issn+title
-British Machine Vision Conference (BMVC),conference-paper,icore2026,296,British Machine Vision Conference,A,reviewed_alias,108,ICORE2026 entry 296 (BMVC); reviewed alias; no workshop/findings inheritance
 IEEE International Symposium on Circuits and Systems proceedings,conference-paper,icore2026,2317,IEEE International Symposium on Circuits and Systems,C,reviewed_alias,107,ICORE2026 entry 2317 (ISCAS); reviewed alias; no workshop/findings inheritance
 Operations Research,article,era2010,296,Operations Research,A*,issn+title,106,era2010 journal 296; issn+title
 Operations Research,article,scimago2025,22238,Operations Research,Q1,issn+title,106,scimago2025 journal 22238; issn+title
 IEEE European Symposium on Security and Privacy,conference-paper,icore2026,2185,IEEE European Symposium on Security and Privacy,A,exact_title,105,ICORE2026 entry 2185 (EuroS&P); exact title; no workshop/findings inheritance
+USENIX Annual Technical Conference,conference-paper,icore2026,1838,Usenix Annual Technical Conference,A,exact_title,105,ICORE2026 entry 1838 (USENIX); exact title; no workshop/findings inheritance
 International Conference on Automatic Face and Gesture Recognition,conference-paper,icore2026,629,IEEE International Conference on Automatic Face and Gesture Recognition,B,reviewed_alias,104,ICORE2026 entry 629 (FG); reviewed alias; no workshop/findings inheritance
 International Conference on the Foundations of Digital Games (FDG),conference-paper,icore2026,1238,International Conference on the Foundations of Digital Games,C,reviewed_alias,104,ICORE2026 entry 1238 (FDG); reviewed alias; no workshop/findings inheritance
-Journal of Artificial Intelligence Research,article,scimago2025,24330,Journal of Artificial Intelligence Research,Q1,issn+title,104,scimago2025 journal 24330; issn+title
 Journal of Artificial Intelligence Research,article,era2010,145,Journal of Artificial Intelligence Research,A,issn+title,104,era2010 journal 145; issn+title
+Journal of Artificial Intelligence Research,article,scimago2025,24330,Journal of Artificial Intelligence Research,Q1,issn+title,104,scimago2025 journal 24330; issn+title
 Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition,conference-paper,icore2026,1169,International Conference on Pattern Recognition,B,reviewed_alias,104,ICORE2026 entry 1169 (ICPR); reviewed alias; no workshop/findings inheritance
 ACM International Conference on emerging Networking EXperiments and Technologies (CoNEXT),conference-paper,icore2026,24,ACM International Conference on Emerging Networking Experiments and Technologies,A,reviewed_alias,103,ICORE2026 entry 24 (CoNEXT); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Computer-Human Interaction,article,era2010,518,ACM Transactions on Computer - Human Interaction,A*,issn,103,era2010 journal 518; issn
 SIAM Journal on Discrete Mathematics,article,era2010,79,SIAM Journal on Discrete Mathematics,A,issn+title,103,era2010 journal 79; issn+title
+Workshop on Hot Topics in Operating Systems,conference-paper,icore2026,1845,USENIX Workshop on Hot Topics in Operating Systems,A,reviewed_alias,103,ICORE2026 entry 1845 (HotOS); reviewed alias; no workshop/findings inheritance
 ACM Conference on Security and Privacy in Wireless and Mobile Networks (WiSec),conference-paper,icore2026,2313,ACM Conference on Security and Privacy in Wireless and Mobile Networks,B,reviewed_alias,101,ICORE2026 entry 2313 (ACM_WiSec); reviewed alias; no workshop/findings inheritance
 ACM SIGCOMM Computer Communication Review,article,era2010,476,Computer Communications Review,C,issn,101,era2010 journal 476; issn
 ACM SIGCOMM Computer Communication Review,article,scimago2025,13683,Computer Communication Review,Q1,issn,101,scimago2025 journal 13683; issn
-IEEE Transactions on Multimedia,article,scimago2025,16211,IEEE Transactions on Multimedia,Q1,issn+title,101,scimago2025 journal 16211; issn+title
 IEEE Transactions on Multimedia,article,era2010,349,IEEE Transactions on Multimedia,A,issn+title,101,era2010 journal 349; issn+title
+IEEE Transactions on Multimedia,article,scimago2025,16211,IEEE Transactions on Multimedia,Q1,issn+title,101,scimago2025 journal 16211; issn+title
 IEEE Transactions on Medical Imaging,article,era2010,32,IEEE Transactions on Medical Imaging,A*,issn+title,100,era2010 journal 32; issn+title
 IEEE Transactions on Medical Imaging,article,scimago2025,16733,IEEE Transactions on Medical Imaging,Q1,issn+title,100,scimago2025 journal 16733; issn+title
 Asia and South Pacific Design Automation Conference (ASP-DAC),conference-paper,icore2026,162,Asia and South Pacific Design Automation Conference,B,reviewed_alias,99,ICORE2026 entry 162 (ASPDAC); reviewed alias; no workshop/findings inheritance
 "International Conference on Tangible, Embedded, and Embodied Interaction (TEI)",conference-paper,icore2026,1798,"Tangible, Embedded, and Embodied Interaction",B,reviewed_alias,99,ICORE2026 entry 1798 (TEI); reviewed alias; no workshop/findings inheritance
-The VLDB Journal,article,era2010,418,The VLDB Journal,A*,issn+title,99,era2010 journal 418; issn+title
 The VLDB Journal,article,scimago2025,13646,VLDB Journal,Q1,issn,99,scimago2025 journal 13646; issn
+The VLDB Journal,article,era2010,418,The VLDB Journal,A*,issn+title,99,era2010 journal 418; issn+title
+IEEE Intelligent Vehicles Symposium,conference-paper,icore2026,2062,Intelligent Vehicles Conference,B,reviewed_alias,98,ICORE2026 entry 2062 (IEEE-IV); reviewed alias; no workshop/findings inheritance
 Proceedings of the International Conference on Parallel Processing,conference-paper,icore2026,1167,International Conference on Parallel Processing,B,reviewed_alias,98,ICORE2026 entry 1167 (ICPP); reviewed alias; no workshop/findings inheritance
 IEEE Communications Magazine,article,scimago2025,17249,IEEE Communications Magazine,Q1,issn+title,97,scimago2025 journal 17249; issn+title
 International Conference on Computer Aided Design,conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,97,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
@@ -226,8 +231,8 @@ Medical Image Analysis,article,scimago2025,17271,Medical Image Analysis,Q1,issn+
 ACM Transactions on Intelligent Systems and Technology,article,scimago2025,19700190323,ACM Transactions on Intelligent Systems and Technology,Q1,issn+title,89,scimago2025 journal 19700190323; issn+title
 Artificial Intelligence,article,scimago2025,23675,Artificial Intelligence,Q1,issn+title,89,scimago2025 journal 23675; issn+title
 Artificial Intelligence,article,era2010,156,Artificial Intelligence,A*,issn+title,89,era2010 journal 156; issn+title
-Empirical Software Engineering,article,scimago2025,18650,Empirical Software Engineering,Q1,issn+title,89,scimago2025 journal 18650; issn+title
 Empirical Software Engineering,article,era2010,345,Empirical Software Engineering: an international journal,A,issn,89,era2010 journal 345; issn
+Empirical Software Engineering,article,scimago2025,18650,Empirical Software Engineering,Q1,issn+title,89,scimago2025 journal 18650; issn+title
 IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),conference-paper,icore2026,595,IEEE Automatic Speech Recognition and Understanding Workshop,C,reviewed_alias,89,ICORE2026 entry 595 (ASRU); reviewed alias; no workshop/findings inheritance
 Neurocomputing,article,scimago2025,24807,Neurocomputing,Q1,issn+title,89,scimago2025 journal 24807; issn+title
 Neurocomputing,article,era2010,210,Neurocomputing,B,issn+title,89,era2010 journal 210; issn+title
@@ -237,27 +242,27 @@ IEEE Real-Time Systems Symposium (RTSS),conference-paper,icore2026,1701,Real Tim
 IEEE Transactions on Vehicular Technology,article,scimago2025,17393,IEEE Transactions on Vehicular Technology,Q1,issn+title,87,scimago2025 journal 17393; issn+title
 Journal of Chemical Information and Modeling,article,era2010,288,Journal of Chemical Information and Modeling,A,issn+title,87,era2010 journal 288; issn+title
 Journal of Chemical Information and Modeling,article,scimago2025,130080,Journal of Chemical Information and Modeling,Q1,issn+title,87,scimago2025 journal 130080; issn+title
-Pattern Recognition,article,era2010,788,Pattern Recognition,A*,issn+title,86,era2010 journal 788; issn+title
+International Conference on Computational Linguistics,conference-paper,icore2026,949,International Conference on Computational Linguistics,B,exact_title,86,ICORE2026 entry 949 (COLING); exact title; no workshop/findings inheritance
 Pattern Recognition,article,scimago2025,24823,Pattern Recognition,Q1,issn+title,86,scimago2025 journal 24823; issn+title
-International Conference on Computational Linguistics,conference-paper,icore2026,949,International Conference on Computational Linguistics,B,exact_title,85,ICORE2026 entry 949 (COLING); exact title; no workshop/findings inheritance
+Pattern Recognition,article,era2010,788,Pattern Recognition,A*,issn+title,86,era2010 journal 788; issn+title
 International Conference on Mining Software Repositories (MSR),conference-paper,icore2026,711,IEEE International Working Conference on Mining Software Repositories,A,reviewed_alias,85,ICORE2026 entry 711 (MSR); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Human-Robot Interaction,article,scimago2025,21100979314,ACM Transactions on Human-Robot Interaction,Q1,issn+title,84,scimago2025 journal 21100979314; issn+title
-USENIX Annual Technical Conference,conference-paper,icore2026,1838,Usenix Annual Technical Conference,A,exact_title,84,ICORE2026 entry 1838 (USENIX); exact title; no workshop/findings inheritance
 IEEE International Geoscience and Remote Sensing Symposium (IGARSS),conference-paper,icore2026,683,IEEE International Geoscience and Remote Sensing Symposium,C,reviewed_alias,82,ICORE2026 entry 683 (IGARSS); reviewed alias; no workshop/findings inheritance
 IEEE Journal of Biomedical and Health Informatics,article,scimago2025,21100256982,IEEE Journal of Biomedical and Health Informatics,Q1,issn+title,82,scimago2025 journal 21100256982; issn+title
 International Conference on Machine Learning and Applications,conference-paper,icore2026,1122,International Conference on Machine Learning and Applications,C,exact_title,81,ICORE2026 entry 1122 (ICMLA); exact title; no workshop/findings inheritance
-IEEE Internet Computing,article,era2010,462,IEEE Internet Computing,B,issn+title,80,era2010 journal 462; issn+title
 IEEE Internet Computing,article,scimago2025,16875,IEEE Internet Computing,Q1,issn+title,80,scimago2025 journal 16875; issn+title
+IEEE Internet Computing,article,era2010,462,IEEE Internet Computing,B,issn+title,80,era2010 journal 462; issn+title
 IEEE Software,article,era2010,367,IEEE Software,B,issn+title,80,era2010 journal 367; issn+title
 Journal of Biomedical Informatics,article,scimago2025,23706,Journal of Biomedical Informatics,Q1,issn+title,80,scimago2025 journal 23706; issn+title
 ACM SIGACT-SIGMOD-SIGART Symposium on Principles of Database Systems (PODS),conference-paper,icore2026,46,ACM SIGMOD-SIGACT-SIGART Conference on Principles of Database Systems,A*,reviewed_alias,75,ICORE2026 entry 46 (PODS); reviewed alias; no workshop/findings inheritance
 Computer Networks,article,scimago2025,26811,Computer Networks,Q1,issn+title,75,scimago2025 journal 26811; issn+title
 Computer Networks,article,era2010,446,Computer Networks,A,issn+title,75,era2010 journal 446; issn+title
+Conference on Innovative Data Systems Research,conference-paper,icore2026,369,Conference on Innovative Data Systems Research,A,exact_title,75,ICORE2026 entry 369 (CIDR); exact title; no workshop/findings inheritance
 Machine Learning,article,scimago2025,24775,Machine Learning,Q1,issn+title,75,scimago2025 journal 24775; issn+title
 Machine Learning,article,era2010,169,Machine Learning,A*,issn+title,75,era2010 journal 169; issn+title
 Mathematics of Operations Research,article,scimago2025,22140,Mathematics of Operations Research,Q1,issn+title,75,scimago2025 journal 22140; issn+title
 Mathematics of Operations Research,article,era2010,93,Mathematics of Operations Research,A*,issn+title,75,era2010 journal 93; issn+title
-Conference on Innovative Data Systems Research,conference-paper,icore2026,369,Conference on Innovative Data Systems Research,A,exact_title,72,ICORE2026 entry 369 (CIDR); exact title; no workshop/findings inheritance
+Conference on Computational Natural Language Learning,conference-paper,icore2026,371,Conference on Computational Natural Language Learning,B,exact_title,72,ICORE2026 entry 371 (CoNLL); exact title; no workshop/findings inheritance
 IEEE Real-Time and Embedded Technology and Applications Symposium (RTAS),conference-paper,icore2026,725,IEEE Real-Time and Embedded Technology and Applications Symposium,A,reviewed_alias,72,ICORE2026 entry 725 (RTAS); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Computational Biology and Bioinformatics,article,era2010,389,IEEE - ACM Transactions on Computational Biology and Bioinformatics,C,issn,72,era2010 journal 389; issn
 ACM International Conference on Intelligent Virtual Agents (IVA),conference-paper,icore2026,849,Intelligent Virtual Agents,B,reviewed_alias,71,ICORE2026 entry 849 (IVA); reviewed alias; no workshop/findings inheritance
@@ -265,7 +270,6 @@ ACM International Conference on Intelligent Virtual Agents (IVA),conference-pape
 ACM Transactions on Storage,article,era2010,420,ACM Transactions on Storage,B,issn+title,71,era2010 journal 420; issn+title
 Cognitive Science,article,scimago2025,12874,Cognitive Science,Q1,issn+title,71,scimago2025 journal 12874; issn+title
 Cognitive Science,article,era2010,160,Cognitive Science,A*,issn+title,71,era2010 journal 160; issn+title
-Conference on Computational Natural Language Learning,conference-paper,icore2026,371,Conference on Computational Natural Language Learning,B,exact_title,71,ICORE2026 entry 371 (CoNLL); exact title; no workshop/findings inheritance
 IEEE/ACM Transactions on Audio Speech and Language Processing,article,scimago2025,21100368801,IEEE/ACM Transactions on Audio Speech and Language Processing,Q1,issn+title,71,scimago2025 journal 21100368801; issn+title
 IEEE Pacific Visualization Symposium,conference-paper,icore2026,724,IEEE Pacific Visualization Symposium (was APVIS),B,reviewed_alias,70,ICORE2026 entry 724 (PacificVis); reviewed alias; no workshop/findings inheritance
 Creativity and Cognition,conference-paper,icore2026,2346,Creativity and Cognition,B,exact_title,69,ICORE2026 entry 2346 (C&C); exact title; no workshop/findings inheritance
@@ -278,17 +282,17 @@ International Journal of Artificial Intelligence in Education,article,scimago202
 Random Structures and Algorithms,article,scimago2025,26324,Random Structures and Algorithms,Q1,issn+title,67,scimago2025 journal 26324; issn+title
 Random Structures and Algorithms,article,era2010,78,Random Structures and Algorithms,A,issn+title,67,era2010 journal 78; issn+title
 "IEEE International Conference on Software Testing, Verification and Validation (ICST)",conference-paper,icore2026,1221,"International Conference on Software Testing, Verification and Validation",A,reviewed_alias,66,ICORE2026 entry 1221 (ICST); reviewed alias; no workshop/findings inheritance
-Journal of Parallel and Distributed Computing,article,scimago2025,25621,Journal of Parallel and Distributed Computing,Q1,issn+title,66,scimago2025 journal 25621; issn+title
 Journal of Parallel and Distributed Computing,article,era2010,460,Journal of Parallel and Distributed Computing,A*,issn+title,66,era2010 journal 460; issn+title
+Journal of Parallel and Distributed Computing,article,scimago2025,25621,Journal of Parallel and Distributed Computing,Q1,issn+title,66,scimago2025 journal 25621; issn+title
 Computing in Science & Engineering,article,era2010,312,Computing in Science and Engineering,C,issn,65,era2010 journal 312; issn
 Genetic and Evolutionary Computation Conference (GECCO),conference-paper,icore2026,556,Genetic and Evolutionary Computations,A,reviewed_alias,65,ICORE2026 entry 556 (GECCO); reviewed alias; no workshop/findings inheritance
 IEEE Conference on Games (CoG),conference-paper,icore2026,732,Conference on Games (was Computational Intelligence and Games CIG),C,reviewed_alias,65,ICORE2026 entry 732 (COG); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Software Maintenance (ICSM),conference-paper,icore2026,676,"IEEE International Conference on Software Maintenance and Evolution (prior to 2014 was ICSM, IEEE International Conference on Software Maintenance)",A,reviewed_alias,65,ICORE2026 entry 676 (ICSME); reviewed alias; no workshop/findings inheritance
-Knowledge and Information Systems,article,scimago2025,15703,Knowledge and Information Systems,Q1,issn+title,65,scimago2025 journal 15703; issn+title
 Knowledge and Information Systems,article,era2010,548,Knowledge and Information Systems,B,issn+title,65,era2010 journal 548; issn+title
+Knowledge and Information Systems,article,scimago2025,15703,Knowledge and Information Systems,Q1,issn+title,65,scimago2025 journal 15703; issn+title
 Computer Methods in Applied Mechanics and Engineering,article,scimago2025,18158,Computer Methods in Applied Mechanics and Engineering,Q1,issn+title,64,scimago2025 journal 18158; issn+title
-Computers & Security,article,scimago2025,28898,Computers and Security,Q1,issn,64,scimago2025 journal 28898; issn
 Computers & Security,article,era2010,365,Computers and Security,B,issn,64,era2010 journal 365; issn
+Computers & Security,article,scimago2025,28898,Computers and Security,Q1,issn,64,scimago2025 journal 28898; issn
 IEEE Transactions on Network Science and Engineering,article,scimago2025,21100372437,IEEE Transactions on Network Science and Engineering,Q1,issn+title,64,scimago2025 journal 21100372437; issn+title
 IEEE Transactions on Control of Network Systems,article,scimago2025,21100358105,IEEE Transactions on Control of Network Systems,Q1,issn+title,63,scimago2025 journal 21100358105; issn+title
 IEEE Transactions on Network and Service Management,article,scimago2025,7200153156,IEEE Transactions on Network and Service Management,Q1,issn+title,63,scimago2025 journal 7200153156; issn+title
@@ -296,8 +300,8 @@ IEEE Vehicular Technology Conference,conference-paper,icore2026,757,IEEE Vehicul
 Journal of Cryptology,article,era2010,417,Journal of Cryptology,A*,issn+title,63,era2010 journal 417; issn+title
 IEEE International Conference on Computational Photography (ICCP),conference-paper,icore2026,2343,IEEE International Conference on Computational Photography,B,reviewed_alias,61,ICORE2026 entry 2343 (ICCP); reviewed alias; no workshop/findings inheritance
 IEEE Pervasive Computing,article,era2010,450,IEEE Pervasive Computing,A,issn+title,61,era2010 journal 450; issn+title
-IEEE Robotics & Automation Magazine,article,scimago2025,18027,IEEE Robotics and Automation Magazine,Q1,issn,61,scimago2025 journal 18027; issn
 IEEE Robotics & Automation Magazine,article,era2010,837,IEEE Robotics and Automation magazine,B,issn,61,era2010 journal 837; issn
+IEEE Robotics & Automation Magazine,article,scimago2025,18027,IEEE Robotics and Automation Magazine,Q1,issn,61,scimago2025 journal 18027; issn
 International Journal of Human-Computer Interaction,article,scimago2025,19420,International Journal of Human-Computer Interaction,Q1,issn+title,61,scimago2025 journal 19420; issn+title
 International Journal of Human-Computer Interaction,article,era2010,43,International Journal of Human-Computer Interaction,B,issn+title,61,era2010 journal 43; issn+title
 International Journal of Human-Computer Studies,article,era2010,861,International Journal of Human-Computer Studies,A,issn+title,61,era2010 journal 861; issn+title
@@ -307,6 +311,7 @@ ACM SIGCAS Conference on Computing and Sustainable Societies (COMPASS),conferenc
 ACM Transactions on Design Automation of Electronic Systems,article,era2010,341,ACM Transactions on Design Automation of Electronic Systems,A,issn+title,60,era2010 journal 341; issn+title
 The International Journal of High Performance Computing Applications,article,era2010,466,International Journal of High Performance Computing Applications,B,issn,60,era2010 journal 466; issn
 "ACM Conference on User Modeling, Adaptation and Personalization (UMAP)",conference-paper,icore2026,1259,"International Conference on User Modelling, Adaptation, and Personalization (was AH and UM)",A,reviewed_alias,58,ICORE2026 entry 1259 (UMAP); reviewed alias; no workshop/findings inheritance
+IEEE Computer Security Foundations Workshop (CSFW),conference-paper,icore2026,599,IEEE Computer Security Foundations Symposium (was CSFW),A,reviewed_alias,58,ICORE2026 entry 599 (CSF); reviewed alias; no workshop/findings inheritance
 Proceedings of the ACM on Computer Graphics and Interactive Techniques,article,scimago2025,21101055221,Proceedings of the ACM on Computer Graphics and Interactive Techniques,Q1,issn+title,58,scimago2025 journal 21101055221; issn+title
 Data Mining and Knowledge Discovery,article,era2010,139,Data Mining and Knowledge Discovery,A,issn+title,57,era2010 journal 139; issn+title
 Data Mining and Knowledge Discovery,article,scimago2025,13579,Data Mining and Knowledge Discovery,Q1,issn+title,57,scimago2025 journal 13579; issn+title
@@ -315,9 +320,10 @@ Computers & Graphics,article,era2010,186,Computers and Graphics - UK,B,issn,56,e
 IEEE Network,article,scimago2025,27239,IEEE Network,Q1,issn+title,56,scimago2025 journal 27239; issn+title
 Journal of Chemical Theory and Computation,article,scimago2025,5100155074,Journal of Chemical Theory and Computation,Q1,issn+title,56,scimago2025 journal 5100155074; issn+title
 IEEE International Conference on Multimedia and Expo (ICME),conference-paper,icore2026,664,IEEE International Conference on Multimedia and Expo,A,reviewed_alias,55,ICORE2026 entry 664 (ICME); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Very Large Scale Integration (VLSI) Systems,article,scimago2025,12300,IEEE Transactions on Very Large Scale Integration (VLSI) Systems,Q1,issn+title,55,scimago2025 journal 12300; issn+title
 IEEE Transactions on Very Large Scale Integration (VLSI) Systems,article,era2010,451,IEEE Transactions on Very Large Scale Integration Systems,A,issn,55,era2010 journal 451; issn
+IEEE Transactions on Very Large Scale Integration (VLSI) Systems,article,scimago2025,12300,IEEE Transactions on Very Large Scale Integration (VLSI) Systems,Q1,issn+title,55,scimago2025 journal 12300; issn+title
 Management Science,article,era2010,525,Management Science,A*,issn+title,55,era2010 journal 525; issn+title
+Operating Systems Design and Implementation,conference-paper,icore2026,1842,Usenix Symposium on Operating Systems Design and Implementation,A*,reviewed_alias,55,ICORE2026 entry 1842 (OSDI); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Mobile Data Management (MDM),conference-paper,icore2026,1133,International Conference on Mobile Data Management,B,reviewed_alias,54,ICORE2026 entry 1133 (MDM); reviewed alias; no workshop/findings inheritance
 Information Sciences,article,scimago2025,15134,Information Sciences,Q1,issn+title,54,scimago2025 journal 15134; issn+title
 Information Sciences,article,era2010,680,Information Sciences,B,issn+title,54,era2010 journal 680; issn+title
@@ -327,12 +333,11 @@ ACM Symposium on Access Control Models and Technologies (SACMAT),conference-pape
 Conference on Learning Theory,conference-paper,icore2026,124,Conference on Learning Theory,A*,exact_title,52,ICORE2026 entry 124 (COLT); exact title; no workshop/findings inheritance
 IEEE Transactions on Smart Grid,article,scimago2025,19700170610,IEEE Transactions on Smart Grid,Q1,issn+title,52,scimago2025 journal 19700170610; issn+title
 International Conference on Field Programmable Logic and Applications (FPL),conference-paper,icore2026,2318,Field Programmable Logic and Applications,B,reviewed_alias,52,ICORE2026 entry 2318 (FPL); reviewed alias; no workshop/findings inheritance
-Operating Systems Design and Implementation,conference-paper,icore2026,1842,Usenix Symposium on Operating Systems Design and Implementation,A*,reviewed_alias,52,ICORE2026 entry 1842 (OSDI); reviewed alias; no workshop/findings inheritance
 ACM Symposium on Virtual Reality Software and Technology (VRST),conference-paper,icore2026,67,ACM Virtual Reality Software and Technology,B,reviewed_alias,51,ICORE2026 entry 67 (VRST); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Database Systems,article,era2010,416,ACM Transactions on Database Systems,A*,issn+title,51,era2010 journal 416; issn+title
 "IEEE International Conference on Sensing, Communication, and Networking (SECON)",conference-paper,icore2026,610,"IEEE International Conference on Sensing, Communication and Networking",B,reviewed_alias,51,ICORE2026 entry 610 (SECON); reviewed alias; no workshop/findings inheritance
-Journal of Systems and Software,article,scimago2025,19309,Journal of Systems and Software,Q1,issn+title,51,scimago2025 journal 19309; issn+title
 Journal of Systems and Software,article,era2010,351,Journal of Systems and Software,A,issn+title,51,era2010 journal 351; issn+title
+Journal of Systems and Software,article,scimago2025,19309,Journal of Systems and Software,Q1,issn+title,51,scimago2025 journal 19309; issn+title
 SIAM Journal on Optimization,article,scimago2025,26422,SIAM Journal on Optimization,Q1,issn+title,51,scimago2025 journal 26422; issn+title
 "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",conference-paper,icore2026,611,"IEEE Conference on Systems, Man and Cybernetics",B,reviewed_alias,50,ICORE2026 entry 611 (SMC); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Cloud Computing Technology and Science,conference-paper,icore2026,931,IEEE International Conference on Cloud Computing Technology and Science (International Conference on Cloud Computing pre 2010),C,reviewed_alias,50,ICORE2026 entry 931 (CloudCom); reviewed alias; no workshop/findings inheritance
@@ -342,28 +347,28 @@ Neural Networks,article,era2010,151,Neural Networks,A,issn+title,50,era2010 jour
 Neural Networks,article,scimago2025,24804,Neural Networks,Q1,issn+title,50,scimago2025 journal 24804; issn+title
 npj Quantum Information,article,scimago2025,21100827946,npj Quantum Information,Q1,issn+title,50,scimago2025 journal 21100827946; issn+title
 ACM Multimedia Systems Conference (MMSys),conference-paper,icore2026,2336,ACM Multimedia Systems Conference,A,reviewed_alias,49,ICORE2026 entry 2336 (MMSys); reviewed alias; no workshop/findings inheritance
-Computer Vision and Image Understanding,article,scimago2025,24161,Computer Vision and Image Understanding,Q1,issn+title,49,scimago2025 journal 24161; issn+title
 Computer Vision and Image Understanding,article,era2010,136,Computer Vision and Image Understanding,A,issn+title,49,era2010 journal 136; issn+title
+Computer Vision and Image Understanding,article,scimago2025,24161,Computer Vision and Image Understanding,Q1,issn+title,49,scimago2025 journal 24161; issn+title
 IEEE Communications Letters,article,scimago2025,18896,IEEE Communications Letters,Q1,issn+title,49,scimago2025 journal 18896; issn+title
 IEEE Transactions on Cloud Computing,article,scimago2025,21100338351,IEEE Transactions on Cloud Computing,Q1,issn+title,49,scimago2025 journal 21100338351; issn+title
 ACM Transactions on Computer Systems,article,era2010,357,ACM Transactions on Computer Systems,A*,issn+title,48,era2010 journal 357; issn+title
 ACM Transactions on Privacy and Security,article,era2010,343,"ACM Transactions on Privacy and Security (was ACM Transactions on Information and System Security, TISSEC pre 2018)",A,issn,48,era2010 journal 343; issn
 ACM Transactions on Privacy and Security,article,scimago2025,21100832567,ACM Transactions on Privacy and Security,Q1,issn+title,48,scimago2025 journal 21100832567; issn+title
-ACM Transactions on Sensor Networks,article,scimago2025,4700152843,ACM Transactions on Sensor Networks,Q1,issn+title,48,scimago2025 journal 4700152843; issn+title
 ACM Transactions on Sensor Networks,article,era2010,474,ACM Transactions on Sensor Networks,C,issn+title,48,era2010 journal 474; issn+title
+ACM Transactions on Sensor Networks,article,scimago2025,4700152843,ACM Transactions on Sensor Networks,Q1,issn+title,48,scimago2025 journal 4700152843; issn+title
 Conference on Innovations in Theoretical Computer Science,conference-paper,icore2026,2176,Innovations in Theoretical Computer Science,A,reviewed_alias,48,ICORE2026 entry 2176 (ITCS); reviewed alias; no workshop/findings inheritance
-Expert Systems with Applications,article,era2010,191,Expert Systems with Applications,B,issn+title,48,era2010 journal 191; issn+title
 Expert Systems with Applications,article,scimago2025,24201,Expert Systems with Applications,Q1,issn+title,48,scimago2025 journal 24201; issn+title
+Expert Systems with Applications,article,era2010,191,Expert Systems with Applications,B,issn+title,48,era2010 journal 191; issn+title
 Formal Methods in System Design,article,era2010,284,Formal Methods in System Design,A,issn+title,48,era2010 journal 284; issn+title
 "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)",conference-paper,icore2026,2280,"IEEE International Conference on Software Analysis, Evolution and Reengineering",A,reviewed_alias,48,ICORE2026 entry 2280 (SANER); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Neural Systems and Rehabilitation Engineering,article,scimago2025,16321,IEEE Transactions on Neural Systems and Rehabilitation Engineering,Q1,issn+title,48,scimago2025 journal 16321; issn+title
 Neural Computation,article,era2010,150,Neural Computation,A,issn+title,48,era2010 journal 150; issn+title
 ACM International Symposium on Mobile Ad Hoc Networking and Computing (MobiHoc),conference-paper,icore2026,58,ACM Symposium on Mobile Ad Hoc Networking and Computing,B,reviewed_alias,47,ICORE2026 entry 58 (MOBIHOC); reviewed alias; no workshop/findings inheritance
 Concurrency and Computation Practice and Experience,article,era2010,447,Concurrency and Computation: Practice and Experience,A,issn+title,47,era2010 journal 447; issn+title
-IEEE Intelligent Systems,article,scimago2025,110111,IEEE Intelligent Systems,Q1,issn+title,47,scimago2025 journal 110111; issn+title
 IEEE Intelligent Systems,article,era2010,141,IEEE Intelligent Systems,A,issn+title,47,era2010 journal 141; issn+title
-Journal of Machine Learning Research,article,era2010,147,Journal of Machine Learning Research,A,issn+title,47,era2010 journal 147; issn+title
+IEEE Intelligent Systems,article,scimago2025,110111,IEEE Intelligent Systems,Q1,issn+title,47,scimago2025 journal 110111; issn+title
 Journal of Machine Learning Research,article,scimago2025,20969,Journal of Machine Learning Research,Q1,issn+title,47,scimago2025 journal 20969; issn+title
+Journal of Machine Learning Research,article,era2010,147,Journal of Machine Learning Research,A,issn+title,47,era2010 journal 147; issn+title
 Briefings in Bioinformatics,article,scimago2025,17956,Briefings in Bioinformatics,Q1,issn+title,46,scimago2025 journal 17956; issn+title
 IEEE Signal Processing Magazine,article,scimago2025,12996,IEEE Signal Processing Magazine,Q1,issn+title,46,scimago2025 journal 12996; issn+title
 Information Processing Letters,article,era2010,11,Information Processing Letters,B,issn+title,46,era2010 journal 11; issn+title
@@ -381,14 +386,15 @@ Computational Complexity,article,era2010,133,Computational Complexity,A,issn+tit
 IEEE Transactions on Circuits and Systems I Regular Papers,article,scimago2025,11000153733,IEEE Transactions on Circuits and Systems I: Regular Papers,Q1,issn+title,43,scimago2025 journal 11000153733; issn+title
 IEEE Wireless Communications and Networking Conference,conference-paper,icore2026,760,IEEE Wireless Communications and Networking Conference,B,exact_title,43,ICORE2026 entry 760 (WCNC); exact title; no workshop/findings inheritance
 "International Symposium on Research in Attacks, Intrusions and Defenses (RAID)",conference-paper,icore2026,1408,"The International Symposium on Research in Attacks, Intrusions and Defenses (was International Symposium on Recent Advances in Intrusion Detection)",A,reviewed_alias,43,ICORE2026 entry 1408 (RAID); reviewed alias; no workshop/findings inheritance
+Symposium On Usable Privacy and Security,conference-paper,icore2026,2167,Symposium On Usable Privacy and Security,A,exact_title,43,ICORE2026 entry 2167 (SOUPS); exact title; no workshop/findings inheritance
 ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL),conference-paper,icore2026,82,ACM-SIGACT Symposium on Principles of Programming Languages,A*,reviewed_alias,42,ICORE2026 entry 82 (POPL); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Programming Languages and Systems,article,era2010,358,ACM Transactions on Programming Languages and Systems,A*,issn+title,42,era2010 journal 358; issn+title
 Advanced Intelligent Systems,article,scimago2025,21101167511,Advanced Intelligent Systems,Q1,issn+title,42,scimago2025 journal 21101167511; issn+title
 Cognition,article,era2010,158,Cognition,A*,issn+title,42,era2010 journal 158; issn+title
-Information and Software Technology,article,era2010,370,Information and Software Technology,B,issn+title,42,era2010 journal 370; issn+title
 Information and Software Technology,article,scimago2025,18732,Information and Software Technology,Q1,issn+title,42,scimago2025 journal 18732; issn+title
-ACM Transactions on Information Systems,article,scimago2025,18997,ACM Transactions on Information Systems,Q1,issn+title,41,scimago2025 journal 18997; issn+title
+Information and Software Technology,article,era2010,370,Information and Software Technology,B,issn+title,42,era2010 journal 370; issn+title
 ACM Transactions on Information Systems,article,era2010,504,ACM Transactions on Information Systems,A,issn+title,41,era2010 journal 504; issn+title
+ACM Transactions on Information Systems,article,scimago2025,18997,ACM Transactions on Information Systems,Q1,issn+title,41,scimago2025 journal 18997; issn+title
 ACM/IEEE Symposium on Logic in Computer Science (LICS),conference-paper,icore2026,748,IEEE Symposium on Logic in Computer Science,A*,reviewed_alias,41,ICORE2026 entry 748 (LICS); reviewed alias; no workshop/findings inheritance
 Frontiers in Artificial Intelligence,article,scimago2025,21101062817,Frontiers in Artificial Intelligence,Q1,issn+title,41,scimago2025 journal 21101062817; issn+title
 IEEE Journal of Selected Topics in Signal Processing,article,scimago2025,5900153311,IEEE Journal on Selected Topics in Signal Processing,Q1,issn,41,scimago2025 journal 5900153311; issn
@@ -397,26 +403,27 @@ PRX Quantum,article,scimago2025,21101081601,PRX Quantum,Q1,issn+title,41,scimago
 Parallel Computing,article,era2010,453,Parallel Computing,A,issn+title,41,era2010 journal 453; issn+title
 Proceedings/Proceedings - International Symposium on Software Reliability Engineering,conference-paper,icore2026,1411,International Symposium on Software Reliability Engineering,A,reviewed_alias,41,ICORE2026 entry 1411 (ISSRE); reviewed alias; no workshop/findings inheritance
 Theory of Computing Systems,article,era2010,337,Theory of Computing Systems,C,issn+title,41,era2010 journal 337; issn+title
-ACM Transactions on Internet Technology,article,scimago2025,15773,ACM Transactions on Internet Technology,Q1,issn+title,40,scimago2025 journal 15773; issn+title
 ACM Transactions on Internet Technology,article,era2010,445,ACM Transactions on Internet Technology,A,issn+title,40,era2010 journal 445; issn+title
+ACM Transactions on Internet Technology,article,scimago2025,15773,ACM Transactions on Internet Technology,Q1,issn+title,40,scimago2025 journal 15773; issn+title
 IEEE Transactions on Cognitive Communications and Networking,article,scimago2025,21100854831,IEEE Transactions on Cognitive Communications and Networking,Q1,issn+title,40,scimago2025 journal 21100854831; issn+title
 IEEE Transactions on Networking,article,scimago2025,21101329154,IEEE Transactions on Networking,Q1,issn+title,40,scimago2025 journal 21101329154; issn+title
-Journal of Field Robotics,article,era2010,832,Journal of Field Robotics,A,issn+title,40,era2010 journal 832; issn+title
 Journal of Field Robotics,article,scimago2025,4700152301,Journal of Field Robotics,Q1,issn+title,40,scimago2025 journal 4700152301; issn+title
+Journal of Field Robotics,article,era2010,832,Journal of Field Robotics,A,issn+title,40,era2010 journal 832; issn+title
 Algorithms for Molecular Biology,article,scimago2025,5800179604,Algorithms for Molecular Biology,Q1,issn+title,39,scimago2025 journal 5800179604; issn+title
 Autonomous Agents and Multi-Agent Systems,article,era2010,130,Autonomous Agents and Multi-Agent Systems,A,issn+title,39,era2010 journal 130; issn+title
 Nature Biomedical Engineering,article,scimago2025,21100831443,Nature Biomedical Engineering,Q1,issn+title,39,scimago2025 journal 21100831443; issn+title
-Symposium On Usable Privacy and Security,conference-paper,icore2026,2167,Symposium On Usable Privacy and Security,A,exact_title,39,ICORE2026 entry 2167 (SOUPS); exact title; no workshop/findings inheritance
 IFIP Networking Conference (IFIP Networking),conference-paper,icore2026,806,IFIP International Conference on Networking,B,reviewed_alias,38,ICORE2026 entry 806 (Networking); reviewed alias; no workshop/findings inheritance
 ACM/SPEC International Conference on Performance Engineering (ICPE),conference-paper,icore2026,2278,ACM/SPEC International Conference on Performance Engineering,B,reviewed_alias,37,ICORE2026 entry 2278 (ICPE); reviewed alias; no workshop/findings inheritance
 Bioinformatics Advances,article,scimago2025,21101136808,Bioinformatics Advances,Q1,issn+title,37,scimago2025 journal 21101136808; issn+title
 IEEE/ASME Transactions on Mechatronics,article,scimago2025,19113,IEEE/ASME Transactions on Mechatronics,Q1,issn+title,37,scimago2025 journal 19113; issn+title
 "International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)",conference-paper,icore2026,1401,"International Symposium on Modelling and Optimization in Mobile, Ad Hoc, and Wireless Networks",B,reviewed_alias,37,ICORE2026 entry 1401 (WiOpt); reviewed alias; no workshop/findings inheritance
 Distributed Computing,article,era2010,448,Distributed Computing,A,issn+title,36,era2010 journal 448; issn+title
+International Conference on Software Engineering,conference-paper,icore2026,1209,International Conference on Software Engineering,A*,exact_title,36,ICORE2026 entry 1209 (ICSE); exact title; no workshop/findings inheritance
 Journal of Computer and System Sciences,article,era2010,295,Journal of Computer and System Sciences,A*,issn+title,36,era2010 journal 295; issn+title
 npj Computational Materials,article,scimago2025,21100850798,npj Computational Materials,Q1,issn+title,36,scimago2025 journal 21100850798; issn+title
-ACM Transactions on the Web,article,scimago2025,5800207369,ACM Transactions on the Web,Q1,issn+title,35,scimago2025 journal 5800207369; issn+title
+"ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!)",conference-paper,icore2026,1653,"International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software",C,reviewed_alias,35,ICORE2026 entry 1653 (Onward); reviewed alias; no workshop/findings inheritance
 ACM Transactions on the Web,article,era2010,461,ACM Transactions on the Web,B,issn+title,35,era2010 journal 461; issn+title
+ACM Transactions on the Web,article,scimago2025,5800207369,ACM Transactions on the Web,Q1,issn+title,35,scimago2025 journal 5800207369; issn+title
 IEEE International Conference on Smart Computing,conference-paper,icore2026,2339,IEEE International Conference on Smart Computing,B,exact_title,35,ICORE2026 entry 2339 (SmartComp); exact title; no workshop/findings inheritance
 IEEE Transactions on Computational Imaging,article,scimago2025,21100854164,IEEE Transactions on Computational Imaging,Q1,issn+title,35,scimago2025 journal 21100854164; issn+title
 International Conference on Multimedia Retrieval,conference-paper,icore2026,44,International Conference on Multimedia Retrieval (previously MIR),B,reviewed_alias,35,ICORE2026 entry 44 (ICMR); reviewed alias; no workshop/findings inheritance
@@ -440,23 +447,23 @@ Computers in Human Behavior,article,scimago2025,19419,Computers in Human Behavio
 IEEE International Conference on Web Services (ICWS),conference-paper,icore2026,678,IEEE International Conference on Web Services,A,reviewed_alias,32,ICORE2026 entry 678 (ICWS); reviewed alias; no workshop/findings inheritance
 "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)",conference-paper,icore2026,691,"IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",C,reviewed_alias,32,ICORE2026 entry 691 (WoWMoM); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Medical Robotics and Bionics,article,scimago2025,21101060161,IEEE Transactions on Medical Robotics and Bionics,Q1,issn+title,32,scimago2025 journal 21101060161; issn+title
-Pattern Recognition Letters,article,scimago2025,24825,Pattern Recognition Letters,Q1,issn+title,32,scimago2025 journal 24825; issn+title
 Pattern Recognition Letters,article,era2010,212,Pattern Recognition Letters,B,issn+title,32,era2010 journal 212; issn+title
-The Electronic Journal of Combinatorics,article,era2010,89,Journal of Combinatorics,C,issn,32,era2010 journal 89; issn
+Pattern Recognition Letters,article,scimago2025,24825,Pattern Recognition Letters,Q1,issn+title,32,scimago2025 journal 24825; issn+title
 The Electronic Journal of Combinatorics,article,scimago2025,26389,Electronic Journal of Combinatorics,Q1,issn,32,scimago2025 journal 26389; issn
+The Electronic Journal of Combinatorics,article,era2010,89,Journal of Combinatorics,C,issn,32,era2010 journal 89; issn
 IEEE International Conference on Tools with Artificial Intelligence (ICTAI),conference-paper,icore2026,1251,International Conference on Tools with Artificial Intelligence,B,reviewed_alias,31,ICORE2026 entry 1251 (ICTAI); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Emerging Topics in Computing,article,scimago2025,21100338508,IEEE Transactions on Emerging Topics in Computing,Q1,issn+title,31,scimago2025 journal 21100338508; issn+title
 IEEE Transactions on Intelligent Vehicles,article,scimago2025,21100976127,IEEE Transactions on Intelligent Vehicles,Q1,issn+title,31,scimago2025 journal 21100976127; issn+title
-Information Processing & Management,article,era2010,507,Information Processing and Management,A,issn,31,era2010 journal 507; issn
 Information Processing & Management,article,scimago2025,12689,Information Processing and Management,Q1,issn,31,scimago2025 journal 12689; issn
+Information Processing & Management,article,era2010,507,Information Processing and Management,A,issn,31,era2010 journal 507; issn
 Information and Computation,article,era2010,41,Information and Computation,B,issn+title,31,era2010 journal 41; issn+title
 Journal of Mechanical Design,article,scimago2025,20979,Journal of Mechanical Design,Q1,issn+title,31,scimago2025 journal 20979; issn+title
 Robotics and Autonomous Systems,article,era2010,834,Robotics and Autonomous Systems,A,issn+title,31,era2010 journal 834; issn+title
 Robotics and Autonomous Systems,article,scimago2025,18079,Robotics and Autonomous Systems,Q1,issn+title,31,scimago2025 journal 18079; issn+title
 ACM/IEEE International Conference on Formal Methods and Models for Co-Design (MEMOCODE),conference-paper,icore2026,2279,International Conference on Formal Methods and Models for Co-Design,C,reviewed_alias,30,ICORE2026 entry 2279 (MEMOCODE); reviewed alias; no workshop/findings inheritance
 Computer Animation and Virtual Worlds,article,era2010,184,Computer Animation and Virtual Worlds,B,issn+title,30,era2010 journal 184; issn+title
-Computers and Electronics in Agriculture,article,era2010,126,Computers and Electronics in Agriculture,C,issn+title,30,era2010 journal 126; issn+title
 Computers and Electronics in Agriculture,article,scimago2025,30441,Computers and Electronics in Agriculture,Q1,issn+title,30,scimago2025 journal 30441; issn+title
+Computers and Electronics in Agriculture,article,era2010,126,Computers and Electronics in Agriculture,C,issn+title,30,era2010 journal 126; issn+title
 International Conference on Information Fusion (FUSION),conference-paper,icore2026,1072,International Conference on Information Fusion,C,reviewed_alias,30,ICORE2026 entry 1072 (FUSION); reviewed alias; no workshop/findings inheritance
 International Conference on Natural Language Generation,conference-paper,icore2026,1327,International Natural Language Generation Conference,B,reviewed_alias,30,ICORE2026 entry 1327 (INLG); reviewed alias; no workshop/findings inheritance
 International Journal on Software Tools for Technology Transfer,article,era2010,373,International Journal on Software Tools for Technology Transfer,B,issn+title,30,era2010 journal 373; issn+title
@@ -466,23 +473,26 @@ IEEE Wireless Communications,article,scimago2025,18935,IEEE Wireless Communicati
 International Software Product Line Conference (SPLC),conference-paper,icore2026,2282,Software Product Lines Conference,B,reviewed_alias,29,ICORE2026 entry 2282 (SPLC); reviewed alias; no workshop/findings inheritance
 Journal of Functional Programming,article,era2010,106,Journal of Functional Programming,A,issn+title,29,era2010 journal 106; issn+title
 Real-Time Systems,article,era2010,454,Real Time Systems: the international journal of time critical computing systems,A,issn,29,era2010 journal 454; issn
-BMC Medical Informatics and Decision Making,article,era2010,528,BMC Medical Informatics and Decision Making,B,issn+title,28,era2010 journal 528; issn+title
 BMC Medical Informatics and Decision Making,article,scimago2025,23602,BMC Medical Informatics and Decision Making,Q1,issn+title,28,scimago2025 journal 23602; issn+title
+BMC Medical Informatics and Decision Making,article,era2010,528,BMC Medical Informatics and Decision Making,B,issn+title,28,era2010 journal 528; issn+title
 Behavioral and Brain Sciences,article,era2010,157,Behavioral and Brain Sciences,A*,issn+title,28,era2010 journal 157; issn+title
-Computer Communications,article,scimago2025,13681,Computer Communications,Q1,issn+title,28,scimago2025 journal 13681; issn+title
 Computer Communications,article,era2010,475,Computer Communications,C,issn+title,28,era2010 journal 475; issn+title
+Computer Communications,article,scimago2025,13681,Computer Communications,Q1,issn+title,28,scimago2025 journal 13681; issn+title
+Formal Methods in Computer-Aided Design,conference-paper,icore2026,2196,Formal Methods in Computer-Aided Design,B,exact_title,28,ICORE2026 entry 2196 (FMCAD); exact title; no workshop/findings inheritance
 IEEE International Conference on Blockchain and Cryptocurrency (ICBC),conference-paper,icore2026,2304,IEEE International Conference on Blockchain and Cryptocurrency,C,reviewed_alias,28,ICORE2026 entry 2304 (ICBC); reviewed alias; no workshop/findings inheritance
 International Workshop on Data Management on New Hardware (DaMoN),conference-paper,icore2026,2238,International Workshop on Data Management on New Hardware,C,reviewed_alias,28,ICORE2026 entry 2238 (DaMoN); reviewed alias; no workshop/findings inheritance
 Journal of Computer Security,article,era2010,375,Journal of Computer Security,B,issn+title,28,era2010 journal 375; issn+title
 Journal of Logical and Algebraic Methods in Programming,article,era2010,80,Journal of Logical and Algebraic Methods in Programming (pre 2014 wasThe Journal of Logic and Algebraic Programming),A,issn,28,era2010 journal 80; issn
+Proceedings of the International Conference on Computer-Aided Design,conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,28,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 Science China Information Sciences,article,scimago2025,19600161832,Science China Information Sciences,Q1,issn+title,28,scimago2025 journal 19600161832; issn+title
 ACM Transactions on Autonomous and Adaptive Systems,article,era2010,172,ACM Transactions on Autonomous and Adaptive Systems,B,issn+title,27,era2010 journal 172; issn+title
-Computational Linguistics,article,scimago2025,26801,Computational Linguistics,Q1,issn+title,27,scimago2025 journal 26801; issn+title
 Computational Linguistics,article,era2010,161,Computational Linguistics,A*,issn+title,27,era2010 journal 161; issn+title
-Formal Methods in Computer-Aided Design,conference-paper,icore2026,2196,Formal Methods in Computer-Aided Design,B,exact_title,27,ICORE2026 entry 2196 (FMCAD); exact title; no workshop/findings inheritance
+Computational Linguistics,article,scimago2025,26801,Computational Linguistics,Q1,issn+title,27,scimago2025 journal 26801; issn+title
 Frontiers in Digital Health,article,scimago2025,21101090720,Frontiers in Digital Health,Q1,issn+title,27,scimago2025 journal 21101090720; issn+title
 "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",conference-paper,icore2026,790,"International Conference on Trust, Security and Privacy in Computing and Communications",B,reviewed_alias,27,ICORE2026 entry 790 (TrustCom); reviewed alias; no workshop/findings inheritance
 IEEE International Requirements Engineering Conference (RE),conference-paper,icore2026,690,IEEE International Requirements Engineering Conference,A,reviewed_alias,27,ICORE2026 entry 690 (RE); reviewed alias; no workshop/findings inheritance
+Proceedings of the 43rd IEEE/ACM International Conference on Computer-Aided Design,conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,27,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+2019 IEEE/ACM International Conference on Computer-Aided Design (ICCAD),conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,26,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Parallel and Distributed Systems (ICPADS),conference-paper,icore2026,1164,International Conference on Parallel and Distributed Systems,B,reviewed_alias,26,ICORE2026 entry 1164 (ICPADS); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Program Comprehension (ICPC),conference-paper,icore2026,1181,"IEEE International Conference on Program Comprehension (previously IWPC, changed in 2006)",A,reviewed_alias,26,ICORE2026 entry 1181 (ICPC); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Human-Machine Systems,article,scimago2025,21100285028,IEEE Transactions on Human-Machine Systems,Q1,issn+title,26,scimago2025 journal 21100285028; issn+title
@@ -499,20 +509,20 @@ IEEE Transactions on Learning Technologies,article,scimago2025,19700167026,IEEE 
 Information Fusion,article,scimago2025,26099,Information Fusion,Q1,issn+title,25,scimago2025 journal 26099; issn+title
 Information Fusion,article,era2010,241,Information Fusion,C,issn+title,25,era2010 journal 241; issn+title
 International Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS),conference-paper,icore2026,2281,International Symposium on Software Engineering for Adaptive and Self-Managing Systems,A,reviewed_alias,25,ICORE2026 entry 2281 (SEAMS); reviewed alias; no workshop/findings inheritance
-Journal of Scientific Computing,article,era2010,97,Journal of Scientific Computing,B,issn+title,25,era2010 journal 97; issn+title
 Journal of Scientific Computing,article,scimago2025,23490,Journal of Scientific Computing,Q1,issn+title,25,scimago2025 journal 23490; issn+title
-Pervasive and Mobile Computing,article,era2010,472,Pervasive and Mobile Computing,B,issn+title,25,era2010 journal 472; issn+title
+Journal of Scientific Computing,article,era2010,97,Journal of Scientific Computing,B,issn+title,25,era2010 journal 97; issn+title
 Pervasive and Mobile Computing,article,scimago2025,3200147819,Pervasive and Mobile Computing,Q1,issn+title,25,scimago2025 journal 3200147819; issn+title
+Pervasive and Mobile Computing,article,era2010,472,Pervasive and Mobile Computing,B,issn+title,25,era2010 journal 472; issn+title
 ACM Transactions on Internet of Things,article,scimago2025,21101083126,ACM Transactions on Internet of Things,Q1,issn+title,24,scimago2025 journal 21101083126; issn+title
 Frontiers in Virtual Reality,article,scimago2025,21101107986,Frontiers in Virtual Reality,Q1,issn+title,24,scimago2025 journal 21101107986; issn+title
 IEEE International Conference on Network Softwarization (NetSoft),conference-paper,icore2026,2245,International Conference on Network Softwarization,B,reviewed_alias,24,ICORE2026 entry 2245 (NetSoft); reviewed alias; no workshop/findings inheritance
 ISPRS Journal of Photogrammetry and Remote Sensing,article,scimago2025,29161,ISPRS Journal of Photogrammetry and Remote Sensing,Q1,issn+title,24,scimago2025 journal 29161; issn+title
 International Journal of Molecular Sciences,article,scimago2025,25879,International Journal of Molecular Sciences,Q1,issn+title,24,scimago2025 journal 25879; issn+title
-Applied Soft Computing,article,scimago2025,18136,Applied Soft Computing,Q1,issn+title,23,scimago2025 journal 18136; issn+title
 Applied Soft Computing,article,era2010,221,Applied Soft Computing,C,issn+title,23,era2010 journal 221; issn+title
+Applied Soft Computing,article,scimago2025,18136,Applied Soft Computing,Q1,issn+title,23,scimago2025 journal 18136; issn+title
 Behavior Research Methods,article,era2010,181,Behavior Research Methods,B,issn+title,23,era2010 journal 181; issn+title
-Combinatorics Probability Computing,article,era2010,2,"Combinatorics, Probability and Computing",A,issn,23,era2010 journal 2; issn
 Combinatorics Probability Computing,article,scimago2025,28070,Combinatorics Probability and Computing,Q1,issn,23,scimago2025 journal 28070; issn
+Combinatorics Probability Computing,article,era2010,2,"Combinatorics, Probability and Computing",A,issn,23,era2010 journal 2; issn
 Computational Visual Media,article,scimago2025,21100869486,Computational Visual Media,Q1,issn+title,23,scimago2025 journal 21100869486; issn+title
 DCC,conference-paper,icore2026,408,Data Compression Conference,B,exact_acronym,23,ICORE2026 entry 408 (DCC); exact acronym; no workshop/findings inheritance
 IEEE Annual International Computer Software and Applications Conference (COMPSAC),conference-paper,icore2026,871,International Computer Software and Applications Conference,B,reviewed_alias,23,ICORE2026 entry 871 (COMPSAC); reviewed alias; no workshop/findings inheritance
@@ -522,12 +532,13 @@ INFORMS journal on computing,article,scimago2025,25040,INFORMS Journal on Comput
 Journal of Systems Architecture,article,scimago2025,12398,Journal of Systems Architecture,Q1,issn+title,23,scimago2025 journal 12398; issn+title
 Journal of Systems Architecture,article,era2010,380,Journal of Systems Architecture,B,issn+title,23,era2010 journal 380; issn+title
 NAR Genomics and Bioinformatics,article,scimago2025,21101072502,NAR Genomics and Bioinformatics,Q1,issn+title,23,scimago2025 journal 21101072502; issn+title
+Proceedings of the 39th International Conference on Computer-Aided Design,conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,23,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 The Journal of Supercomputing,article,era2010,470,Journal of Supercomputing,B,issn,23,era2010 journal 470; issn
 Transportation Research Part C Emerging Technologies,article,scimago2025,20893,Transportation Research Part C: Emerging Technologies,Q1,issn+title,23,scimago2025 journal 20893; issn+title
 ACM SIGPLAN International Conference on Compiler Construction (CC),conference-paper,icore2026,936,International Conference on Compiler Construction,B,reviewed_alias,22,ICORE2026 entry 936 (CC); reviewed alias; no workshop/findings inheritance
 Ad Hoc Networks,article,scimago2025,26799,Ad Hoc Networks,Q1,issn+title,22,scimago2025 journal 26799; issn+title
-Computer Physics Communications,article,scimago2025,13184,Computer Physics Communications,Q1,issn+title,22,scimago2025 journal 13184; issn+title
 Computer Physics Communications,article,era2010,27,Computer Physics Communications,A,issn+title,22,era2010 journal 27; issn+title
+Computer Physics Communications,article,scimago2025,13184,Computer Physics Communications,Q1,issn+title,22,scimago2025 journal 13184; issn+title
 "Conference on Privacy, Security and Trust",conference-paper,icore2026,127,"Annual Conference on Privacy, Security and Trust",C,reviewed_alias,22,ICORE2026 entry 127 (PST); reviewed alias; no workshop/findings inheritance
 Engineering Applications of Artificial Intelligence,article,scimago2025,24182,Engineering Applications of Artificial Intelligence,Q1,issn+title,22,scimago2025 journal 24182; issn+title
 Engineering Applications of Artificial Intelligence,article,era2010,190,Engineering Applications of Artificial Intelligence,B,issn+title,22,era2010 journal 190; issn+title
@@ -552,22 +563,26 @@ Computer Science Education,article,era2010,783,Computer Science Education,A,issn
 Computer Science Education,article,scimago2025,19700201422,Computer Science Education,Q1,issn+title,20,scimago2025 journal 19700201422; issn+title
 IEEE International Joint Conference on Biometrics (IJCB),conference-paper,icore2026,2305,International Joint Conference on Biometrics,B,reviewed_alias,20,ICORE2026 entry 2305 (IJCB); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Quantum Engineering,article,scimago2025,21101068040,IEEE Transactions on Quantum Engineering,Q1,issn+title,20,scimago2025 journal 21101068040; issn+title
+International Joint Conference on Natural Language Processing,conference-paper,icore2026,1317,International Joint Conference on Natural Language Processing,B,exact_title,20,ICORE2026 entry 1317 (IJCNLP); exact title; no workshop/findings inheritance
 Journal of the Association for Information Science and Technology,article,era2010,662,Journal of the Association for Information Science and Technology (was Journal of the American Society for Information Science and Technology),A*,issn,20,era2010 journal 662; issn
 Journal of the Association for Information Science and Technology,article,scimago2025,21100307484,Journal of the Association for Information Science and Technology,Q1,issn+title,20,scimago2025 journal 21100307484; issn+title
+2023 IEEE/ACM International Conference on Computer Aided Design (ICCAD),conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,19,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+2025 IEEE/ACM International Conference On Computer Aided Design (ICCAD),conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,19,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 "ACM International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems (MSWiM)",conference-paper,icore2026,76,"ACM/IEEE International Conference on Modelling, Analysis and Simulation of Wireless and Mobile Systems",A,reviewed_alias,19,ICORE2026 entry 76 (MSWIM); reviewed alias; no workshop/findings inheritance
 Computational and Structural Biotechnology Journal,article,scimago2025,21100318415,Computational and Structural Biotechnology Journal,Q1,issn+title,19,scimago2025 journal 21100318415; issn+title
 IEEE International Symposium on Multimedia (ISM),conference-paper,icore2026,701,IEEE International Symposium on Multimedia,C,reviewed_alias,19,ICORE2026 entry 701 (ISM); reviewed alias; no workshop/findings inheritance
-International Joint Conference on Natural Language Processing,conference-paper,icore2026,1317,International Joint Conference on Natural Language Processing,B,exact_title,19,ICORE2026 entry 1317 (IJCNLP); exact title; no workshop/findings inheritance
 Inverse Problems,article,scimago2025,28497,Inverse Problems,Q1,issn+title,19,scimago2025 journal 28497; issn+title
 Journal of Imaging Informatics in Medicine,article,scimago2025,21101300615,Journal of Imaging Informatics in Medicine,Q1,issn+title,19,scimago2025 journal 21101300615; issn+title
 Journal of Intelligent & Robotic Systems,article,era2010,268,Journal of Intelligent and Robotic Systems: theory and applications,C,issn,19,era2010 journal 268; issn
 Machine Vision and Applications,article,era2010,206,Machine Vision and Applications: an international journal,B,issn,19,era2010 journal 206; issn
 Nonlinear Analysis Hybrid Systems,article,scimago2025,9000153105,Nonlinear Analysis: Hybrid Systems,Q1,issn+title,19,scimago2025 journal 9000153105; issn+title
+Proceedings of the 35th International Conference on Computer-Aided Design,conference-paper,icore2026,783,IEEE/ACM International Conference on Computer-Aided Design,A,reviewed_alias,19,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP),conference-paper,icore2026,2341,Certified Programs and Proofs,B,reviewed_alias,18,ICORE2026 entry 2341 (CPP); reviewed alias; no workshop/findings inheritance
 ACM Transactions on Quantum Computing,article,scimago2025,21101186345,ACM Transactions on Quantum Computing,Q1,issn+title,18,scimago2025 journal 21101186345; issn+title
 Advanced Engineering Informatics,article,scimago2025,23640,Advanced Engineering Informatics,Q1,issn+title,18,scimago2025 journal 23640; issn+title
 Biomedical Signal Processing and Control,article,scimago2025,4700152237,Biomedical Signal Processing and Control,Q1,issn+title,18,scimago2025 journal 4700152237; issn+title
 Cell Reports Methods,article,scimago2025,21101065916,Cell Reports Methods,Q1,issn+title,18,scimago2025 journal 21101065916; issn+title
+Conference on Human Information Interaction and Retrieval,conference-paper,icore2026,2335,ACM SIGIR Conference on Human Information Interaction And Retrieval,B,reviewed_alias,18,ICORE2026 entry 2335 (CHIIR); reviewed alias; no workshop/findings inheritance
 "IEEE International Performance, Computing, and Communications Conference",conference-paper,icore2026,689,IEEE International Performance Computing and Communications Conference,C,exact_title,18,ICORE2026 entry 689 (IPCCC); exact title; no workshop/findings inheritance
 IEEE International Test Conference (ITC),conference-paper,icore2026,710,IEEE International Test Conference,A,reviewed_alias,18,ICORE2026 entry 710 (ITC); reviewed alias; no workshop/findings inheritance
 IEEE Symposium on Reliable Distributed Systems (SRDS),conference-paper,icore2026,1792,Symposium on Reliable Distributed Systems,B,reviewed_alias,18,ICORE2026 entry 1792 (SRDS); reviewed alias; no workshop/findings inheritance
@@ -636,9 +651,10 @@ Cluster Computing,article,scimago2025,24596,Cluster Computing,Q1,issn+title,13,s
 Computer Graphics International,conference-paper,icore2026,335,Computer Graphics International,C,exact_title,13,ICORE2026 entry 335 (CGI); exact title; no workshop/findings inheritance
 Distributed and Parallel Databases,article,era2010,414,Distributed and Parallel Databases,A,issn+title,13,era2010 journal 414; issn+title
 Foundations and Trends in Databases,article,scimago2025,19700186873,Foundations and Trends in Databases,Q1,issn+title,13,scimago2025 journal 19700186873; issn+title
-Foundations of Computational Mathematics,article,era2010,4,Foundations of Computational Mathematics,A,issn+title,13,era2010 journal 4; issn+title
 Foundations of Computational Mathematics,article,scimago2025,28470,Foundations of Computational Mathematics,Q1,issn+title,13,scimago2025 journal 28470; issn+title
+Foundations of Computational Mathematics,article,era2010,4,Foundations of Computational Mathematics,A,issn+title,13,era2010 journal 4; issn+title
 Frontiers in Education,conference-paper,icore2026,2027,Frontiers in Education,C,exact_title,13,ICORE2026 entry 2027 (FIE); exact title; no workshop/findings inheritance
+Graphics Interface,conference-paper,icore2026,573,Graphics Interface,B,exact_title,13,ICORE2026 entry 573 (GI); exact title; no workshop/findings inheritance
 IACR Transactions on Cryptographic Hardware and Embedded Systems,article,scimago2025,21101064700,IACR Transactions on Cryptographic Hardware and Embedded Systems,Q1,issn+title,13,scimago2025 journal 21101064700; issn+title
 IEEE International Symposium on Network Computing and Applications (NCA),conference-paper,icore2026,702,IEEE International Symposium on Network Computing and Applications,B,reviewed_alias,13,ICORE2026 entry 702 (NCA); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Cognitive and Developmental Systems,article,scimago2025,21100784665,IEEE Transactions on Cognitive and Developmental Systems,Q1,issn+title,13,scimago2025 journal 21100784665; issn+title
@@ -646,8 +662,8 @@ IEEE Transactions on Emerging Topics in Computational Intelligence,article,scima
 IEEE Transactions on Signal and Information Processing over Networks,article,scimago2025,21100854641,IEEE Transactions on Signal and Information Processing over Networks,Q1,issn+title,13,scimago2025 journal 21100854641; issn+title
 IEICE Transactions on Information and Systems,article,era2010,567,IEICE Transactions on Information and Systems,C,issn+title,13,era2010 journal 567; issn+title
 Information Retrieval,article,era2010,425,Information Retrieval,B,issn+title,13,era2010 journal 425; issn+title
-Information Systems Research,article,scimago2025,15574,Information Systems Research,Q1,issn+title,13,scimago2025 journal 15574; issn+title
 Information Systems Research,article,era2010,522,Information Systems Research,A*,issn+title,13,era2010 journal 522; issn+title
+Information Systems Research,article,scimago2025,15574,Information Systems Research,Q1,issn+title,13,scimago2025 journal 15574; issn+title
 International Conference on e-Science,conference-paper,icore2026,648,IEEE International Conference on e-Science and Grid Computing,B,reviewed_alias,13,ICORE2026 entry 648 (e-Science); reviewed alias; no workshop/findings inheritance
 International Journal of Social Robotics,article,scimago2025,19500157063,International Journal of Social Robotics,Q1,issn+title,13,scimago2025 journal 19500157063; issn+title
 Journal of Combinatorial Theory Series A,article,scimago2025,40107,Journal of Combinatorial Theory. Series A,Q1,issn+title,13,scimago2025 journal 40107; issn+title
@@ -660,15 +676,14 @@ Software & Systems Modeling,article,era2010,384,Software and Systems Modeling,B,
 ACM Conference on Advances in Financial Technologies (AFT),conference-paper,icore2026,2330,Advances in Financial Technologies,B,reviewed_alias,12,ICORE2026 entry 2330 (AFT); reviewed alias; no workshop/findings inheritance
 ACM Journal of Experimental Algorithmics,article,era2010,75,Journal of Experimental Algorithmics,A,issn,12,era2010 journal 75; issn
 ACM SIGPLAN International Conference on Software Language Engineering (SLE),conference-paper,icore2026,1215,International Conference on Software Language Engineering,B,reviewed_alias,12,ICORE2026 entry 1215 (SLE); reviewed alias; no workshop/findings inheritance
-ACM Transactions on Mathematical Software,article,era2010,293,ACM Transactions on Mathematical Software,A*,issn+title,12,era2010 journal 293; issn+title
 ACM Transactions on Mathematical Software,article,scimago2025,18120,ACM Transactions on Mathematical Software,Q1,issn+title,12,scimago2025 journal 18120; issn+title
+ACM Transactions on Mathematical Software,article,era2010,293,ACM Transactions on Mathematical Software,A*,issn+title,12,era2010 journal 293; issn+title
 ACM Transactions on Modeling and Computer Simulation,article,era2010,298,ACM Transactions on Modeling and Computer Simulation,B,issn+title,12,era2010 journal 298; issn+title
 Automated Software Engineering,article,era2010,129,Automated Software Engineering,A,issn+title,12,era2010 journal 129; issn+title
 Computer Supported Cooperative Work (CSCW),article,era2010,531,Computer Supported Cooperative Work: the journal of collaborative computing,B,issn,12,era2010 journal 531; issn
 Computers & Geosciences,article,scimago2025,110327,Computers and Geosciences,Q1,issn,12,scimago2025 journal 110327; issn
 Discrete Mathematics,article,era2010,82,Discrete Mathematics,B,issn+title,12,era2010 journal 82; issn+title
 European MPI Users' Group Meeting (EuroMPI),conference-paper,icore2026,505,European MPI Users' Group Conference,C,reviewed_alias,12,ICORE2026 entry 505 (EuroMPI); reviewed alias; no workshop/findings inheritance
-Graphics Interface,conference-paper,icore2026,573,Graphics Interface,B,exact_title,12,ICORE2026 entry 573 (GI); exact title; no workshop/findings inheritance
 IEEE International Conference on Software Engineering Education and Training (CSEE&T),conference-paper,icore2026,380,"Conference on Software Engineering Education and Training (previously Conference is Software Engineering Education, CSEE, changed in 1997)",C,reviewed_alias,12,ICORE2026 entry 380 (CSEET); reviewed alias; no workshop/findings inheritance
 IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM),conference-paper,icore2026,718,IEEE International Working Conference on Source Code Analysis and Manipulation,C,reviewed_alias,12,ICORE2026 entry 718 (SCAM); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Biometrics Behavior and Identity Science,article,scimago2025,21101070922,"IEEE Transactions on Biometrics, Behavior, and Identity Science",Q1,issn+title,12,scimago2025 journal 21101070922; issn+title
@@ -692,8 +707,8 @@ International Conference on Embedded Wireless Systems and Networks,conference-pa
 International Conference on Evaluation and Assessment in Software Engineering (EASE),conference-paper,icore2026,1022,International Conference on Evaluation and Assessment in Software Engineering,A,reviewed_alias,11,ICORE2026 entry 1022 (EASE); reviewed alias; no workshop/findings inheritance
 International Conference on Network and Service Management (CNSM),conference-paper,icore2026,813,International Conference on Network and Service Management (amalgamation of DSOM and related workshops from 2010),B,reviewed_alias,11,ICORE2026 entry 813 (CNSM); reviewed alias; no workshop/findings inheritance
 Journal of Visualization,article,era2010,306,Journal of Visualization,B,issn+title,11,era2010 journal 306; issn+title
-Journal of the Association for Information Systems,article,era2010,514,Journal of the Association of Information Systems,A,issn,11,era2010 journal 514; issn
 Journal of the Association for Information Systems,article,scimago2025,13300154706,Journal of the Association for Information Systems,Q1,issn+title,11,scimago2025 journal 13300154706; issn+title
+Journal of the Association for Information Systems,article,era2010,514,Journal of the Association of Information Systems,A,issn,11,era2010 journal 514; issn
 Machine Learning with Applications,article,scimago2025,21101162637,Machine Learning with Applications,Q1,issn+title,11,scimago2025 journal 21101162637; issn+title
 Mechanical Systems and Signal Processing,article,scimago2025,21080,Mechanical Systems and Signal Processing,Q1,issn+title,11,scimago2025 journal 21080; issn+title
 Natural Language Engineering,article,era2010,149,Natural Language Engineering,A,issn+title,11,era2010 journal 149; issn+title
@@ -727,16 +742,16 @@ Journal of Healthcare Informatics Research,article,scimago2025,21101017498,Journ
 Journal of Symbolic Computation,article,era2010,92,Journal of Symbolic Computation,A,issn+title,10,era2010 journal 92; issn+title
 Neuroinformatics,article,scimago2025,23987,Neuroinformatics,Q1,issn+title,10,scimago2025 journal 23987; issn+title
 Requirements Engineering,article,era2010,383,Requirements Engineering,B,issn+title,10,era2010 journal 383; issn+title
-Robotics and Computer-Integrated Manufacturing,article,scimago2025,18080,Robotics and Computer-Integrated Manufacturing,Q1,issn+title,10,scimago2025 journal 18080; issn+title
 Robotics and Computer-Integrated Manufacturing,article,era2010,841,Robotics and Computer Integrated Manufacturing,A,issn,10,era2010 journal 841; issn
+Robotics and Computer-Integrated Manufacturing,article,scimago2025,18080,Robotics and Computer-Integrated Manufacturing,Q1,issn+title,10,scimago2025 journal 18080; issn+title
 Soft Computing,article,era2010,275,Soft Computing,C,issn+title,10,era2010 journal 275; issn+title
 The Association for Computational Linguistics,conference-paper,icore2026,196,Association for Computational Linguistics,A*,reviewed_alias,10,ICORE2026 entry 196 (ACL); reviewed alias; no workshop/findings inheritance
 Theory of Computing,article,era2010,292,Theory of Computing,A,issn+title,10,era2010 journal 292; issn+title
 Wireless Communications and Mobile Computing,article,era2010,455,Wireless Communications and Mobile Computing,A,issn+title,10,era2010 journal 455; issn+title
 ACM Symposium on Document Engineering (DocEng),conference-paper,icore2026,2003,ACM Symposium on Document Engineering,B,reviewed_alias,9,ICORE2026 entry 2003 (DocEng); reviewed alias; no workshop/findings inheritance
 Annual Conference of the IEEE Industrial Electronics Society (IECON),conference-paper,icore2026,2321,IEEE Industrial Electronics Society,C,reviewed_alias,9,ICORE2026 entry 2321 (IECON); reviewed alias; no workshop/findings inheritance
-Behaviour and Information Technology,article,scimago2025,12125,Behaviour and Information Technology,Q1,issn+title,9,scimago2025 journal 12125; issn+title
 Behaviour and Information Technology,article,era2010,131,Behaviour and Information Technology,A,issn+title,9,era2010 journal 131; issn+title
+Behaviour and Information Technology,article,scimago2025,12125,Behaviour and Information Technology,Q1,issn+title,9,scimago2025 journal 12125; issn+title
 Cognitive Computation,article,scimago2025,19400158515,Cognitive Computation,Q1,issn+title,9,scimago2025 journal 19400158515; issn+title
 Foundations and Trends® in Human–Computer Interaction,article,scimago2025,9000153101,Foundations and Trends in Human-Computer Interaction,Q1,issn+title,9,scimago2025 journal 9000153101; issn+title
 Future Internet,article,scimago2025,21100409311,Future Internet,Q1,issn+title,9,scimago2025 journal 21100409311; issn+title
@@ -766,11 +781,12 @@ Advanced Robotics,article,era2010,175,Advanced Robotics,B,issn+title,8,era2010 j
 Big Data and Cognitive Computing,article,scimago2025,21101020112,Big Data and Cognitive Computing,Q1,issn+title,8,scimago2025 journal 21101020112; issn+title
 Computational Statistics & Data Analysis,article,era2010,113,Computational Statistics and Data Analysis,A,issn,8,era2010 journal 113; issn
 Computational Statistics & Data Analysis,article,scimago2025,28461,Computational Statistics and Data Analysis,Q1,issn,8,scimago2025 journal 28461; issn
-Computers & Industrial Engineering,article,era2010,37,Computers and Industrial Engineering,B,issn,8,era2010 journal 37; issn
 Computers & Industrial Engineering,article,scimago2025,18164,Computers and Industrial Engineering,Q1,issn,8,scimago2025 journal 18164; issn
+Computers & Industrial Engineering,article,era2010,37,Computers and Industrial Engineering,B,issn,8,era2010 journal 37; issn
 Computers and Education Artificial Intelligence,article,scimago2025,21101074919,Computers and Education: Artificial Intelligence,Q1,issn+title,8,scimago2025 journal 21101074919; issn+title
 "Euromicro International Conference on Parallel, Distributed and Network-Based Processing (PDP)",conference-paper,icore2026,465,"Euromicro International Conference on Parallel, Distributed and Network Based Processing",C,reviewed_alias,8,ICORE2026 entry 465 (PDP); reviewed alias; no workshop/findings inheritance
 Foundations and Trends® in Machine Learning,article,scimago2025,19300156903,Foundations and Trends in Machine Learning,Q1,issn+title,8,scimago2025 journal 19300156903; issn+title
+ICCC,conference-paper,icore2026,2199,International Conference on Computational Creativity,C,exact_acronym,8,ICORE2026 entry 2199 (ICCC); exact acronym; no workshop/findings inheritance
 IEEE Global Engineering Education Conference (EDUCON),conference-paper,icore2026,2347,IEEE Global Engineering Education Conference,C,reviewed_alias,8,ICORE2026 entry 2347 (EDUCON); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Emerging Technologies and Factory Automation (ETFA),conference-paper,icore2026,2322,IEEE International Conference on Emerging Technologies and Factory Automation,C,reviewed_alias,8,ICORE2026 entry 2322 (ETFA); reviewed alias; no workshop/findings inheritance
 IEEE International Workshop on Multimedia Signal Processing (MMSP),conference-paper,icore2026,1508,International Workshop on Multimedia Signal Processing,C,reviewed_alias,8,ICORE2026 entry 1508 (MMSP); reviewed alias; no workshop/findings inheritance
@@ -783,12 +799,14 @@ International Conference on Computers in Education,conference-paper,icore2026,96
 International Journal of Advanced Robotic Systems,article,era2010,42,International Journal of Advanced Robotic Systems,B,issn+title,8,era2010 journal 42; issn+title
 Journal of King Saud University - Computer and Information Sciences,article,scimago2025,21100389724,Journal of King Saud University - Computer and Information Sciences,Q1,issn+title,8,scimago2025 journal 21100389724; issn+title
 Optimization methods & software,article,era2010,111,Optimization Methods and Software,B,issn,8,era2010 journal 111; issn
+SODA,conference-paper,icore2026,80,ACM/SIAM Symposium on Discrete Algorithms,A*,exact_acronym,8,ICORE2026 entry 80 (SODA); exact acronym; no workshop/findings inheritance
 Scientometrics,article,era2010,656,"Scientometrics: an international journal for all quantitative aspects of the science of science, communication in science and science policy",A,issn,8,era2010 journal 656; issn
 Scientometrics,article,scimago2025,24222,Scientometrics,Q1,issn+title,8,scimago2025 journal 24222; issn+title
 ACM/IEEE International Conference on Model Driven Engineering Languages and Systems (MODELS),conference-paper,icore2026,1244,"International Conference on Model Driven Engineering Languages and Systems (Previously UML, changed in 2005)",A,reviewed_alias,7,ICORE2026 entry 1244 (MODELS); reviewed alias; no workshop/findings inheritance
 Annual Reviews in Control,article,scimago2025,27843,Annual Reviews in Control,Q1,exact_title,7,scimago2025 journal 27843; exact_title
 Artificial Intelligence Review,article,scimago2025,24141,Artificial Intelligence Review,Q1,exact_title,7,scimago2025 journal 24141; exact_title
 Computer Science Review,article,scimago2025,8000153138,Computer Science Review,Q1,exact_title,7,scimago2025 journal 8000153138; exact_title
+DATE,conference-paper,icore2026,421,"Design, Automation and Test in Europe Conference",A,exact_acronym,7,ICORE2026 entry 421 (DATE); exact acronym; no workshop/findings inheritance
 Digital Investigation,article,era2010,799,Digital Investigation,C,exact_title,7,era2010 journal 799; exact_title
 Displays,article,era2010,189,Displays,B,exact_title,7,era2010 journal 189; exact_title
 Drones,article,scimago2025,21101017244,Drones,Q1,exact_title,7,scimago2025 journal 21101017244; exact_title
@@ -818,24 +836,24 @@ Proceedings of the Annual Meeting of the Cognitive Science Society,conference-pa
 Simulation Modelling Practice and Theory,article,scimago2025,12189,Simulation Modelling Practice and Theory,Q1,exact_title,7,scimago2025 journal 12189; exact_title
 Simulation Modelling Practice and Theory,article,era2010,336,Simulation Modelling Practice and Theory,C,exact_title,7,era2010 journal 336; exact_title
 The Computer Journal,article,era2010,34,The Computer Journal,A*,exact_title,7,era2010 journal 34; exact_title
-Virtual Reality,article,era2010,215,Virtual Reality,B,issn+title,7,era2010 journal 215; issn+title
 Virtual Reality,article,scimago2025,144702,Virtual Reality,Q1,issn+title,7,scimago2025 journal 144702; issn+title
+Virtual Reality,article,era2010,215,Virtual Reality,B,issn+title,7,era2010 journal 215; issn+title
 ACM International Conference on Interactive Media Experiences,conference-paper,icore2026,2351,ACM International Conference on Interactive Media Experiences,C,exact_title,6,ICORE2026 entry 2351 (IMX); exact title; no workshop/findings inheritance
 Brain Informatics,article,scimago2025,21100853527,Brain Informatics,Q1,exact_title,6,scimago2025 journal 21100853527; exact_title
 Communications in Information and Systems,article,era2010,102,Communications in Information and Systems,C,exact_title,6,era2010 journal 102; exact_title
 Complexity,article,era2010,95,Complexity,B,exact_title,6,era2010 journal 95; exact_title
 Computers in Human Behavior Reports,article,scimago2025,21101078838,Computers in Human Behavior Reports,Q1,exact_title,6,scimago2025 journal 21101078838; exact_title
-Computers in Industry,article,scimago2025,19080,Computers in Industry,Q1,issn+title,6,scimago2025 journal 19080; issn+title
 Computers in Industry,article,era2010,366,Computers in Industry,B,issn+title,6,era2010 journal 366; issn+title
-Decision Support Systems,article,era2010,31,Decision Support Systems,A*,exact_title,6,era2010 journal 31; exact_title
+Computers in Industry,article,scimago2025,19080,Computers in Industry,Q1,issn+title,6,scimago2025 journal 19080; issn+title
 Decision Support Systems,article,scimago2025,21933,Decision Support Systems,Q1,exact_title,6,scimago2025 journal 21933; exact_title
+Decision Support Systems,article,era2010,31,Decision Support Systems,A*,exact_title,6,era2010 journal 31; exact_title
 Digital Health,article,scimago2025,21100924250,Digital Health,Q1,exact_title,6,scimago2025 journal 21100924250; exact_title
 Euromicro Conference on Real-Time Systems (ECRTS),conference-paper,icore2026,463,Euromicro Conference on Real-Time Systems,B,reviewed_alias,6,ICORE2026 entry 463 (ECRTS); reviewed alias; no workshop/findings inheritance
 Foundations and Trends® in Communications and Information Theory,article,scimago2025,4000151805,Foundations and Trends in Communications and Information Theory,Q1,issn+title,6,scimago2025 journal 4000151805; issn+title
 Fundamenta Informaticae,article,era2010,301,Fundamenta Informaticae,B,exact_title,6,era2010 journal 301; exact_title
 IEEE International Conference on Bioinformatics and Bioengineering (BIBE),conference-paper,icore2026,596,IEEE Bioinformatics and Bioengineering,C,reviewed_alias,6,ICORE2026 entry 596 (BIBE); reviewed alias; no workshop/findings inheritance
-IEEE Transactions on Evolutionary Computation,article,scimago2025,25037,IEEE Transactions on Evolutionary Computation,Q1,exact_title,6,scimago2025 journal 25037; exact_title
 IEEE Transactions on Evolutionary Computation,article,era2010,163,IEEE Transactions on Evolutionary Computation,A*,exact_title,6,era2010 journal 163; exact_title
+IEEE Transactions on Evolutionary Computation,article,scimago2025,25037,IEEE Transactions on Evolutionary Computation,Q1,exact_title,6,scimago2025 journal 25037; exact_title
 Information Systems Education Journal,article,era2010,849,Information Systems Education Journal,C,issn+title,6,era2010 journal 849; issn+title
 International Conference on Cloud Computing and Services Science,conference-paper,icore2026,2300,International Conference on Cloud Computing and Services Science,C,exact_title,6,ICORE2026 entry 2300 (CLOSER); exact title; no workshop/findings inheritance
 "International Conference on Internet of Things, Big Data and Security (IoTBDS)",conference-paper,icore2026,2301,"International Conference on Internet of Things, Big Data and Security",C,reviewed_alias,6,ICORE2026 entry 2301 (IoTBDS); reviewed alias; no workshop/findings inheritance
@@ -862,9 +880,9 @@ Computer-Aided Civil and Infrastructure Engineering,article,scimago2025,18144,Co
 Computers,article,scimago2025,21100886391,Computers,Q1,exact_title,5,scimago2025 journal 21100886391; exact_title
 Constraints,article,era2010,137,Constraints,A,exact_title,5,era2010 journal 137; exact_title
 Digital Communications and Networks,article,scimago2025,21100823476,Digital Communications and Networks,Q1,exact_title,5,scimago2025 journal 21100823476; exact_title
-Foundations and Trends® in Information Retrieval,article,era2010,565,Foundations and Trends in Information Retrieval,C,exact_title,5,era2010 journal 565; exact_title
+EDM,conference-paper,icore2026,446,Educational Data Mining,B,exact_acronym,5,ICORE2026 entry 446 (EDM); exact acronym; no workshop/findings inheritance
 Foundations and Trends® in Information Retrieval,article,scimago2025,5100155071,Foundations and Trends in Information Retrieval,Q1,exact_title,5,scimago2025 journal 5100155071; exact_title
-ICCC,conference-paper,icore2026,2199,International Conference on Computational Creativity,C,exact_acronym,5,ICORE2026 entry 2199 (ICCC); exact acronym; no workshop/findings inheritance
+Foundations and Trends® in Information Retrieval,article,era2010,565,Foundations and Trends in Information Retrieval,C,exact_title,5,era2010 journal 565; exact_title
 IEEE International Conference on Computer and Information Technology (CIT),conference-paper,icore2026,637,IEEE International Conference on Computer and Information Technology,C,reviewed_alias,5,ICORE2026 entry 637 (CIT); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Fog and Edge Computing (ICFEC),conference-paper,icore2026,2248,IEEE International Conference on Fog and Edge Computing,C,reviewed_alias,5,ICORE2026 entry 2248 (ICFEC); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Software Services Engineering (SSE),conference-paper,icore2026,674,IEEE International Conference on Software Services Engineering (previously IEEE International Conference on Services Computing SCC),B,reviewed_alias,5,ICORE2026 entry 674 (IEEE SSE); reviewed alias; no workshop/findings inheritance
@@ -877,6 +895,7 @@ IFIP/IEEE International Symposium on Integrated Network Management (IM),conferen
 "International Conference on Availability, Reliability and Security (ARES)",conference-paper,icore2026,923,"International Conference on Availability, Reliability and Security",B,reviewed_alias,5,ICORE2026 entry 923 (ARES); reviewed alias; no workshop/findings inheritance
 International Conference on Cyberworlds (CW),conference-paper,icore2026,985,International Conference on Cyberworlds (was International Symposium on Cyberworlds),C,reviewed_alias,5,ICORE2026 entry 985 (CW); reviewed alias; no workshop/findings inheritance
 International Conference on High Performance Computing in Asia-Pacific Region (HPC Asia),conference-paper,icore2026,873,International Conference and Exhibition on High Performance Computing in the Asia-Pacific Region,C,reviewed_alias,5,ICORE2026 entry 873 (HPC Asia); reviewed alias; no workshop/findings inheritance
+International Conference on Information Fusion,conference-paper,icore2026,1072,International Conference on Information Fusion,C,exact_title,5,ICORE2026 entry 1072 (FUSION); exact title; no workshop/findings inheritance
 International Conference on Information Systems Security and Privacy (ICISSP),conference-paper,icore2026,2234,International Conference on Information Systems Security and Privacy,C,reviewed_alias,5,ICORE2026 entry 2234 (ICISSP); reviewed alias; no workshop/findings inheritance
 International Journal of Educational Technology in Higher Education,article,scimago2025,21100466714,International Journal of Educational Technology in Higher Education,Q1,exact_title,5,scimago2025 journal 21100466714; exact_title
 International Journal of Multimedia Information Retrieval,article,scimago2025,21100788884,International Journal of Multimedia Information Retrieval,Q1,exact_title,5,scimago2025 journal 21100788884; exact_title
@@ -887,8 +906,8 @@ Journal of Behavioral Decision Making,article,era2010,511,Journal of Behavioral 
 Journal of Combinatorics,article,era2010,89,Journal of Combinatorics,C,exact_title,5,era2010 journal 89; exact_title
 Journal of Computational Design and Engineering,article,scimago2025,21100820602,Journal of Computational Design and Engineering,Q1,exact_title,5,scimago2025 journal 21100820602; exact_title
 Journal of Cybersecurity and Privacy,article,scimago2025,21101178737,Journal of Cybersecurity and Privacy,Q1,exact_title,5,scimago2025 journal 21101178737; exact_title
-Journal of Informetrics,article,scimago2025,5100155103,Journal of Informetrics,Q1,exact_title,5,scimago2025 journal 5100155103; exact_title
 Journal of Informetrics,article,era2010,648,Journal of Informetrics,A,exact_title,5,era2010 journal 648; exact_title
+Journal of Informetrics,article,scimago2025,5100155103,Journal of Informetrics,Q1,exact_title,5,scimago2025 journal 5100155103; exact_title
 Journal of Medical Systems,article,era2010,615,Journal of Medical Systems,C,exact_title,5,era2010 journal 615; exact_title
 Journal of Medical Systems,article,scimago2025,23710,Journal of Medical Systems,Q1,exact_title,5,scimago2025 journal 23710; exact_title
 Journal of Network and Systems Management,article,era2010,469,Journal of Network and Systems Management,B,exact_title,5,era2010 journal 469; exact_title
@@ -914,9 +933,10 @@ Acta Informatica,article,era2010,344,Acta Informatica,A,exact_title,4,era2010 jo
 Artificial Life and Robotics,article,era2010,225,Artificial Life and Robotics,C,exact_title,4,era2010 journal 225; exact_title
 BIT Numerical Mathematics,article,scimago2025,27856,BIT Numerical Mathematics,Q1,exact_title,4,scimago2025 journal 27856; exact_title
 BenchCouncil Transactions on Benchmarks Standards and Evaluations,article,scimago2025,21101202019,"BenchCouncil Transactions on Benchmarks, Standards and Evaluations",Q1,exact_title,4,scimago2025 journal 21101202019; exact_title
+CIDR,conference-paper,icore2026,369,Conference on Innovative Data Systems Research,A,exact_acronym,4,ICORE2026 entry 369 (CIDR); exact acronym; no workshop/findings inheritance
 Chicago Journal of Theoretical Computer Science,article,era2010,311,Chicago Journal of Theoretical Computer Science,C,exact_title,4,era2010 journal 311; exact_title
-Cognitive Psychology,article,scimago2025,12872,Cognitive Psychology,Q1,exact_title,4,scimago2025 journal 12872; exact_title
 Cognitive Psychology,article,era2010,159,Cognitive Psychology,A*,exact_title,4,era2010 journal 159; exact_title
+Cognitive Psychology,article,scimago2025,12872,Cognitive Psychology,Q1,exact_title,4,scimago2025 journal 12872; exact_title
 Computational Mechanics,article,scimago2025,28457,Computational Mechanics,Q1,exact_title,4,scimago2025 journal 28457; exact_title
 Computing,article,era2010,28,Computing,A,exact_title,4,era2010 journal 28; exact_title
 Cyberpsychology Behavior and Social Networking,article,scimago2025,19700176047,"Cyberpsychology, Behavior, and Social Networking",Q1,exact_title,4,scimago2025 journal 19700176047; exact_title
@@ -924,6 +944,7 @@ Data Science and Engineering,article,scimago2025,21100901150,Data Science and En
 Energy and AI,article,scimago2025,21101047378,Energy and AI,Q1,exact_title,4,scimago2025 journal 21101047378; exact_title
 Euromicro Conference on Digital System Design (DSD),conference-paper,icore2026,2334,Euromicro Conference Series on Digital System Design,C,reviewed_alias,4,ICORE2026 entry 2334 (DSD); reviewed alias; no workshop/findings inheritance
 Evolutionary Computation,article,era2010,140,Evolutionary Computation,A,exact_title,4,era2010 journal 140; exact_title
+ICLR,conference-paper,icore2026,2273,International Conference on Learning Representations,A*,exact_acronym,4,ICORE2026 entry 2273 (ICLR); exact acronym; no workshop/findings inheritance
 IEEE Geoscience and Remote Sensing Magazine,article,scimago2025,21100338322,IEEE Geoscience and Remote Sensing Magazine,Q1,exact_title,4,scimago2025 journal 21100338322; exact_title
 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE),conference-paper,icore2026,649,IEEE International Conference on Fuzzy Systems,B,reviewed_alias,4,ICORE2026 entry 649 (FUZZ-IEEE); reviewed alias; no workshop/findings inheritance
 IEEE Region 10 Conference (TENCON),conference-paper,icore2026,756,IEEE Region 10 Conference,C,reviewed_alias,4,ICORE2026 entry 756 (Tencon); reviewed alias; no workshop/findings inheritance
@@ -939,8 +960,8 @@ International Journal of Critical Infrastructure Protection,article,scimago2025,
 International Journal of Digital Earth,article,scimago2025,19700187627,International Journal of Digital Earth,Q1,exact_title,4,scimago2025 journal 19700187627; exact_title
 International Journal of Distributed Sensor Networks,article,era2010,482,International Journal of Distributed Sensor Networks,C,exact_title,4,era2010 journal 482; exact_title
 International Journal of Information Technology,article,era2010,55,International Journal of Information Technology,C,exact_title,4,era2010 journal 55; exact_title
-International Journal of Intelligent Systems,article,scimago2025,24305,International Journal of Intelligent Systems,Q1,exact_title,4,scimago2025 journal 24305; exact_title
 International Journal of Intelligent Systems,article,era2010,198,International Journal of Intelligent Systems,B,exact_title,4,era2010 journal 198; exact_title
+International Journal of Intelligent Systems,article,scimago2025,24305,International Journal of Intelligent Systems,Q1,exact_title,4,scimago2025 journal 24305; exact_title
 International Journal of Mobile Network Design and Innovation,article,era2010,488,International Journal of Mobile Network Design and Innovation,C,exact_title,4,era2010 journal 488; exact_title
 International Journal of Pattern Recognition and Artificial Intelligence,article,era2010,200,International Journal of Pattern Recognition and Artificial Intelligence,B,exact_title,4,era2010 journal 200; exact_title
 International Semantic Web Conference,conference-paper,icore2026,1338,International Semantic Web Conference,A,exact_title,4,ICORE2026 entry 1338 (ISWC); exact title; no workshop/findings inheritance
@@ -956,14 +977,16 @@ Journal of the Franklin Institute,article,scimago2025,27959,Journal of the Frank
 Machine Learning and Knowledge Extraction,article,scimago2025,21101109601,Machine Learning and Knowledge Extraction,Q1,exact_title,4,scimago2025 journal 21101109601; exact_title
 Neuromorphic Computing and Engineering,article,scimago2025,21101155822,Neuromorphic Computing and Engineering,Q1,exact_title,4,scimago2025 journal 21101155822; exact_title
 Physics of Life Reviews,article,scimago2025,13017,Physics of Life Reviews,Q1,exact_title,4,scimago2025 journal 13017; exact_title
-Statistics and Computing,article,scimago2025,23614,Statistics and Computing,Q1,exact_title,4,scimago2025 journal 23614; exact_title
 Statistics and Computing,article,era2010,114,Statistics and Computing,A,exact_title,4,era2010 journal 114; exact_title
+Statistics and Computing,article,scimago2025,23614,Statistics and Computing,Q1,exact_title,4,scimago2025 journal 23614; exact_title
 Structural and Multidisciplinary Optimization,article,scimago2025,18661,Structural and Multidisciplinary Optimization,Q1,exact_title,4,scimago2025 journal 18661; exact_title
 Symposium on Dynamic Languages (DLS),conference-paper,icore2026,439,Dynamic Languages Symposium,C,reviewed_alias,4,ICORE2026 entry 439 (DLS); reviewed alias; no workshop/findings inheritance
 Telecommunications Policy,article,scimago2025,20870,Telecommunications Policy,Q1,exact_title,4,scimago2025 journal 20870; exact_title
 Telematics and Informatics,article,era2010,622,Telematics and Informatics,C,exact_title,4,era2010 journal 622; exact_title
 Telematics and Informatics,article,scimago2025,20896,Telematics and Informatics,Q1,exact_title,4,scimago2025 journal 20896; exact_title
+UAI,conference-paper,icore2026,346,Conference in Uncertainty in Artificial Intelligence,A,exact_acronym,4,ICORE2026 entry 346 (UAI); exact acronym; no workshop/findings inheritance
 Virtual and Physical Prototyping,article,scimago2025,5800173379,Virtual and Physical Prototyping,Q1,exact_title,4,scimago2025 journal 5800173379; exact_title
+AAMAS,conference-paper,icore2026,922,"International Joint Conference on Autonomous Agents and Multiagent Systems (previously the International Conference on Multiagent Systems, ICMAS, changed in 2000)",A,exact_acronym,3,ICORE2026 entry 922 (AAMAS); exact acronym; no workshop/findings inheritance
 Advanced Quantum Technologies,article,scimago2025,21101039765,Advanced Quantum Technologies,Q1,exact_title,3,scimago2025 journal 21101039765; exact_title
 Annual Symposium on Computational Geometry (SoCG),conference-paper,icore2026,60,International Symposium on Computational Geometry,A*,reviewed_alias,3,ICORE2026 entry 60 (SoCG); reviewed alias; no workshop/findings inheritance
 Array,article,scimago2025,21101080486,Array,Q1,exact_title,3,scimago2025 journal 21101080486; exact_title
@@ -974,9 +997,9 @@ Computational Intelligence,article,era2010,134,Computational Intelligence,A,exac
 Computational Statistics,article,era2010,9,Computational Statistics,B,exact_title,3,era2010 journal 9; exact_title
 Control Engineering Practice,article,scimago2025,18174,Control Engineering Practice,Q1,exact_title,3,scimago2025 journal 18174; exact_title
 Cybersecurity,article,scimago2025,21101019779,Cybersecurity,Q1,exact_title,3,scimago2025 journal 21101019779; exact_title
-Data,conference-paper,icore2026,2302,"International Conference on Data Science, Technology and Applications",C,exact_acronym,3,ICORE2026 entry 2302 (DATA); exact acronym; no workshop/findings inheritance
 Design Studies,article,scimago2025,36450,Design Studies,Q1,exact_title,3,scimago2025 journal 36450; exact_title
 Discrete Event Dynamic Systems,article,era2010,313,Discrete Event Dynamic Systems,C,exact_title,3,era2010 journal 313; exact_title
+EWSN,conference-paper,icore2026,497,International Conference on Embedded Wireless Systems and Networks (wasEuropean Conference on Wireless Sensor Networks),B,exact_acronym,3,ICORE2026 entry 497 (EWSN); exact acronym; no workshop/findings inheritance
 Electronic Notes in Discrete Mathematics,article,era2010,315,Electronic Notes in Discrete Mathematics,C,exact_title,3,era2010 journal 315; exact_title
 "European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN)",conference-paper,icore2026,512,European Symposium on Artificial Neural Networks,B,reviewed_alias,3,ICORE2026 entry 512 (ESANN); reviewed alias; no workshop/findings inheritance
 Forensic Science International Digital Investigation,article,scimago2025,21101032719,Forensic Science International: Digital Investigation,Q1,exact_title,3,scimago2025 journal 21101032719; exact_title
@@ -994,8 +1017,8 @@ International Conference on Operations Research and Enterprise Systems,conferenc
 International Conference on Quality of Multimedia Experience (QoMEX),conference-paper,icore2026,2312,International Conference on Quality of Multimedia Experience,B,reviewed_alias,3,ICORE2026 entry 2312 (QoMEX); reviewed alias; no workshop/findings inheritance
 International Conference on Scalable Scientific Data Management (SSDBM),conference-paper,icore2026,1197,International Conference on Scientific and Statistical Data Base Management,B,reviewed_alias,3,ICORE2026 entry 1197 (SSDBM); reviewed alias; no workshop/findings inheritance
 International Journal of Data Mining and Bioinformatics,article,era2010,123,International Journal of Data Mining and Bioinformatics,C,exact_title,3,era2010 journal 123; exact_title
-International Journal of Information Management,article,scimago2025,15631,International Journal of Information Management,Q1,exact_title,3,scimago2025 journal 15631; exact_title
 International Journal of Information Management,article,era2010,739,International Journal of Information Management,C,exact_title,3,era2010 journal 739; exact_title
+International Journal of Information Management,article,scimago2025,15631,International Journal of Information Management,Q1,exact_title,3,scimago2025 journal 15631; exact_title
 International Journal of Parallel Emergent and Distributed Systems,article,era2010,304,"International Journal of Parallel, Emergent and Distributed Systems",B,exact_title,3,era2010 journal 304; exact_title
 International Journal of Quantum Information,article,era2010,57,International Journal of Quantum Information,C,exact_title,3,era2010 journal 57; exact_title
 International Journal of Security and Networks,article,era2010,490,International Journal of Security and Networks,C,exact_title,3,era2010 journal 490; exact_title
@@ -1013,6 +1036,8 @@ Journal of the Operational Research Society,article,era2010,6,Journal of the Ope
 Methodology And Computing In Applied Probability,article,era2010,115,Methodology and Computing in Applied Probability,B,exact_title,3,era2010 journal 115; exact_title
 Minds and Machines,article,scimago2025,24777,Minds and Machines,Q1,exact_title,3,scimago2025 journal 24777; exact_title
 Networks,article,era2010,307,Networks,B,exact_title,3,era2010 journal 307; exact_title
+OSDI,conference-paper,icore2026,1842,Usenix Symposium on Operating Systems Design and Implementation,A*,exact_acronym,3,ICORE2026 entry 1842 (OSDI); exact acronym; no workshop/findings inheritance
+Proceedings/Proceedings of the ... International Conference on Software Engineering and Knowledge Engineering,conference-paper,icore2026,1212,International Conference on Software Engineering and Knowledge Engineering,C,reviewed_alias,3,ICORE2026 entry 1212 (SEKE); reviewed alias; no workshop/findings inheritance
 Service Oriented Computing and Applications,article,era2010,499,Service Oriented Computing and Applications,C,exact_title,3,era2010 journal 499; exact_title
 Software Quality Journal,article,era2010,409,Software Quality Journal,C,exact_title,3,era2010 journal 409; exact_title
 Technology Knowledge and Learning,article,scimago2025,19700200832,"Technology, Knowledge and Learning",Q1,exact_title,3,scimago2025 journal 19700200832; exact_title
@@ -1023,6 +1048,7 @@ AVS Quantum Science,article,scimago2025,21101075718,AVS Quantum Science,Q1,exact
 Annals of GIS,article,scimago2025,19700201402,Annals of GIS,Q1,exact_title,2,scimago2025 journal 19700201402; exact_title
 Asian Conference on Machine Learning,conference-paper,icore2026,2174,Asian Conference on Machine Learning,C,exact_title,2,ICORE2026 entry 2174 (ACML); exact title; no workshop/findings inheritance
 BioData Mining,article,scimago2025,17300154988,BioData Mining,Q1,exact_title,2,scimago2025 journal 17300154988; exact_title
+CGO,conference-paper,icore2026,1362,International Symposium on Code Generation and Optimization,A,exact_acronym,2,ICORE2026 entry 1362 (CGO); exact acronym; no workshop/findings inheritance
 Cognitive Development,article,era2010,183,Cognitive Development,B,exact_title,2,era2010 journal 183; exact_title
 Computers and Education Open,article,scimago2025,21101259019,Computers and Education Open,Q1,exact_title,2,scimago2025 journal 21101259019; exact_title
 Cryptography and Communications,article,scimago2025,19600156814,Cryptography and Communications,Q1,exact_title,2,scimago2025 journal 19600156814; exact_title
@@ -1030,10 +1056,12 @@ Current Bioinformatics,article,era2010,122,Current Bioinformatics,C,exact_title,
 Data Science Journal,article,era2010,431,Data Science Journal,C,exact_title,2,era2010 journal 431; exact_title
 Discover Internet of Things,article,scimago2025,21101212766,Discover Internet of Things,Q1,exact_title,2,scimago2025 journal 21101212766; exact_title
 European Conference on Software Architecture,conference-paper,icore2026,2165,European Conference on Software Architecture,B,exact_title,2,ICORE2026 entry 2165 (ECSA); exact title; no workshop/findings inheritance
+FMCAD,conference-paper,icore2026,2196,Formal Methods in Computer-Aided Design,B,exact_acronym,2,ICORE2026 entry 2196 (FMCAD); exact acronym; no workshop/findings inheritance
 Foundations and Trends® in Computer Graphics and Vision,article,scimago2025,5100155078,Foundations and Trends in Computer Graphics and Vision,Q1,exact_title,2,scimago2025 journal 5100155078; exact_title
 Fuzzy Sets and Systems,article,era2010,73,Fuzzy Sets and Systems,A,exact_title,2,era2010 journal 73; exact_title
 Games for Health Journal,article,scimago2025,21100775590,Games for Health Journal,Q1,exact_title,2,scimago2025 journal 21100775590; exact_title
 Health Informatics Journal,article,era2010,566,Health Informatics Journal,C,exact_title,2,era2010 journal 566; exact_title
+HotOS,conference-paper,icore2026,1845,USENIX Workshop on Hot Topics in Operating Systems,A,exact_acronym,2,ICORE2026 entry 1845 (HotOS); exact acronym; no workshop/findings inheritance
 ICT Express,article,scimago2025,21100836194,ICT Express,Q1,exact_title,2,scimago2025 journal 21100836194; exact_title
 IEEE International Conference on Engineering of Complex Computer Systems (ICECCS),conference-paper,icore2026,646,IEEE International Conference on Engineering of Complex Computer Systems,B,reviewed_alias,2,ICORE2026 entry 646 (ICECCS); reviewed alias; no workshop/findings inheritance
 IEEE Transactions on Fuzzy Systems,article,era2010,164,IEEE Transactions on Fuzzy Systems,A*,exact_title,2,era2010 journal 164; exact_title
@@ -1048,6 +1076,7 @@ Information Technologies and International Development,article,era2010,803,Infor
 Information Technology for Development,article,scimago2025,14789,Information Technology for Development,Q1,exact_title,2,scimago2025 journal 14789; exact_title
 Intelligent Computing,article,scimago2025,21101254074,Intelligent Computing,Q1,exact_title,2,scimago2025 journal 21101254074; exact_title
 International Conference of the Immersive Learning Research Network (iLRN),conference-paper,icore2026,2266,International Conference of the Immersive Learning Research Network,C,reviewed_alias,2,ICORE2026 entry 2266 (iLRN); reviewed alias; no workshop/findings inheritance
+International Conference on Automated Planning and Scheduling,conference-paper,icore2026,919,International Conference on Automated Planning and Scheduling,A*,exact_title,2,ICORE2026 entry 919 (ICAPS); exact title; no workshop/findings inheritance
 International Conference on Concurrency Theory,conference-paper,icore2026,973,International Conference on Concurrency Theory,B,exact_title,2,ICORE2026 entry 973 (CONCUR); exact title; no workshop/findings inheritance
 "International Conference on Control, Decision and Information Technologies (CoDIT)",conference-paper,icore2026,2286,"International Conference on Control, Decision and Information Technologies",C,reviewed_alias,2,ICORE2026 entry 2286 (CoDIT); reviewed alias; no workshop/findings inheritance
 International Conference on Information Visualisation (IV),conference-paper,icore2026,1087,International Conference on Information Visualisation,C,reviewed_alias,2,ICORE2026 entry 1087 (IV); reviewed alias; no workshop/findings inheritance
@@ -1069,8 +1098,8 @@ Inverse Problems in Science and Engineering,article,era2010,67,Inverse Problems 
 Journal of Computer Information Systems,article,scimago2025,12373,Journal of Computer Information Systems,Q1,exact_title,2,scimago2025 journal 12373; exact_title
 Journal of Computer Information Systems,article,era2010,512,Journal of Computer Information Systems,A,exact_title,2,era2010 journal 512; exact_title
 Journal of Computer-Mediated Communication,article,era2010,494,Journal of Computer-Mediated Communication,C,exact_title,2,era2010 journal 494; exact_title
-Journal of Educational Computing Research,article,scimago2025,18874,Journal of Educational Computing Research,Q1,exact_title,2,scimago2025 journal 18874; exact_title
 Journal of Educational Computing Research,article,era2010,816,Journal of Educational Computing Research,C,exact_title,2,era2010 journal 816; exact_title
+Journal of Educational Computing Research,article,scimago2025,18874,Journal of Educational Computing Research,Q1,exact_title,2,scimago2025 journal 18874; exact_title
 Journal of Intelligent Information Systems,article,era2010,269,Journal of Intelligent Information Systems,C,exact_title,2,era2010 journal 269; exact_title
 Journal of Interconnection Networks,article,era2010,468,Journal of Interconnection Networks,B,exact_title,2,era2010 journal 468; exact_title
 Journal of Memory and Language,article,scimago2025,22478,Journal of Memory and Language,Q1,exact_title,2,scimago2025 journal 22478; exact_title
@@ -1086,22 +1115,30 @@ Mathematics and Computers in Simulation,article,scimago2025,12166,Mathematics an
 Mechanism and Machine Theory,article,scimago2025,21094,Mechanism and Machine Theory,Q1,exact_title,2,scimago2025 journal 21094; exact_title
 Meta-Radiology,article,scimago2025,21101246232,Meta-Radiology,Q1,exact_title,2,scimago2025 journal 21101246232; exact_title
 Pattern Analysis and Applications,article,era2010,274,Pattern Analysis and Applications,C,exact_title,2,era2010 journal 274; exact_title
-Proceedings/Proceedings of the ... International Conference on Software Engineering and Knowledge Engineering,conference-paper,icore2026,1212,International Conference on Software Engineering and Knowledge Engineering,C,reviewed_alias,2,ICORE2026 entry 1212 (SEKE); reviewed alias; no workshop/findings inheritance
 Smart Cities,article,scimago2025,21101068929,Smart Cities,Q1,exact_title,2,scimago2025 journal 21101068929; exact_title
 Smart Learning Environments,article,scimago2025,21100981101,Smart Learning Environments,Q1,exact_title,2,scimago2025 journal 21100981101; exact_title
 Social Science Computer Review,article,era2010,712,Social Science Computer Review,B,exact_title,2,era2010 journal 712; exact_title
 Social Science Computer Review,article,scimago2025,18916,Social Science Computer Review,Q1,exact_title,2,scimago2025 journal 18916; exact_title
+Symposium on Geometry Processing,conference-paper,icore2026,1784,Symposium on Geometry Processing,B,exact_title,2,ICORE2026 entry 1784 (SGP); exact title; no workshop/findings inheritance
 Urban Informatics,article,scimago2025,21101390488,Urban Informatics,Q1,exact_title,2,scimago2025 journal 21101390488; exact_title
 ALIFE,conference-paper,icore2026,1240,International Conference on the Simulation and Synthesis of Living Systems,C,exact_acronym,1,ICORE2026 entry 1240 (ALIFE); exact acronym; no workshop/findings inheritance
+APPROX-RANDOM,conference-paper,icore2026,1451,International Workshop on Approximation Algorithms for Combinatorial Optimization Problems and International Conference on Randomization and Computation,A,exact_acronym,1,ICORE2026 entry 1451 (APPROX/RANDOM); exact acronym; no workshop/findings inheritance
+ASONAM,conference-paper,icore2026,2311,IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining,B,exact_acronym,1,ICORE2026 entry 2311 (ASONAM); exact acronym; no workshop/findings inheritance
 Annual Review of Control Robotics and Autonomous Systems,article,scimago2025,21101073279,"Annual Review of Control, Robotics, and Autonomous Systems",Q1,exact_title,1,scimago2025 journal 21101073279; exact_title
 Applicable Algebra in Engineering Communication and Computing,article,era2010,8,Applicable Algebra in Engineering Communication and Computing,B,exact_title,1,era2010 journal 8; exact_title
+Architectural Support for Programming Languages and Operating Systems,conference-paper,icore2026,147,Architectural Support for Programming Languages and Operating Systems,A*,exact_title,1,ICORE2026 entry 147 (ASPLOS); exact title; no workshop/findings inheritance
 Ars Combinatoria,article,era2010,85,Ars Combinatoria,C,exact_title,1,era2010 journal 85; exact_title
 Asia Pacific Symposium on Intelligent and Evolutionary Systems (IES),conference-paper,icore2026,240,Asia Pacific Symposium on Intelligent and Evolutionary Systems (was Australia-Japan Joint Workshop on  Intelligent and Evolutionary Systems),C,reviewed_alias,1,ICORE2026 entry 240 (IES); reviewed alias; no workshop/findings inheritance
 Automatic Control and Computer Sciences,article,era2010,226,Automatic Control and Computer Sciences,C,exact_title,1,era2010 journal 226; exact_title
 Autonomous Intelligent Systems,article,scimago2025,21101142746,Autonomous Intelligent Systems,Q1,exact_title,1,scimago2025 journal 21101142746; exact_title
+BMVC,conference-paper,icore2026,296,British Machine Vision Conference,A,exact_acronym,1,ICORE2026 entry 296 (BMVC); exact acronym; no workshop/findings inheritance
 Behavioural Processes,article,era2010,182,Behavioural Processes,B,exact_title,1,era2010 journal 182; exact_title
 Biomimetic Intelligence and Robotics,article,scimago2025,21101147569,Biomimetic Intelligence and Robotics,Q1,exact_title,1,scimago2025 journal 21101147569; exact_title
 Blockchain Research and Applications,article,scimago2025,21101101317,Blockchain: Research and Applications,Q1,exact_title,1,scimago2025 journal 21101101317; exact_title
+CAV,conference-paper,icore2026,331,Computer Aided Verification,A*,exact_acronym,1,ICORE2026 entry 331 (CAV); exact acronym; no workshop/findings inheritance
+CCC,conference-paper,icore2026,602,IEEE Conference on Computational Complexity,A,exact_acronym,1,ICORE2026 entry 602 (CCC); exact acronym; no workshop/findings inheritance
+COLING,conference-paper,icore2026,949,International Conference on Computational Linguistics,B,exact_acronym,1,ICORE2026 entry 949 (COLING); exact acronym; no workshop/findings inheritance
+COMPLEXIS,conference-paper,icore2026,2294,"International Conference on Complexity, Future Information Systems and Risk",C,exact_acronym,1,ICORE2026 entry 2294 (COMPLEXIS); exact acronym; no workshop/findings inheritance
 Cologne Twente Workshop on Graphs and Combinatorial Optimization,conference-paper,icore2026,319,Cologne-Twente Workshop on Graphs and Combinatorial Optimization,C,reviewed_alias,1,ICORE2026 entry 319 (CTW); reviewed alias; no workshop/findings inheritance
 Communications in Statistics - Simulation and Computation,article,era2010,14,Communications in Statistics: Simulation and Computation,C,exact_title,1,era2010 journal 14; exact_title
 Complex Systems,article,era2010,229,Complex Systems,C,exact_title,1,era2010 journal 229; exact_title
@@ -1112,13 +1149,15 @@ Computers and Geotechnics,article,scimago2025,18163,Computers and Geotechnics,Q1
 Conference on Algebra and Coalgebra in Computer Science,conference-paper,icore2026,2291,Conference on Algebra and Coalgebra in Computer Science,B,exact_title,1,ICORE2026 entry 2291 (CALCO); exact title; no workshop/findings inheritance
 Conference on Computational Complexity,conference-paper,icore2026,602,IEEE Conference on Computational Complexity,A,reviewed_alias,1,ICORE2026 entry 602 (CCC); reviewed alias; no workshop/findings inheritance
 Cyborg and Bionic Systems,article,scimago2025,21101145520,Cyborg and Bionic Systems,Q1,exact_title,1,scimago2025 journal 21101145520; exact_title
+DAC,conference-paper,icore2026,1996,Design Automation Conf,A*,exact_acronym,1,ICORE2026 entry 1996 (DAC); exact acronym; no workshop/findings inheritance
+DIMVA,conference-paper,icore2026,565,"GI International Conference on Detection of Intrusions and Malware, and Vulnerability Assessment",B,exact_acronym,1,ICORE2026 entry 565 (DIMVA); exact acronym; no workshop/findings inheritance
 Developments in the Built Environment,article,scimago2025,21101068014,Developments in the Built Environment,Q1,exact_title,1,scimago2025 journal 21101068014; exact_title
 Digital Creativity,article,era2010,162,Digital Creativity,A*,exact_title,1,era2010 journal 162; exact_title
 Digital Creativity,article,scimago2025,144891,Digital Creativity,Q1,exact_title,1,scimago2025 journal 144891; exact_title
 Discover Artificial Intelligence,article,scimago2025,21101215114,Discover Artificial Intelligence,Q1,exact_title,1,scimago2025 journal 21101215114; exact_title
 Egyptian Informatics Journal,article,scimago2025,19700182731,Egyptian Informatics Journal,Q1,exact_title,1,scimago2025 journal 19700182731; exact_title
-Electronic Commerce Research and Applications,article,scimago2025,15057,Electronic Commerce Research and Applications,Q1,exact_title,1,scimago2025 journal 15057; exact_title
 Electronic Commerce Research and Applications,article,era2010,560,Electronic Commerce Research and Applications,C,exact_title,1,era2010 journal 560; exact_title
+Electronic Commerce Research and Applications,article,scimago2025,15057,Electronic Commerce Research and Applications,Q1,exact_title,1,scimago2025 journal 15057; exact_title
 Engineering Applications of Computational Fluid Mechanics,article,scimago2025,19700201443,Engineering Applications of Computational Fluid Mechanics,Q1,exact_title,1,scimago2025 journal 19700201443; exact_title
 Engineering Science and Technology an International Journal,article,scimago2025,21100806003,"Engineering Science and Technology, an International Journal",Q1,exact_title,1,scimago2025 journal 21100806003; exact_title
 Ethics and Information Technology,article,scimago2025,2600147402,Ethics and Information Technology,Q1,exact_title,1,scimago2025 journal 2600147402; exact_title
@@ -1126,10 +1165,17 @@ Euromicro Conference on Software Engineering and Advanced Applications (SEAA),co
 European Conference on Technology Enhanced Learning,conference-paper,icore2026,2262,European Conference on Technology Enhanced Learning,B,exact_title,1,ICORE2026 entry 2262 (EC-TEL); exact title; no workshop/findings inheritance
 European Symposium on Algorithms,conference-paper,icore2026,511,European Symposium on Algorithms,A,exact_title,1,ICORE2026 entry 511 (ESA); exact title; no workshop/findings inheritance
 European Symposium on Research in Computer Security,conference-paper,icore2026,515,European Symposium On Research In Computer Security,A,exact_title,1,ICORE2026 entry 515 (ESORICS); exact title; no workshop/findings inheritance
+FAST,conference-paper,icore2026,1839,Conference on File and Storage Technologies,A,exact_acronym,1,ICORE2026 entry 1839 (FAST); exact acronym; no workshop/findings inheritance
+FOCS,conference-paper,icore2026,745,IEEE Symposium on Foundations of Computer Science,A*,exact_acronym,1,ICORE2026 entry 745 (FOCS); exact acronym; no workshop/findings inheritance
+FUSION,conference-paper,icore2026,1072,International Conference on Information Fusion,C,exact_acronym,1,ICORE2026 entry 1072 (FUSION); exact acronym; no workshop/findings inheritance
 Foundations and Trends® in Signal Processing,article,scimago2025,19600166419,Foundations and Trends in Signal Processing,Q1,exact_title,1,scimago2025 journal 19600166419; exact_title
+GECCO,conference-paper,icore2026,556,Genetic and Evolutionary Computations,A,exact_acronym,1,ICORE2026 entry 556 (GECCO); exact acronym; no workshop/findings inheritance
 Graph Drawing,conference-paper,icore2026,572,Graph Drawing,A,exact_title,1,ICORE2026 entry 572 (GD); exact title; no workshop/findings inheritance
+HRI,conference-paper,icore2026,2310,ACM/IEEE International Conference on Human-Robot Interaction,A*,exact_acronym,1,ICORE2026 entry 2310 (HRI); exact acronym; no workshop/findings inheritance
 Human-Agent Interaction,conference-paper,icore2026,2215,Human-Agent Interaction,B,exact_title,1,ICORE2026 entry 2215 (HAI); exact title; no workshop/findings inheritance
 Human-Centric Intelligent Systems,article,scimago2025,21101335349,Human-Centric Intelligent Systems,Q1,exact_title,1,scimago2025 journal 21101335349; exact_title
+ICRA,conference-paper,icore2026,2051,IEEE International Conference on Robotics and Automation,A*,exact_acronym,1,ICORE2026 entry 2051 (ICRA); exact acronym; no workshop/findings inheritance
+ICSE,conference-paper,icore2026,1209,International Conference on Software Engineering,A*,exact_acronym,1,ICORE2026 entry 1209 (ICSE); exact acronym; no workshop/findings inheritance
 IEEE Annals of the History of Computing,article,era2010,790,IEEE Annals of the History of Computing,B,exact_title,1,era2010 journal 790; exact_title
 IEEE Communications Standards Magazine,article,scimago2025,21100934923,IEEE Communications Standards Magazine,Q1,exact_title,1,scimago2025 journal 21100934923; exact_title
 "IEEE International Conference on Image Processing, Applications and Systems (IPAS)",conference-paper,icore2026,2333,International Conference on Image Processing Applications and Systems,C,reviewed_alias,1,ICORE2026 entry 2333 (IPAS); reviewed alias; no workshop/findings inheritance
@@ -1138,16 +1184,19 @@ IEEE Open Journal of the Computer Society,article,scimago2025,21101132925,IEEE O
 IEEE Transactions on Professional Communication,article,era2010,535,IEEE Transactions on Professional Communication,B,exact_title,1,era2010 journal 535; exact_title
 "IEEE/ACIS International Conference on Software Engineering Research, Management and Applications (SERA)",conference-paper,icore2026,9,"ACIS Conference on Software Engineering Research, Management and Applications",C,reviewed_alias,1,ICORE2026 entry 9 (SERA); reviewed alias; no workshop/findings inheritance
 IFIP/IEEE International Conference on Performance Evaluation and Modeling in Wired and Wireless Networks (PEMWN),conference-paper,icore2026,2306,IFIP/IEEE International Conference on Performance Evaluation and Modeling in Wired and Wireless Networks,C,reviewed_alias,1,ICORE2026 entry 2306 (PEMWN); reviewed alias; no workshop/findings inheritance
+INTERSPEECH,conference-paper,icore2026,494,Interspeech (combined EuroSpeech and ICSLP in 2000),A,exact_acronym,1,ICORE2026 entry 494 (Interspeech); exact acronym; no workshop/findings inheritance
+ISRR,conference-paper,icore2026,1410,International Symposium on Robotics Research,C,exact_acronym,1,ICORE2026 entry 1410 (ISRR); exact acronym; no workshop/findings inheritance
+ITP,conference-paper,icore2026,1245,"Conference on Interactive Theorem Proving (previously TPHOLs, changed in 2009)",B,exact_acronym,1,ICORE2026 entry 1245 (ITP); exact acronym; no workshop/findings inheritance
 Informatics for Health and Social Care,article,era2010,728,Informatics for Health and Social Care,C,exact_title,1,era2010 journal 728; exact_title
 Information Knowledge Systems Management,article,era2010,575,"Information, Knowledge, Systems Management",C,exact_title,1,era2010 journal 575; exact_title
 Information Systems Journal,article,scimago2025,12321,Information Systems Journal,Q1,exact_title,1,scimago2025 journal 12321; exact_title
 Information Systems Management,article,scimago2025,15442,Information Systems Management,Q1,exact_title,1,scimago2025 journal 15442; exact_title
 Information Systems Management,article,era2010,537,Information Systems Management,B,exact_title,1,era2010 journal 537; exact_title
 Intelligent Medicine,article,scimago2025,21101096774,Intelligent Medicine,Q1,exact_title,1,scimago2025 journal 21101096774; exact_title
+Intelligent Virtual Agents,conference-paper,icore2026,849,Intelligent Virtual Agents,B,exact_title,1,ICORE2026 entry 849 (IVA); exact title; no workshop/findings inheritance
 Intelligent and Converged Networks,article,scimago2025,21101132928,Intelligent and Converged Networks,Q1,exact_title,1,scimago2025 journal 21101132928; exact_title
 InterActions UCLA Journal of Education and Information Studies,article,era2010,735,InterActions: UCLA journal of education and information studies,C,exact_title,1,era2010 journal 735; exact_title
 Interactive Technology and Smart Education,article,scimago2025,21100385802,Interactive Technology and Smart Education,Q1,exact_title,1,scimago2025 journal 21100385802; exact_title
-International Conference on Automated Planning and Scheduling,conference-paper,icore2026,919,International Conference on Automated Planning and Scheduling,A*,exact_title,1,ICORE2026 entry 919 (ICAPS); exact title; no workshop/findings inheritance
 International Conference on Computational Science and Its Applications,conference-paper,icore2026,953,International Conference on Computational Science and its Applications,C,exact_title,1,ICORE2026 entry 953 (ICCSA); exact title; no workshop/findings inheritance
 International Conference on Computer-Human Interaction Research and Applications (CHIRA),conference-paper,icore2026,2260,International Conference on Computer-Human Interaction Research and Applications,C,reviewed_alias,1,ICORE2026 entry 2260 (CHIRA); reviewed alias; no workshop/findings inheritance
 International Conference on Functional Programming,conference-paper,icore2026,1037,International Conference on Functional Programming,A,exact_title,1,ICORE2026 entry 1037 (ICFP); exact title; no workshop/findings inheritance
@@ -1178,8 +1227,9 @@ International Journal of Web Information Systems,article,era2010,398,Internation
 International Symposium on Autonomous Decentralized Systems,conference-paper,icore2026,1359,International Symposium on Autonomous Decentralized Systems,C,exact_title,1,ICORE2026 entry 1359 (ISADS); exact title; no workshop/findings inheritance
 International Symposium on Mixed and Augmented Reality,conference-paper,icore2026,785,IEEE/ACM International Symposium on Mixed and Augmented Reality,A*,reviewed_alias,1,ICORE2026 entry 785 (ISMAR); reviewed alias; no workshop/findings inheritance
 International Symposium on Temporal Representation and Reasoning,conference-paper,icore2026,1424,International Symposium on Temporal Representation and Reasoning,C,exact_title,1,ICORE2026 entry 1424 (TIME); exact title; no workshop/findings inheritance
-International Transactions in Operational Research,article,scimago2025,9700153238,International Transactions in Operational Research,Q1,exact_title,1,scimago2025 journal 9700153238; exact_title
 International Transactions in Operational Research,article,era2010,104,International Transactions in Operational Research,C,exact_title,1,era2010 journal 104; exact_title
+International Transactions in Operational Research,article,scimago2025,9700153238,International Transactions in Operational Research,Q1,exact_title,1,scimago2025 journal 9700153238; exact_title
+Internet Measurement Conference,conference-paper,icore2026,1551,Internet Measurement Conference,A,exact_title,1,ICORE2026 entry 1551 (IMC); exact title; no workshop/findings inheritance
 Journal of Applied Logic,article,era2010,287,Journal of Applied Logic,A,exact_title,1,era2010 journal 287; exact_title
 Journal of Applied Mathematics and Computing,article,era2010,19,Journal of Applied Mathematics and Computing,C,exact_title,1,era2010 journal 19; exact_title
 Journal of Automation and Intelligence,article,scimago2025,21101237956,Journal of Automation and Intelligence,Q1,exact_title,1,scimago2025 journal 21101237956; exact_title
@@ -1212,6 +1262,7 @@ New Review of Hypermedia and Multimedia,article,era2010,766,New Review of Hyperm
 OLYMPIADS IN INFORMATICS,article,era2010,827,Olympiads in Informatics,C,exact_title,1,era2010 journal 827; exact_title
 Pacific-Asia Conference on Knowledge Discovery and Data Mining,conference-paper,icore2026,1667,Pacific-Asia Conference on Knowledge Discovery and Data Mining,B,exact_title,1,ICORE2026 entry 1667 (PAKDD); exact title; no workshop/findings inheritance
 Practical Aspects of Declarative Languages,conference-paper,icore2026,1686,Practical Aspects of Declarative Languages,C,exact_title,1,ICORE2026 entry 1686 (PADL); exact title; no workshop/findings inheritance
+RAID,conference-paper,icore2026,1408,"The International Symposium on Research in Attacks, Intrusions and Defenses (was International Symposium on Recent Advances in Intrusion Detection)",A,exact_acronym,1,ICORE2026 entry 1408 (RAID); exact acronym; no workshop/findings inheritance
 Research Evaluation,article,era2010,708,Research Evaluation,B,exact_title,1,era2010 journal 708; exact_title
 Scientific Data,article,scimago2025,21100451321,Scientific Data,Q1,exact_title,1,scimago2025 journal 21100451321; exact_title
 Symposium on Code Generation and Optimization,conference-paper,icore2026,1362,International Symposium on Code Generation and Optimization,A,reviewed_alias,1,ICORE2026 entry 1362 (CGO); reviewed alias; no workshop/findings inheritance
@@ -1221,8 +1272,8 @@ Technology Pedagogy and Education,article,scimago2025,5800179620,"Technology, Pe
 Telematics and Informatics Reports,article,scimago2025,21101165606,Telematics and Informatics Reports,Q1,exact_title,1,scimago2025 journal 21101165606; exact_title
 The Journal of Information Systems,article,era2010,553,The Journal of Information Systems,B,exact_title,1,era2010 journal 553; exact_title
 Tools and Algorithms for Construction and Analysis of Systems,conference-paper,icore2026,1818,Tools and Algorithms for Construction and Analysis of Systems,A,exact_title,1,ICORE2026 entry 1818 (TACAS); exact title; no workshop/findings inheritance
+UIST,conference-paper,icore2026,66,ACM Symposium on User Interface Software and Technology,A*,exact_acronym,1,ICORE2026 entry 66 (UIST); exact acronym; no workshop/findings inheritance
 Virtual Worlds,article,scimago2025,21101321448,Virtual Worlds,Q1,exact_title,1,scimago2025 journal 21101321448; exact_title
 Visual Computing for Industry Biomedicine and Art,article,scimago2025,21101037157,"Visual Computing for Industry, Biomedicine, and Art",Q1,exact_title,1,scimago2025 journal 21101037157; exact_title
+WACV,conference-paper,icore2026,763,IEEE Workshop on Applications of Computer Vision,A,exact_acronym,1,ICORE2026 entry 763 (WACV); exact acronym; no workshop/findings inheritance
 Workshop on Algorithms and Models for the Web-Graph,conference-paper,icore2026,1873,Workshop on Algorithms And Models For The Web Graph,C,reviewed_alias,1,ICORE2026 entry 1873 (WAW); reviewed alias; no workshop/findings inheritance
-eScience,conference-paper,icore2026,648,IEEE International Conference on e-Science and Grid Computing,B,exact_acronym,1,ICORE2026 entry 648 (e-Science); exact acronym; no workshop/findings inheritance
-mAbs,conference-paper,icore2026,1506,International Workshop on MultiAgent Based Simulation,C,exact_acronym,1,ICORE2026 entry 1506 (MABS); exact acronym; no workshop/findings inheritance

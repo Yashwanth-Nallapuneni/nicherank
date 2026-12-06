@@ -94,19 +94,20 @@ class VenueRankingMappingTest < Minitest::Test
   def test_conference_refresh_preserves_issn_mappings_and_defers_shared_journal_names
     Dir.mktmpdir do |dir|
       paths = %w[v.csv i.csv e.csv none.json].map { |file| File.join(dir, file) }
-      File.write(paths[0], "paper_type,venue,papers,tiered\narticle,Shared name,5,0\nconference-paper,MICRO,9,0\n")
+      File.write(paths[0], "paper_type,venue,papers,tiered\narticle,Shared name,5,0\nconference-paper,MICRO,9,0\narticle,Micro,1,0\n")
       File.write(paths[1], "core_id,title,acronym,rank\n1,International Symposium on Microarchitecture,MICRO,A*\n2,Shared name,SN,A\n")
       File.write(paths[2], "core_id,title,rank,issns\n10,Journal full title,B,0730-0301\n")
       journal = { 'venue' => 'Shared name', 'paper_type' => 'article', 'source' => 'era2010', 'core_id' => '10',
                   'core_title' => 'Journal full title', 'rank' => 'B', 'match_method' => 'issn', 'papers' => '5', 'notes' => 'Reviewed ISSN' }
       NicheRank.write_csv(File.join(dir, 'venue_ranking_mappings.csv'), M::MAPPING_HEADERS, [journal])
       NicheRank.write_csv(File.join(dir, 'venue_ranking_review.csv'), M::REVIEW_HEADERS, [])
+      File.write(File.join(dir, 'icore2026_exclusions.csv'), "venue,reason\nMicro,Confirmed journal title\n")
       2.times do
         M.run(*paths, dir, conferences_only: true)
         rows = NicheRank.read_csv(File.join(dir, 'venue_ranking_mappings.csv'))
         assert_equal [journal], rows.select { |r| r['source'] == 'era2010' }
         assert_equal ['MICRO'], rows.select { |r| r['source'] == 'icore2026' }.map { |r| r['venue'] }
-        assert_equal ['name also identifies a journal; conference identity needs review'],
+        assert_equal ['name also identifies a journal; conference identity needs review', 'Confirmed journal title'],
                      NicheRank.read_csv(File.join(dir, 'venue_ranking_review.csv')).map { |r| r['reason'] }
       end
     end

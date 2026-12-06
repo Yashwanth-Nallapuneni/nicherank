@@ -13,8 +13,8 @@ IEEE Workshop on Mobile Computing Systems and Applications (WMCSA),conference-pa
 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW),conference-paper,133,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE International Conference on Quantum Computing and Engineering (QCE),conference-paper,125,QCE (National/Regional),CORE entry has no letter grade
 IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM),conference-paper,94,FCCM (National/Regional),CORE entry has no letter grade
-AMIA,conference-paper,89,AMIA (National: USA),CORE entry has no letter grade
-Winter Simulation Conference,conference-paper,80,WSC (National/Regional),CORE entry has no letter grade
+AMIA,conference-paper,90,AMIA (National: USA),CORE entry has no letter grade
+Winter Simulation Conference,conference-paper,81,WSC (National/Regional),CORE entry has no letter grade
 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP),conference-paper,77,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE Security and Privacy Workshops (SPW),conference-paper,76,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE Conference on Computer Communications Workshops (INFOCOM WKSHPS),conference-paper,70,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -25,7 +25,8 @@ IEEE Spoken Language Technology Workshop (SLT),conference-paper,64,"",workshop/c
 Pacific Symposium on Biocomputing (PSB),conference-paper,62,PSB (National: USA),CORE entry has no letter grade
 ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR),conference-paper,61,ICTIR (Unranked),CORE entry has no letter grade
 Genetic and Evolutionary Computation Conference Companion (GECCO Companion),conference-paper,61,"",workshop/companion/findings/demo venue does not inherit a grade
-IEEE Computer Security Foundations Workshop (CSFW),conference-paper,58,"",workshop/companion/findings/demo venue does not inherit a grade
+2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF),conference-paper,58,"",workshop/companion/findings/demo venue does not inherit a grade
+International Middleware Conference,conference-paper,58,"",Shared by main proceedings and the demos/posters/doctoral proceedings (https://doi.org/10.1145/3721464.3777425)
 IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA),conference-paper,56,"",workshop/companion/findings/demo venue does not inherit a grade
 International Workshop on Semantic Evaluation (SemEval),conference-paper,54,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Human-In-the-Loop Data Analytics (HILDA),conference-paper,54,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -33,13 +34,13 @@ ACM Symposium on Applied Computing,conference-paper,52,SAC (Multiconference),COR
 Conference on Information Sciences and Systems,conference-paper,52,CISS (National: USA),CORE entry has no letter grade
 IEEE/ACM Symposium on Edge Computing (SEC),conference-paper,51,SEC (unranked),CORE entry has no letter grade
 ACM/IEEE Symposium on Edge Computing (SEC),conference-paper,48,SEC (unranked),CORE entry has no letter grade
+International Conference on Artificial Intelligence,conference-paper,47,IC-AI (National: USA),CORE entry has no letter grade
 Workshop on Computational Linguistics and Clinical Psychology (CLPsych),conference-paper,43,"",workshop/companion/findings/demo venue does not inherit a grade
 BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP),conference-paper,42,"",workshop/companion/findings/demo venue does not inherit a grade
-International Conference on Artificial Intelligence,conference-paper,39,IC-AI (National: USA),CORE entry has no letter grade
 ACM International Symposium on Wearable Computers (ISWC),conference-paper,38,ISWC (Journal Published),CORE entry has no letter grade
+Conference on Robot Learning,conference-paper,38,CoRL (Unranked),CORE entry has no letter grade
 International Conference on VLSI Design,conference-paper,37,VLSID (National: India),CORE entry has no letter grade
 Arabic Natural Language Processing Workshop (WANLP),conference-paper,36,"",workshop/companion/findings/demo venue does not inherit a grade
-Conference on Robot Learning,conference-paper,35,CoRL (Unranked),CORE entry has no letter grade
 IEEE Globecom Workshops (GC Wkshps),conference-paper,35,"",workshop/companion/findings/demo venue does not inherit a grade
 Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),conference-paper,34,"",workshop/companion/findings/demo venue does not inherit a grade
 Information Theory and Applications Workshop (ITA),conference-paper,34,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -166,6 +167,7 @@ Workshop for NLP Open Source Software (NLP-OSS),conference-paper,7,"",workshop/c
 Workshop on Data: Acquisition To Analysis (DATA),conference-paper,7,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Energy Efficient Machine Learning and Cognitive Computing for Embedded Applications (EMC2),conference-paper,7,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Wearable Systems and Applications (WearSys),conference-paper,7,"",workshop/companion/findings/demo venue does not inherit a grade
+2021 IEEE Workshop on Workflows in Support of Large-Scale Science (WORKS),conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
 BioNLP Workshop and Shared Task (BioNLP),conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
 "Conference on Innovation in Clouds, Internet and Networks and Workshops (ICIN)",conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
 "IEEE International Conference on Software Quality, Reliability and Security Companion (QRS-C)",conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -182,6 +184,7 @@ Workshop on Latest Advances in Scalable Algorithms for Large-Scale Systems (Scal
 Workshop on Security and Privacy in Standardized IoT (SDIoTSec),conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Teaching NLP (TeachingNLP),conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Workflows in Support of Large-Scale Science (WORKS),conference-paper,6,"",workshop/companion/findings/demo venue does not inherit a grade
+2022 IEEE/ACM Workshop on Workflows in Support of Large-Scale Science (WORKS),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM International Workshop on Security and Privacy Analytics (IWSPA),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGPLAN International Workshop on Type-Driven Development (TyDe),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGSPATIAL Workshop on Smart Cities and Urban Analytics (UrbanGIS),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -212,6 +215,8 @@ Workshop on Knowledge Extraction and Integration for Deep Learning Architectures
 Workshop on Narrative Understanding (WNU),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on New Frontiers in Summarization (NewSum),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on System Software for Trusted Execution (SysTEX),conference-paper,5,"",workshop/companion/findings/demo venue does not inherit a grade
+2020 IEEE/ACM Workshop on Machine Learning in High Performance Computing Environments (MLHPC) and Workshop on Artificial Intelligence and Machine Learning for Scientific Applications (AI4S),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
+2022 Workshop on Cyber Physical Systems for Emergency Response (CPS-ER),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGPLAN International Workshop on Language Models and Programming Languages (LMPL),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGSPATIAL International Workshop on Computational Transportation Science (IWCTS),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGSPATIAL International Workshop on Geospatial Simulation (GeoSim),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -220,6 +225,7 @@ Annual Computer Security Applications Conference Workshops (ACSAC Workshops),con
 Conference of the European Chapter of the Association for Computational Linguistics: Student Research Workshop (EACL SRW),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 Detection and Classification of Acoustic Scenes and Events Workshop (DCASE),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 DialDoc Workshop on Document-grounded Dialogue and Conversational Question Answering (DialDoc),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
+ICLR (Poster),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 "IEEE International Symposium on Cluster, Cloud and Internet Computing Workshops (CCGridW)",conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE Wireless Communications and Networking Conference Workshops (WCNCW),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE Workshop on Advanced Robotics and its Social Impacts (ARSO),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -252,11 +258,29 @@ Workshop on Specialty Optical Fibers and Their Applications (WSOF),conference-pa
 Workshop on Vector Space Modeling for Natural Language Processing (VSM-NLP),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Vision and Language (VL),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on ns-3 (WNS3),conference-paper,4,"",workshop/companion/findings/demo venue does not inherit a grade
+2016 1st Joint International Workshop on Parallel Data Storage and data Intensive Scalable Computing Systems (PDSW-DISCS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2016 IEEE Second Workshop on Eye Tracking and Visualization (ETVIS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2016 Proceedings of the Thirteenth Workshop on Analytic Algorithmics and Combinatorics (ANALCO),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2016 Second International Workshop on Extreme Scale Programming Models and Middlewar (ESPM2),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2016 Workshop on Immersive Analytics (IA),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2018 IEEE Workshop on Monitoring and Testing of Cyber-Physical Systems (MT-CPS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2019 IEEE Workshop on Machine Learning from User Interaction for Visualization and Analytics (MLUI),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2019 IEEE/ACM 1st Annual Workshop on Large-scale Experiment-in-the-Loop Computing (XLOOP),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2020 IEEE/ACM 2nd Annual Workshop on Extreme-scale Experiment-in-the-Loop Computing (XLOOP),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2020 IFIP Networking Conference (Networking),conference-paper,3,806,non-exact name requires a reviewed alias; acronym and word overlap alone are insufficient
+2021 SC Workshops Supplementary Proceedings (SCWS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2024 IEEE International Workshop on Foundation Models for Cyber-Physical Systems &amp; Internet of Things (FMSys),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2024 IEEE Workshop on Crystal-Free/-Less Radio and System-Based Research for IoT (CrystalFreeIoT),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2025 IEEE/ACM International Conference on Automation of Software Test (AST),conference-paper,3,281,non-exact name requires a reviewed alias; acronym and word overlap alone are insufficient
+2025 IEEE/ACM International Workshop on Cloud Intelligence &amp; AIOps (AIOps),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+2025 IEEE/ACM International Workshop on Designing Software (Designing),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM SIGMOD Workshop on Algorithms and Systems for MapReduce and Beyond (BeyondMR),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM Workshop on Challenged Networks (CHANTS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 ACM Workshop on Hot Topics in Wireless (HotWireless),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Anais do Workshop sobre Educação em Computação (WEI),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 "CAA Symposium on Fault Detection, Supervision and Safety for Technical Processes (SAFEPROCESS)",conference-paper,3,797,non-exact name requires a reviewed alias; acronym and word overlap alone are insufficient
+Data,conference-paper,3,"",MDPI journal confirmed by article DOIs under 10.3390/data (https://www.mdpi.com/journal/data/about)
+Findings of the Association for Computational Linguistics: IJCNLP-AACL 2023 (Findings),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 IAPR International Workshop on Document Analysis Systems (DAS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE Digital Signal Processing Workshop and IEEE Signal Processing Education Workshop (DSP/SPE),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 IEEE International Conference on Image Processing Workshops (ICIPW),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -277,6 +301,13 @@ International Workshop on Exploratory Search in Databases and the Web (ExploreDB
 International Workshop on Java Technologies for Real-Time and Embedded Systems (JTRES),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 International Workshop on Knowledge-Augmented Methods for Natural Language Processing (KnowledgeNLP),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 International Workshop on Microprocessor Test and Verification (MTV),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the 1st Workshop on Natural Language Reasoning and Structured Explanations (NLRSE),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the 1st Workshop on Towards Knowledgeable Language Models (KnowLLM 2024),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the 4th Workshop of Narrative Understanding (WNU2022),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the First Workshop on Matching From Unstructured and Structured Data (MATCHING 2023),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the The Sixth Workshop on Technologies for Machine Translation of Low-Resource Languages (LoResMT 2023),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the Workshop on Multilingual Information Access (MIA),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+Proceedings of the Workshop on Structured and Unstructured Knowledge Integration (SUKI),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Table Representation Learning Workshop (TRL),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Abusive Language Online (ALW),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Emerging Multimedia Systems (EMS),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
@@ -292,3 +323,5 @@ Workshop on Social Influence in Conversations (SICon),conference-paper,3,"",work
 "Workshop on Structured Understanding, Retrieval, and Generation in the LLM Era (SURGeLLM)",conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on Uncertainty-Aware NLP (UncertaiNLP),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
 Workshop on e-Commerce and NLP (ECNLP),conference-paper,3,"",workshop/companion/findings/demo venue does not inherit a grade
+eScience,conference-paper,1,"",Elsevier journal confirmed by DOI 10.1016/j.esci.2022.03.005 (https://www.sciencedirect.com/journal/escience)
+mAbs,conference-paper,1,"",Taylor & Francis journal confirmed by DOI 10.1080/19420862.2026.2717460 (https://www.tandfonline.com/journals/kmab)

@@ -65,7 +65,7 @@ module NicheRank
 
     # Venue identity is independent of OpenAlex's article/conference-paper label.
     # Combine counts but retain the canonical publication kind in the output.
-    def self.conferences(venues, icore, aliases: [])
+    def self.conferences(venues, icore, aliases: [], excluded_venues: {})
       all_by_title = index_by(icore, 'title')
       all_by_acronym = index_by(icore, 'acronym')
       by_id = icore.to_h { |r| [r['core_id'], r] }
@@ -77,6 +77,11 @@ module NicheRank
       published.group_by { |v| v['venue'] }.each do |name, records|
         venue = { 'venue' => name, 'paper_type' => 'conference-paper', 'papers' => records.sum { |v| v['papers'].to_i }.to_s }
         papers = venue['papers'].to_i
+        if (reason = excluded_venues[name])
+          reviews << review(venue, '', reason)
+          next
+        end
+
         key = NicheRank.normalize(name)
         exact = all_by_title[key]
         method = 'exact_title'
@@ -166,7 +171,13 @@ module NicheRank
       aliases = File.exist?(legacy_path) && File.exist?(previous_path) ? legacy_aliases(NicheRank.read_csv(legacy_path), NicheRank.read_csv(previous_path), icore) : []
       aliases_path = File.join(directory, 'icore2026_aliases.csv')
       aliases += NicheRank.read_csv(aliases_path) if File.exist?(aliases_path)
-      conf_rows, conf_review = conferences(venues, icore, aliases: aliases)
+      exclusions_path = File.join(directory, 'icore2026_exclusions.csv')
+      excluded_venues = if File.exist?(exclusions_path)
+                          NicheRank.read_csv(exclusions_path).to_h { |r| r.values_at('venue', 'reason') }
+                        else
+                          {}
+                        end
+      conf_rows, conf_review = conferences(venues, icore, aliases: aliases, excluded_venues: excluded_venues)
       if conferences_only
         # Preserve ISSN-reviewed journal mappings when refreshing only CORE.
         existing = NicheRank.read_csv(File.join(directory, 'venue_ranking_mappings.csv'))

@@ -1,18 +1,20 @@
-# CORE 2026 mapping audit — 2026-11-24
+# CORE 2026 mapping audit — 2026-12-06
 
 Issue [#12](https://github.com/Yashwanth-Nallapuneni/nicherank/issues/12) exposed missing ratings for NeurIPS and FOCS. Both are A* in the saved ICORE2026 source: [NeurIPS, entry 98](https://portal.core.edu.au/conf-ranks/98/) and [FOCS, entry 745](https://portal.core.edu.au/conf-ranks/745/).
 
-The audit covered all 10,838 article/conference-paper venue groups in a fresh read-only database snapshot. These counts describe the proposed CSV and application changes; production data has not been updated.
+The audit covered all 12,090 article/conference-paper venue groups in the December 6 read-only database snapshot. These counts describe what the proposed CSV and application changes would display.
 
 | Measure | Before | After |
 |---|---:|---:|
-| CORE 2026 venue-name mappings | 282 | 397 |
-| Conference-paper records with a visible CORE 2026 rating | 30,284 | 54,253 |
-| Article records with a visible CORE 2026 conference rating | 0 | 722 |
+| CORE 2026 venue-name mappings | 282 | 448 |
+| Conference-paper records with a visible CORE 2026 rating | 30,290 | 55,558 |
+| Article records with a visible CORE 2026 conference rating | 0 | 1,027 |
 | ERA 2010 mappings | 392 | 392 |
 | SCImago 2025 mappings | 438 | 438 |
 
-117 venue names gain a mapping, recovering ratings for 24,699 paper records. Two incorrect mappings covering eight records are removed, for a net increase of 24,691 rated records. The largest fixes include NeurIPS (3,220 records, including 413 articles), CVPR (2,652), CHI (2,300), AAAI (2,269), ICRA (2,145), ACL (1,501), NAACL-HLT (932), and FOCS (642).
+168 venue names gain a mapping, recovering ratings for 26,303 paper records. Two incorrect mappings covering eight records are removed, for a net increase of 26,295 rated records. The largest fixes include NeurIPS (3,242 records, including 435 articles), CVPR (2,652), CHI (2,300), AAAI (2,269), ICRA (2,145), ACL (1,501), NAACL-HLT (932), and FOCS (642).
+
+The December refresh picked up 40 additional exact matches across 115 records, including ICSE, SODA, ICLR and OSDI. Independent review verified 14 further aliases across AAMAS, RO-MAN, HotOS, IEEE Intelligent Vehicles, IEEE Computer Security Foundations, Onward!, CHIIR and ICCAD. It also identified five articles in the journals Data, eScience and mAbs that matched conference acronyms. Publisher and DOI evidence is recorded in `icore2026_exclusions.csv`. This file also records the ambiguous Middleware label shared by main and companion proceedings.
 
 ## Matching policy
 
@@ -23,7 +25,7 @@ The audit covered all 10,838 article/conference-paper venue groups in a fresh re
 - Preserve identified journal mappings when a bare name also resembles a conference. `Intelligent Data Analysis` and `Computer Supported Cooperative Work (CSCW)` remain in the review queue.
 - Ungraded, national/regional, multiconference and journal-published source entries are not converted to A*/A/B/C. Unknown or ambiguous names stay unrated.
 
-The two removed mappings were a combined CSE/EUC proceedings venue (previously assigned EUC's grade) and CAA SAFEPROCESS (previously assigned the separate IFAC event's grade). The [CAA event's own description](https://fdd2023.aconf.org/en-us/index.html) identifies its organizer and conference series. All 74 former acronym/word-overlap matches were reviewed; the other 72 are now explicit aliases. The refreshed queue contains 293 review rows, including one preserved journal review.
+The two removed mappings were a combined CSE/EUC proceedings venue (previously assigned EUC's grade) and CAA SAFEPROCESS (previously assigned the separate IFAC event's grade). The [CAA event's own description](https://fdd2023.aconf.org/en-us/index.html) identifies its organizer and conference series. All 74 former acronym/word-overlap matches were reviewed; the other 72 are now explicit aliases. The refreshed queue contains 326 review rows, including one preserved journal review.
 
 ## Reproduce and apply
 

@@ -391,6 +391,10 @@ User Modeling and User-Adapted Interaction,journal,era2010,154,A,issn,era2010 jo
 Virtual Reality,journal,era2010,215,B,issn+title,era2010 journal 215; issn+title
 Wireless Communications and Mobile Computing,journal,era2010,455,A,issn+title,era2010 journal 455; issn+title
 World Wide Web,journal,era2010,456,A,issn+title,era2010 journal 456; issn+title
+2019 IEEE/ACM International Conference on Computer-Aided Design (ICCAD),conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+2023 IEEE/ACM International Conference on Computer Aided Design (ICCAD),conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+2025 IEEE/ACM International Conference On Computer Aided Design (ICCAD),conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+AAMAS,conference,icore2026,922,A,exact_acronym,ICORE2026 entry 922 (AAMAS); exact acronym; no workshop/findings inheritance
 ACM Annual International Conference on Mobile Computing and Networking (MobiCom),conference,icore2026,27,A*,reviewed_alias,ICORE2026 entry 27 (MOBICOM); reviewed alias; no workshop/findings inheritance
 ACM Asia Conference on Computer and Communications Security (ASIA CCS),conference,icore2026,61,A,reviewed_alias,ICORE2026 entry 61 (AsiaCCS); reviewed alias; no workshop/findings inheritance
 ACM Conference on Advances in Financial Technologies (AFT),conference,icore2026,2330,B,reviewed_alias,ICORE2026 entry 2330 (AFT); reviewed alias; no workshop/findings inheritance
@@ -436,6 +440,7 @@ ACM SIGPLAN International Conference on Functional Programming (ICFP),conference
 ACM SIGPLAN International Conference on Generative Programming: Concepts and Experiences (GPCE),conference,icore2026,1039,B,reviewed_alias,ICORE2026 entry 1039 (GPCE); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN International Conference on Software Language Engineering (SLE),conference,icore2026,1215,B,reviewed_alias,ICORE2026 entry 1215 (SLE); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN International Symposium on Memory Management (ISMM),conference,icore2026,1400,C,reviewed_alias,ICORE2026 entry 1400 (ISMM); reviewed alias; no workshop/findings inheritance
+"ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!)",conference,icore2026,1653,C,reviewed_alias,ICORE2026 entry 1653 (Onward); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming,conference,icore2026,1691,B,reviewed_alias,ICORE2026 entry 1691 (PPoPP); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN Workshop on Partial Evaluation and Program Manipulation (PEPM),conference,icore2026,50,C,reviewed_alias,ICORE2026 entry 50 (PEPM); reviewed alias; no workshop/findings inheritance
 ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL),conference,icore2026,82,A*,reviewed_alias,ICORE2026 entry 82 (POPL); reviewed alias; no workshop/findings inheritance
@@ -464,18 +469,29 @@ ACM/IEEE Symposium on Logic in Computer Science (LICS),conference,icore2026,748,
 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA),conference,icore2026,2319,A,reviewed_alias,ICORE2026 entry 2319 (FPGA); reviewed alias; no workshop/findings inheritance
 ACM/SPEC International Conference on Performance Engineering (ICPE),conference,icore2026,2278,B,reviewed_alias,ICORE2026 entry 2278 (ICPE); reviewed alias; no workshop/findings inheritance
 ALIFE,conference,icore2026,1240,C,exact_acronym,ICORE2026 entry 1240 (ALIFE); exact acronym; no workshop/findings inheritance
+APPROX-RANDOM,conference,icore2026,1451,A,exact_acronym,ICORE2026 entry 1451 (APPROX/RANDOM); exact acronym; no workshop/findings inheritance
+ASONAM,conference,icore2026,2311,B,exact_acronym,ICORE2026 entry 2311 (ASONAM); exact acronym; no workshop/findings inheritance
+Adaptive Agents and Multi-Agents Systems,conference,icore2026,922,A,reviewed_alias,ICORE2026 entry 922 (AAMAS); reviewed alias; no workshop/findings inheritance
 Algorithmic Learning Theory,conference,icore2026,106,B,exact_title,ICORE2026 entry 106 (ALT); exact title; no workshop/findings inheritance
 Annual Computer Security Applications Conference,conference,icore2026,117,A,exact_title,ICORE2026 entry 117 (ACSAC); exact title; no workshop/findings inheritance
 Annual Conference of the IEEE Industrial Electronics Society (IECON),conference,icore2026,2321,C,reviewed_alias,ICORE2026 entry 2321 (IECON); reviewed alias; no workshop/findings inheritance
 Annual Meeting of the Special Interest Group on Discourse and Dialogue,conference,icore2026,1729,B,reviewed_alias,ICORE2026 entry 1729 (SIGdial); reviewed alias; no workshop/findings inheritance
 Annual Symposium on Computational Geometry (SoCG),conference,icore2026,60,A*,reviewed_alias,ICORE2026 entry 60 (SoCG); reviewed alias; no workshop/findings inheritance
 Annual Symposium on Foundations of Computer Science,conference,icore2026,745,A*,reviewed_alias,ICORE2026 entry 745 (FOCS); reviewed alias; no workshop/findings inheritance
+Architectural Support for Programming Languages and Operating Systems,conference,icore2026,147,A*,exact_title,ICORE2026 entry 147 (ASPLOS); exact title; no workshop/findings inheritance
 Asia Pacific Symposium on Intelligent and Evolutionary Systems (IES),conference,icore2026,240,C,reviewed_alias,ICORE2026 entry 240 (IES); reviewed alias; no workshop/findings inheritance
 Asia and South Pacific Design Automation Conference (ASP-DAC),conference,icore2026,162,B,reviewed_alias,ICORE2026 entry 162 (ASPDAC); reviewed alias; no workshop/findings inheritance
 Asia-Pacific Software Engineering Conference (APSEC),conference,icore2026,186,C,reviewed_alias,ICORE2026 entry 186 (APSEC); reviewed alias; no workshop/findings inheritance
 Asian Conference on Machine Learning,conference,icore2026,2174,C,exact_title,ICORE2026 entry 2174 (ACML); exact title; no workshop/findings inheritance
+BMVC,conference,icore2026,296,A,exact_acronym,ICORE2026 entry 296 (BMVC); exact acronym; no workshop/findings inheritance
 British Machine Vision Conference (BMVC),conference,icore2026,296,A,reviewed_alias,ICORE2026 entry 296 (BMVC); reviewed alias; no workshop/findings inheritance
+CAV,conference,icore2026,331,A*,exact_acronym,ICORE2026 entry 331 (CAV); exact acronym; no workshop/findings inheritance
+CCC,conference,icore2026,602,A,exact_acronym,ICORE2026 entry 602 (CCC); exact acronym; no workshop/findings inheritance
+CGO,conference,icore2026,1362,A,exact_acronym,ICORE2026 entry 1362 (CGO); exact acronym; no workshop/findings inheritance
 CHI Conference on Human Factors in Computing Systems,conference,icore2026,1053,A*,reviewed_alias,ICORE2026 entry 1053 (CHI); reviewed alias; no workshop/findings inheritance
+CIDR,conference,icore2026,369,A,exact_acronym,ICORE2026 entry 369 (CIDR); exact acronym; no workshop/findings inheritance
+COLING,conference,icore2026,949,B,exact_acronym,ICORE2026 entry 949 (COLING); exact acronym; no workshop/findings inheritance
+COMPLEXIS,conference,icore2026,2294,C,exact_acronym,ICORE2026 entry 2294 (COMPLEXIS); exact acronym; no workshop/findings inheritance
 Cologne Twente Workshop on Graphs and Combinatorial Optimization,conference,icore2026,319,C,reviewed_alias,ICORE2026 entry 319 (CTW); reviewed alias; no workshop/findings inheritance
 Computer Graphics International,conference,icore2026,335,C,exact_title,ICORE2026 entry 335 (CGI); exact title; no workshop/findings inheritance
 Conference of the European Chapter of the Association for Computational Linguistics,conference,icore2026,468,A,reviewed_alias,ICORE2026 entry 468 (EACL); reviewed alias; no workshop/findings inheritance
@@ -484,6 +500,7 @@ Conference on Algebra and Coalgebra in Computer Science,conference,icore2026,229
 Conference on Computational Complexity,conference,icore2026,602,A,reviewed_alias,ICORE2026 entry 602 (CCC); reviewed alias; no workshop/findings inheritance
 Conference on Computational Natural Language Learning,conference,icore2026,371,B,exact_title,ICORE2026 entry 371 (CoNLL); exact title; no workshop/findings inheritance
 Conference on Empirical Methods in Natural Language Processing (EMNLP),conference,icore2026,448,A*,reviewed_alias,ICORE2026 entry 448 (EMNLP); reviewed alias; no workshop/findings inheritance
+Conference on Human Information Interaction and Retrieval,conference,icore2026,2335,B,reviewed_alias,ICORE2026 entry 2335 (CHIIR); reviewed alias; no workshop/findings inheritance
 Conference on Innovations in Theoretical Computer Science,conference,icore2026,2176,A,reviewed_alias,ICORE2026 entry 2176 (ITCS); reviewed alias; no workshop/findings inheritance
 Conference on Innovative Data Systems Research,conference,icore2026,369,A,exact_title,ICORE2026 entry 369 (CIDR); exact title; no workshop/findings inheritance
 Conference on Learning Theory,conference,icore2026,124,A*,exact_title,ICORE2026 entry 124 (COLT); exact title; no workshop/findings inheritance
@@ -492,11 +509,15 @@ Conference on Local Computer Networks,conference,icore2026,607,B,reviewed_alias,
 "Conference on Privacy, Security and Trust",conference,icore2026,127,C,reviewed_alias,ICORE2026 entry 127 (PST); reviewed alias; no workshop/findings inheritance
 "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",conference,icore2026,611,B,reviewed_alias,ICORE2026 entry 611 (SMC); reviewed alias; no workshop/findings inheritance
 Creativity and Cognition,conference,icore2026,2346,B,exact_title,ICORE2026 entry 2346 (C&C); exact title; no workshop/findings inheritance
+DAC,conference,icore2026,1996,A*,exact_acronym,ICORE2026 entry 1996 (DAC); exact acronym; no workshop/findings inheritance
+DATE,conference,icore2026,421,A,exact_acronym,ICORE2026 entry 421 (DATE); exact acronym; no workshop/findings inheritance
 DCC,conference,icore2026,408,B,exact_acronym,ICORE2026 entry 408 (DCC); exact acronym; no workshop/findings inheritance
-Data,conference,icore2026,2302,C,exact_acronym,ICORE2026 entry 2302 (DATA); exact acronym; no workshop/findings inheritance
+DIMVA,conference,icore2026,565,B,exact_acronym,ICORE2026 entry 565 (DIMVA); exact acronym; no workshop/findings inheritance
 "Design, Automation, and Test in Europe",conference,icore2026,421,A,reviewed_alias,ICORE2026 entry 421 (DATE); reviewed alias; no workshop/findings inheritance
 Designing Interactive Systems Conference,conference,icore2026,422,A,reviewed_alias,ICORE2026 entry 422 (DIS); reviewed alias; no workshop/findings inheritance
 "EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services (MobiQuitous)",conference,icore2026,1131,C,reviewed_alias,ICORE2026 entry 1131 (Mobiquitous); reviewed alias; no workshop/findings inheritance
+EDM,conference,icore2026,446,B,exact_acronym,ICORE2026 entry 446 (EDM); exact acronym; no workshop/findings inheritance
+EWSN,conference,icore2026,497,B,exact_acronym,ICORE2026 entry 497 (EWSN); exact acronym; no workshop/findings inheritance
 Educational Data Mining,conference,icore2026,446,B,exact_title,ICORE2026 entry 446 (EDM); exact title; no workshop/findings inheritance
 Euromicro Conference on Digital System Design (DSD),conference,icore2026,2334,C,reviewed_alias,ICORE2026 entry 2334 (DSD); reviewed alias; no workshop/findings inheritance
 Euromicro Conference on Real-Time Systems (ECRTS),conference,icore2026,463,B,reviewed_alias,ICORE2026 entry 463 (ECRTS); reviewed alias; no workshop/findings inheritance
@@ -509,18 +530,29 @@ European MPI Users' Group Meeting (EuroMPI),conference,icore2026,505,C,reviewed_
 European Symposium on Algorithms,conference,icore2026,511,A,exact_title,ICORE2026 entry 511 (ESA); exact title; no workshop/findings inheritance
 "European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN)",conference,icore2026,512,B,reviewed_alias,ICORE2026 entry 512 (ESANN); reviewed alias; no workshop/findings inheritance
 European Symposium on Research in Computer Security,conference,icore2026,515,A,exact_title,ICORE2026 entry 515 (ESORICS); exact title; no workshop/findings inheritance
+FAST,conference,icore2026,1839,A,exact_acronym,ICORE2026 entry 1839 (FAST); exact acronym; no workshop/findings inheritance
+FMCAD,conference,icore2026,2196,B,exact_acronym,ICORE2026 entry 2196 (FMCAD); exact acronym; no workshop/findings inheritance
+FOCS,conference,icore2026,745,A*,exact_acronym,ICORE2026 entry 745 (FOCS); exact acronym; no workshop/findings inheritance
+FUSION,conference,icore2026,1072,C,exact_acronym,ICORE2026 entry 1072 (FUSION); exact acronym; no workshop/findings inheritance
 Formal Methods in Computer-Aided Design,conference,icore2026,2196,B,exact_title,ICORE2026 entry 2196 (FMCAD); exact title; no workshop/findings inheritance
 Forum on specification and Design Languages,conference,icore2026,544,C,exact_title,ICORE2026 entry 544 (FDL); exact title; no workshop/findings inheritance
 Frontiers in Education,conference,icore2026,2027,C,exact_title,ICORE2026 entry 2027 (FIE); exact title; no workshop/findings inheritance
+GECCO,conference,icore2026,556,A,exact_acronym,ICORE2026 entry 556 (GECCO); exact acronym; no workshop/findings inheritance
 Genetic and Evolutionary Computation Conference (GECCO),conference,icore2026,556,A,reviewed_alias,ICORE2026 entry 556 (GECCO); reviewed alias; no workshop/findings inheritance
 Globecom,conference,icore2026,2030,B,exact_acronym,ICORE2026 entry 2030 (GLOBECOM); exact acronym; no workshop/findings inheritance
 Graph Drawing,conference,icore2026,572,A,exact_title,ICORE2026 entry 572 (GD); exact title; no workshop/findings inheritance
 Graphics Interface,conference,icore2026,573,B,exact_title,ICORE2026 entry 573 (GI); exact title; no workshop/findings inheritance
+HRI,conference,icore2026,2310,A*,exact_acronym,ICORE2026 entry 2310 (HRI); exact acronym; no workshop/findings inheritance
+HotOS,conference,icore2026,1845,A,exact_acronym,ICORE2026 entry 1845 (HotOS); exact acronym; no workshop/findings inheritance
 Human-Agent Interaction,conference,icore2026,2215,B,exact_title,ICORE2026 entry 2215 (HAI); exact title; no workshop/findings inheritance
 IAPR International Conference on Document Analysis and Recognition (ICDAR),conference,icore2026,2047,A,reviewed_alias,ICORE2026 entry 2047 (ICDAR); reviewed alias; no workshop/findings inheritance
 ICCC,conference,icore2026,2199,C,exact_acronym,ICORE2026 entry 2199 (ICCC); exact acronym; no workshop/findings inheritance
+ICLR,conference,icore2026,2273,A*,exact_acronym,ICORE2026 entry 2273 (ICLR); exact acronym; no workshop/findings inheritance
+ICRA,conference,icore2026,2051,A*,exact_acronym,ICORE2026 entry 2051 (ICRA); exact acronym; no workshop/findings inheritance
+ICSE,conference,icore2026,1209,A*,exact_acronym,ICORE2026 entry 1209 (ICSE); exact acronym; no workshop/findings inheritance
 IEEE ... International Conference on Cloud Computing,conference,icore2026,631,B,exact_title,ICORE2026 entry 631 (CLOUD); exact title; no workshop/findings inheritance
 IEEE Annual International Computer Software and Applications Conference (COMPSAC),conference,icore2026,871,B,reviewed_alias,ICORE2026 entry 871 (COMPSAC); reviewed alias; no workshop/findings inheritance
+IEEE Computer Security Foundations Workshop (CSFW),conference,icore2026,599,A,reviewed_alias,ICORE2026 entry 599 (CSF); reviewed alias; no workshop/findings inheritance
 IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings,conference,icore2026,604,A*,reviewed_alias,ICORE2026 entry 604 (CVPR); reviewed alias; no workshop/findings inheritance
 IEEE Conference on Computer Communications (INFOCOM),conference,icore2026,2074,A*,reviewed_alias,ICORE2026 entry 2074 (INFOCOM); reviewed alias; no workshop/findings inheritance
 IEEE Conference on Games (CoG),conference,icore2026,732,C,reviewed_alias,ICORE2026 entry 732 (COG); reviewed alias; no workshop/findings inheritance
@@ -532,6 +564,7 @@ IEEE European Test Symposium (ETS),conference,icore2026,2316,B,reviewed_alias,IC
 IEEE Frontiers in Education Conference (FIE),conference,icore2026,2027,C,reviewed_alias,ICORE2026 entry 2027 (FIE); reviewed alias; no workshop/findings inheritance
 IEEE Global Engineering Education Conference (EDUCON),conference,icore2026,2347,C,reviewed_alias,ICORE2026 entry 2347 (EDUCON); reviewed alias; no workshop/findings inheritance
 IEEE Information Theory Workshop (ITW),conference,icore2026,830,B,reviewed_alias,ICORE2026 entry 830 (ITW); reviewed alias; no workshop/findings inheritance
+IEEE Intelligent Vehicles Symposium,conference,icore2026,2062,B,reviewed_alias,ICORE2026 entry 2062 (IEEE-IV); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Advanced Learning Technologies (ICALT),conference,icore2026,628,B,reviewed_alias,ICORE2026 entry 628 (ICALT); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS),conference,icore2026,92,B,reviewed_alias,ICORE2026 entry 92 (AVSS); reviewed alias; no workshop/findings inheritance
 IEEE International Conference on Big Data (BigData),conference,icore2026,2274,B,reviewed_alias,ICORE2026 entry 2274 (BigData); reviewed alias; no workshop/findings inheritance
@@ -604,6 +637,7 @@ IEEE International Workshop on Multimedia Signal Processing (MMSP),conference,ic
 IEEE Pacific Rim International Symposium on Dependable Computing (PRDC),conference,icore2026,1662,C,reviewed_alias,ICORE2026 entry 1662 (PRDC); reviewed alias; no workshop/findings inheritance
 IEEE Pacific Visualization Conference (PacificVis),conference,icore2026,724,B,reviewed_alias,ICORE2026 entry 724 (PacificVis); reviewed alias; no workshop/findings inheritance
 IEEE Pacific Visualization Symposium,conference,icore2026,724,B,reviewed_alias,ICORE2026 entry 724 (PacificVis); reviewed alias; no workshop/findings inheritance
+IEEE RO-MAN,conference,icore2026,2345,B,reviewed_alias,ICORE2026 entry 2345 (RO-MAN); reviewed alias; no workshop/findings inheritance
 IEEE Real-Time Systems Symposium (RTSS),conference,icore2026,1701,A,reviewed_alias,ICORE2026 entry 1701 (RTSS); reviewed alias; no workshop/findings inheritance
 IEEE Real-Time and Embedded Technology and Applications Symposium (RTAS),conference,icore2026,725,A,reviewed_alias,ICORE2026 entry 725 (RTAS); reviewed alias; no workshop/findings inheritance
 IEEE Region 10 Conference (TENCON),conference,icore2026,756,C,reviewed_alias,ICORE2026 entry 756 (Tencon); reviewed alias; no workshop/findings inheritance
@@ -636,7 +670,11 @@ IFIP Networking Conference (IFIP Networking),conference,icore2026,806,B,reviewed
 IFIP/IEEE International Conference on Performance Evaluation and Modeling in Wired and Wireless Networks (PEMWN),conference,icore2026,2306,C,reviewed_alias,ICORE2026 entry 2306 (PEMWN); reviewed alias; no workshop/findings inheritance
 IFIP/IEEE International Symposium on Integrated Network Management (IM),conference,icore2026,812,B,reviewed_alias,ICORE2026 entry 812 (IM); reviewed alias; no workshop/findings inheritance
 INTERNATIONAL CONFERENCE ON MULTIMODAL INTERACTION,conference,icore2026,1144,B,reviewed_alias,ICORE2026 entry 1144 (ICMI); reviewed alias; no workshop/findings inheritance
+INTERSPEECH,conference,icore2026,494,A,exact_acronym,ICORE2026 entry 494 (Interspeech); exact acronym; no workshop/findings inheritance
+ISRR,conference,icore2026,1410,C,exact_acronym,ICORE2026 entry 1410 (ISRR); exact acronym; no workshop/findings inheritance
 ITCS,conference,icore2026,2176,A,exact_acronym,ICORE2026 entry 2176 (ITCS); exact acronym; no workshop/findings inheritance
+ITP,conference,icore2026,1245,B,exact_acronym,ICORE2026 entry 1245 (ITP); exact acronym; no workshop/findings inheritance
+Intelligent Virtual Agents,conference,icore2026,849,B,exact_title,ICORE2026 entry 849 (IVA); exact title; no workshop/findings inheritance
 International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS),conference,icore2026,2258,A,reviewed_alias,ICORE2026 entry 2258 (ASSETS); reviewed alias; no workshop/findings inheritance
 International ACM SIGGROUP Conference on Supporting Group Work (GROUP),conference,icore2026,57,B,reviewed_alias,ICORE2026 entry 57 (Group); reviewed alias; no workshop/findings inheritance
 International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR),conference,icore2026,29,A*,reviewed_alias,ICORE2026 entry 29 (SIGIR); reviewed alias; no workshop/findings inheritance
@@ -678,6 +716,7 @@ International Conference on High Performance Computing in Asia-Pacific Region (H
 International Conference on Human-Agent Interaction (HAI),conference,icore2026,2215,B,reviewed_alias,ICORE2026 entry 2215 (HAI); reviewed alias; no workshop/findings inheritance
 International Conference on Human-Computer Interaction with Mobile Devices and Services (MobileHCI),conference,icore2026,1054,B,reviewed_alias,ICORE2026 entry 1054 (MobileHCI); reviewed alias; no workshop/findings inheritance
 International Conference on Indoor Positioning and Indoor Navigation,conference,icore2026,2244,C,exact_title,ICORE2026 entry 2244 (IPIN); exact title; no workshop/findings inheritance
+International Conference on Information Fusion,conference,icore2026,1072,C,exact_title,ICORE2026 entry 1072 (FUSION); exact title; no workshop/findings inheritance
 International Conference on Information Fusion (FUSION),conference,icore2026,1072,C,reviewed_alias,ICORE2026 entry 1072 (FUSION); reviewed alias; no workshop/findings inheritance
 International Conference on Information Integration and Web-based Applications & Services (iiWAS),conference,icore2026,822,C,reviewed_alias,ICORE2026 entry 822 (IIWAS); reviewed alias; no workshop/findings inheritance
 International Conference on Information Systems Security and Privacy (ICISSP),conference,icore2026,2234,C,reviewed_alias,ICORE2026 entry 2234 (ICISSP); reviewed alias; no workshop/findings inheritance
@@ -705,6 +744,7 @@ International Conference on Quality of Multimedia Experience (QoMEX),conference,
 International Conference on Research Challenges in Information Science (RCIS),conference,icore2026,1192,B,reviewed_alias,ICORE2026 entry 1192 (RCIS); reviewed alias; no workshop/findings inheritance
 International Conference on Scalable Scientific Data Management (SSDBM),conference,icore2026,1197,B,reviewed_alias,ICORE2026 entry 1197 (SSDBM); reviewed alias; no workshop/findings inheritance
 "International Conference on Simulation and Modeling Methodologies, Technologies and Applications",conference,icore2026,2298,C,exact_title,ICORE2026 entry 2298 (SIMULTECH); exact title; no workshop/findings inheritance
+International Conference on Software Engineering,conference,icore2026,1209,A*,exact_title,ICORE2026 entry 1209 (ICSE); exact title; no workshop/findings inheritance
 International Conference on Supercomputing,conference,icore2026,30,A,reviewed_alias,ICORE2026 entry 30 (ICS); reviewed alias; no workshop/findings inheritance
 "International Conference on Tangible, Embedded, and Embodied Interaction (TEI)",conference,icore2026,1798,B,reviewed_alias,ICORE2026 entry 1798 (TEI); reviewed alias; no workshop/findings inheritance
 International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS),conference,icore2026,2299,C,reviewed_alias,ICORE2026 entry 2299 (VEHITS); reviewed alias; no workshop/findings inheritance
@@ -744,11 +784,13 @@ International Workshop on Data Management on New Hardware (DaMoN),conference,ico
 International Workshop on Quality of Service,conference,icore2026,717,B,reviewed_alias,ICORE2026 entry 717 (IWQoS); reviewed alias; no workshop/findings inheritance
 International Workshop on Software and Compilers for Embedded Systems (SCOPES),conference,icore2026,1529,C,reviewed_alias,ICORE2026 entry 1529 (SCOPES); reviewed alias; no workshop/findings inheritance
 International World Wide Web Conference (WWW),conference,icore2026,1548,A*,reviewed_alias,ICORE2026 entry 1548 (WWW); reviewed alias; no workshop/findings inheritance
+Internet Measurement Conference,conference,icore2026,1551,A,exact_title,ICORE2026 entry 1551 (IMC); exact title; no workshop/findings inheritance
 Interspeech (USB),conference,icore2026,494,A,reviewed_alias,ICORE2026 entry 494 (Interspeech); reviewed alias; no workshop/findings inheritance
 Language Resources and Evaluation Conference (LREC),conference,icore2026,2092,B,reviewed_alias,ICORE2026 entry 2092 (LREC); reviewed alias; no workshop/findings inheritance
 National Conference on Artificial Intelligence,conference,icore2026,1629,A*,reviewed_alias,ICORE2026 entry 1629 (AAAI); reviewed alias; no workshop/findings inheritance
 Network and Distributed System Security Symposium,conference,icore2026,1840,A*,reviewed_alias,ICORE2026 entry 1840 (NDSS); reviewed alias; no workshop/findings inheritance
 New Security Paradigms Workshop,conference,icore2026,1642,C,exact_title,ICORE2026 entry 1642 (NSPW); exact title; no workshop/findings inheritance
+OSDI,conference,icore2026,1842,A*,exact_acronym,ICORE2026 entry 1842 (OSDI); exact acronym; no workshop/findings inheritance
 Operating Systems Design and Implementation,conference,icore2026,1842,A*,reviewed_alias,ICORE2026 entry 1842 (OSDI); reviewed alias; no workshop/findings inheritance
 Pacific-Asia Conference on Knowledge Discovery and Data Mining,conference,icore2026,1667,B,exact_title,ICORE2026 entry 1667 (PAKDD); exact title; no workshop/findings inheritance
 Picture Coding Symposium,conference,icore2026,1331,C,reviewed_alias,ICORE2026 entry 1331 (PCS); reviewed alias; no workshop/findings inheritance
@@ -760,6 +802,9 @@ Proceedings - International Conference on Pattern Recognition/Proceedings/Intern
 Proceedings - International Symposium on Computer Architecture/Proceedings,conference,icore2026,32,A*,reviewed_alias,ICORE2026 entry 32 (ISCA); reviewed alias; no workshop/findings inheritance
 "Proceedings - International Symposium on Mixed and Augmented Reality, ISMAR",conference,icore2026,785,A*,reviewed_alias,ICORE2026 entry 785 (ISMAR); reviewed alias; no workshop/findings inheritance
 Proceedings of the ... ACM-IEEE International Symposium on Empirical Software Engineering and Measurement/International Symposium on Empirical Software Engineering and Measurement,conference,icore2026,1376,A,reviewed_alias,ICORE2026 entry 1376 (ESEM); reviewed alias; no workshop/findings inheritance
+Proceedings of the 35th International Conference on Computer-Aided Design,conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+Proceedings of the 39th International Conference on Computer-Aided Design,conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
+Proceedings of the 43rd IEEE/ACM International Conference on Computer-Aided Design,conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 Proceedings of the AAAI Conference on Artificial Intelligence,conference,icore2026,1629,A*,reviewed_alias,ICORE2026 entry 1629 (AAAI); reviewed alias; no workshop/findings inheritance
 Proceedings of the AAAI Conference on Human Computation and Crowdsourcing,conference,icore2026,2264,B,reviewed_alias,ICORE2026 entry 2264 (HCOMP); reviewed alias; no workshop/findings inheritance
 Proceedings of the AAAI/ACM Conference on AI Ethics and Society,conference,icore2026,2354,C,reviewed_alias,ICORE2026 entry 2354 (AIES); reviewed alias; no workshop/findings inheritance
@@ -767,26 +812,32 @@ Proceedings of the Annual Meeting of the Cognitive Science Society,conference,ic
 Proceedings of the CGO/Proceedings of the ... CGO,conference,icore2026,1362,A,reviewed_alias,ICORE2026 entry 1362 (CGO); reviewed alias; no workshop/findings inheritance
 Proceedings of the International AAAI Conference on Web and Social Media,conference,icore2026,2169,A,reviewed_alias,ICORE2026 entry 2169 (ICWSM); reviewed alias; no workshop/findings inheritance
 Proceedings of the International Conference on Automated Planning and Scheduling,conference,icore2026,919,A*,reviewed_alias,ICORE2026 entry 919 (ICAPS); reviewed alias; no workshop/findings inheritance
+Proceedings of the International Conference on Computer-Aided Design,conference,icore2026,783,A,reviewed_alias,ICORE2026 entry 783 (ICCAD); reviewed alias; no workshop/findings inheritance
 Proceedings of the International Conference on Parallel Processing,conference,icore2026,1167,B,reviewed_alias,ICORE2026 entry 1167 (ICPP); reviewed alias; no workshop/findings inheritance
 Proceedings of the International Symposium on Combinatorial Search,conference,icore2026,2212,B,reviewed_alias,ICORE2026 entry 2212 (SoCS); reviewed alias; no workshop/findings inheritance
 Proceedings of the conference - Association for Computational Linguistics. Meeting,conference,icore2026,196,A*,reviewed_alias,ICORE2026 entry 196 (ACL); reviewed alias; no workshop/findings inheritance
 Proceedings/Proceedings - International Symposium on Software Reliability Engineering,conference,icore2026,1411,A,reviewed_alias,ICORE2026 entry 1411 (ISSRE); reviewed alias; no workshop/findings inheritance
 Proceedings/Proceedings of the ... International Conference on Software Engineering and Knowledge Engineering,conference,icore2026,1212,C,reviewed_alias,ICORE2026 entry 1212 (SEKE); reviewed alias; no workshop/findings inheritance
+RAID,conference,icore2026,1408,A,exact_acronym,ICORE2026 entry 1408 (RAID); exact acronym; no workshop/findings inheritance
 SIAM International Conference on Data Mining,conference,icore2026,1727,A,exact_title,ICORE2026 entry 1727 (SDM); exact title; no workshop/findings inheritance
 SIGGRAPH Asia Conference Papers,conference,icore2026,957,A*,reviewed_alias,ICORE2026 entry 957 (SiggraphA); reviewed alias; no workshop/findings inheritance
+SODA,conference,icore2026,80,A*,exact_acronym,ICORE2026 entry 80 (SODA); exact acronym; no workshop/findings inheritance
 Symposium On Usable Privacy and Security,conference,icore2026,2167,A,exact_title,ICORE2026 entry 2167 (SOUPS); exact title; no workshop/findings inheritance
 Symposium on Code Generation and Optimization,conference,icore2026,1362,A,reviewed_alias,ICORE2026 entry 1362 (CGO); reviewed alias; no workshop/findings inheritance
 Symposium on Computer Animation,conference,icore2026,42,B,reviewed_alias,ICORE2026 entry 42 (SCA); reviewed alias; no workshop/findings inheritance
 Symposium on Dynamic Languages (DLS),conference,icore2026,439,C,reviewed_alias,ICORE2026 entry 439 (DLS); reviewed alias; no workshop/findings inheritance
+Symposium on Geometry Processing,conference,icore2026,1784,B,exact_title,ICORE2026 entry 1784 (SGP); exact title; no workshop/findings inheritance
 The Association for Computational Linguistics,conference,icore2026,196,A*,reviewed_alias,ICORE2026 entry 196 (ACL); reviewed alias; no workshop/findings inheritance
 Tools and Algorithms for Construction and Analysis of Systems,conference,icore2026,1818,A,exact_title,ICORE2026 entry 1818 (TACAS); exact title; no workshop/findings inheritance
+UAI,conference,icore2026,346,A,exact_acronym,ICORE2026 entry 346 (UAI); exact acronym; no workshop/findings inheritance
+UIST,conference,icore2026,66,A*,exact_acronym,ICORE2026 entry 66 (UIST); exact acronym; no workshop/findings inheritance
 USENIX Annual Technical Conference,conference,icore2026,1838,A,exact_title,ICORE2026 entry 1838 (USENIX); exact title; no workshop/findings inheritance
 USENIX Security Symposium,conference,icore2026,1841,A*,exact_title,ICORE2026 entry 1841 (USENIX-Security); exact title; no workshop/findings inheritance
+WACV,conference,icore2026,763,A,exact_acronym,ICORE2026 entry 763 (WACV); exact acronym; no workshop/findings inheritance
 Workshop on Algorithm Engineering and Experiments (ALENEX),conference,icore2026,1870,A,reviewed_alias,ICORE2026 entry 1870 (ALENEX); reviewed alias; no workshop/findings inheritance
 Workshop on Algorithms and Models for the Web-Graph,conference,icore2026,1873,C,reviewed_alias,ICORE2026 entry 1873 (WAW); reviewed alias; no workshop/findings inheritance
+Workshop on Hot Topics in Operating Systems,conference,icore2026,1845,A,reviewed_alias,ICORE2026 entry 1845 (HotOS); reviewed alias; no workshop/findings inheritance
 Workshop on Programming Languages and Operating Systems (PLOS),conference,icore2026,1927,C,reviewed_alias,ICORE2026 entry 1927 (PLOS); reviewed alias; no workshop/findings inheritance
-eScience,conference,icore2026,648,B,exact_acronym,ICORE2026 entry 648 (e-Science); exact acronym; no workshop/findings inheritance
-mAbs,conference,icore2026,1506,C,exact_acronym,ICORE2026 entry 1506 (MABS); exact acronym; no workshop/findings inheritance
 neural information processing systems,conference,icore2026,98,A*,reviewed_alias,ICORE2026 entry 98 (NeurIPS); reviewed alias; no workshop/findings inheritance
 ACM Computing Surveys,journal,scimago2025,23038,Q1,issn+title,scimago2025 journal 23038; issn+title
 ACM SIGCOMM Computer Communication Review,journal,scimago2025,13683,Q1,issn,scimago2025 journal 13683; issn
