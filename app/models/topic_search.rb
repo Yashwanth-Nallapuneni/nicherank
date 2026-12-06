@@ -41,7 +41,7 @@ class TopicSearch
     own = cached("professor", professor.id) do
       score(nearest(PROFESSOR_CANDIDATES, scope.where(id: professor.authorships.select(:paper_id))), gate: false)
     end
-    papers = Paper.where(id: own.hits.map(&:paper_id)).for_listing.includes(:venue_ratings).index_by(&:id)
+    papers = Paper.where(id: own.hits.map(&:paper_id)).for_table.index_by(&:id)
     own.hits.filter_map { |hit| [papers[hit.paper_id], hit.score] if papers[hit.paper_id] }
   end
 

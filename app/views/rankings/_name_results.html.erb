@@ -10,7 +10,7 @@
   <section class="profile-publications" aria-labelledby="name-publications-heading">
     <h2 id="name-publications-heading">Recent publications by <%= professor.name %></h2>
     <p><%= link_to "View all publications", publications_professor_path(professor, profile_state) %></p>
-    <%= render "professors/publications_table" %>
+    <%= render "professors/publications_table", profile_params: profile_state, track_faculty_page: true %>
   </section>
   <%= render "faculty_in_papers" %>
   <p class="notice sr-only" data-faculty-page-status role="status"></p>

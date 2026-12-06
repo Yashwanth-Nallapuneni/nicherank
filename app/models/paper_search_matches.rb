@@ -44,7 +44,7 @@ class PaperSearchMatches
     number = page.clamp(1, pages)
     evidence = evidence.slice(*ordered.slice((number - 1) * FACULTY_PAGE_SIZE, FACULTY_PAGE_SIZE))
     professors = Professor.where(id: evidence.keys).includes(:university).index_by(&:id)
-    papers = Paper.for_listing.where(id: evidence.values.flatten).index_by(&:id)
+    papers = Paper.for_listing.where(id: evidence.values.flatten).preload(:professors).index_by(&:id)
     matches = evidence.filter_map do |professor_id, ids|
       professor = professors[professor_id]
       matching_papers = ids.filter_map { |id| papers[id] }
@@ -61,7 +61,7 @@ class PaperSearchMatches
     number = page.clamp(1, pages)
     rows = rows.slice((number - 1) * FACULTY_PAGE_SIZE, FACULTY_PAGE_SIZE) || []
     evidence = rows.to_h { |row| [row.professor.id, row.contributions.first(EVIDENCE_LIMIT).map { |c| c.paper.id }] }
-    papers = Paper.for_listing.where(id: evidence.values.flatten).index_by(&:id)
+    papers = Paper.for_listing.where(id: evidence.values.flatten).preload(:professors).index_by(&:id)
     matches = rows.map { |row| FacultyMatch.new(row.professor, evidence[row.professor.id].filter_map { |id| papers[id] }, row) }
     FacultyPage.new(matches, number, pages)
   end

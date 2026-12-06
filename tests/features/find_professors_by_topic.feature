@@ -63,5 +63,6 @@ Feature: Find professors working on a research topic
     Then I should see "Researchers similar to Alice Researcher"
     And "Carol Systems" should be the top professor for the topic
     And I should see "Coauthored 1 paper"
-    When I follow "Alice Researcher"
+    And "Imitation learning from human video" should list "Alice Researcher" and "Carol Systems" as faculty authors
+    When I open "Alice Researcher" from the faculty matches
     Then "Carol Systems" should be the most similar professor

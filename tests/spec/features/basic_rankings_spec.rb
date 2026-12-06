@@ -269,6 +269,8 @@ RSpec.describe "Basic university ranking stories", type: :feature do
   end
 
   it "shows a professor's papers within the selected areas and years (story 11)" do
+    coauthor = professors.fetch(:ben)
+    Authorship.create!(professor: coauthor, paper: Paper.find_by!(title: "Neural models"))
     open_rankings(areas: ["Machine learning"])
     expand_northbridge
 
@@ -288,6 +290,9 @@ RSpec.describe "Basic university ranking stories", type: :feature do
           expect(page).to have_css('[data-testid="paper-year"]', exact_text: year.to_s)
           expect(page).to have_css('[data-testid="paper-venue"]', exact_text: "NeurIPS")
         end
+      end
+      within('[data-testid="professor-paper"]', text: "Neural models") do
+        expect(all('[data-testid="paper-author"] a:first-child').map(&:text)).to eq([professors.fetch(:alice).name, coauthor.name])
       end
       expect(page).to have_no_css('[data-testid="paper-title"]', exact_text: "Neural baselines")
       expect(page).to have_no_css('[data-testid="paper-title"]', exact_text: "Query planning")

@@ -28,10 +28,10 @@
       <% school_path = root_path(search_state.except(:topic_faculty_page).merge(search_school: match.professor.university_id)) %>
       <% if @related_professor %>
         <%= render "professors/search_result", professor: match.professor, related: match, matching_papers: [match.shared_paper].compact,
-                   profile_path: professor_path(match.professor, card_state), school_path: %>
+                   profile_path: professor_path(match.professor, card_state), school_path:, author_params: card_state %>
       <% else %>
         <%= render "professors/search_result", professor: match.professor, topic: match.topic, matching_papers: match.papers,
-                   profile_path: professor_path(match.professor, card_state), school_path: %>
+                   profile_path: professor_path(match.professor, card_state), school_path:, author_params: card_state %>
       <% end %>
     <% end %>
   </ul>

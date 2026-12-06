@@ -10,6 +10,7 @@ class Paper < ApplicationRecord
 
   # Result tables do not display abstracts or other large imported text fields.
   scope :for_listing, -> { select(:id, :openalex_id, :title, :year, :paper_type, :venue, :doi) }
+  scope :for_table, -> { for_listing.preload(:venue_ratings, professors: :university) }
 
   SEARCH_LIMIT = 50
   COUNT_CAP = 1000
@@ -85,11 +86,10 @@ class Paper < ApplicationRecord
 
   # One page (SEARCH_LIMIT papers) of matches, best first, with authors loaded.
   def self.search(query, page: 1, sort: "relevance", venue_rating: nil, years: nil)
-    matching(query).for_search(venue_rating:, years:).for_listing
+    matching(query).for_search(venue_rating:, years:).for_table
       .order(keyword_order(query, sort))
       .limit(SEARCH_LIMIT)
       .offset((page - 1) * SEARCH_LIMIT)
-      .includes(:venue_ratings, professors: :university)
   end
 
   # Ids of the first COUNT_CAP + 1 matches in the order `search` lists them (the extra id only
@@ -206,11 +206,10 @@ class Paper < ApplicationRecord
     return none if ids.empty?
 
     position = sanitize_sql_array(["array_position(ARRAY[?]::bigint[], papers.id)", ids])
-    where(id: ids).for_listing
+    where(id: ids).for_table
       .order(Arel.sql([sort_order(sort), position].compact.join(", ")))
       .limit(SEARCH_LIMIT)
       .offset((page - 1) * SEARCH_LIMIT)
-      .includes(:venue_ratings, professors: :university)
   end
 
   # The query's Voyage embedding, cached so repeating a search costs no API call.

@@ -45,7 +45,7 @@
       <div class="table-scroll" role="region" aria-labelledby="matching-papers-heading" tabindex="0">
         <table data-testid="paper-results" class="papers-table papers-table--authors" role="table">
           <thead role="rowgroup">
-            <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col" role="columnheader">Venue</th></tr>
+            <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader">Faculty authors</th><th scope="col" role="columnheader">Venue</th></tr>
           </thead>
           <tbody role="rowgroup">
             <% @papers.each do |paper| %>
@@ -58,14 +58,8 @@
                   <% end %>
                 </td>
                 <td class="paper-authorship" role="cell">
-                  <ul class="paper-authors">
-                    <% paper.professors.each do |professor| %>
-                      <li data-testid="paper-author" class="author-cols">
-                        <%= link_to professor.name, professor_path(professor, search_state.merge(page: @page, paper_result: paper.id)), data: { faculty_page_link: true } %>
-                        <%= link_to professor.university.name, school_rankings_path(professor.university) %>
-                      </li>
-                    <% end %>
-                  </ul>
+                  <%= render "papers/faculty_authors", paper:, profile_params: search_state.merge(page: @page, paper_result: paper.id),
+                             track_faculty_page: true %>
                 </td>
                 <td class="paper-venue" role="cell"><%= render "papers/venue", paper: paper %></td>
               </tr>

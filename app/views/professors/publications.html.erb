@@ -6,6 +6,6 @@
       <p class="metadata">Papers included in rankings · <%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %></p>
     <% end %>
     <%= render "publication_filters" %>
-    <%= render "publications_table" %>
+    <%= render "publications_table", profile_params: profile_page_params %>
   </section>
 </div>

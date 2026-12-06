@@ -18,25 +18,33 @@ class RelatedFaculty
 
   def all = matches_for(ranked_ids)
 
+  def schools
+    University.where(id: Professor.where(id: ranked_ids).select(:university_id)).order(:name, :id).to_a
+  end
+
   private
 
   def ranked_ids
-    ids = shared_works.sort_by { |id, works| [-works.size, id] }.first(LIMIT).map(&:first)
-    ids.concat(similar_ids(excluding: ids, limit: LIMIT - ids.size)) if ids.size < LIMIT
-    ids
+    @ranked_ids ||= begin
+      ids = shared_works.sort_by { |id, works| [-works.size, id] }.first(LIMIT).map(&:first)
+      ids.concat(similar_ids(excluding: ids, limit: LIMIT - ids.size)) if ids.size < LIMIT
+      ids
+    end
   end
 
   def matches_for(shown)
     shared = shared_works
     faculty = Professor.where(id: shown).includes(:university).index_by(&:id)
     papers = Paper.for_listing.where(id: shared.values_at(*shown).compact.flatten).index_by(&:id)
-    shown.filter_map do |id|
+    matches = shown.filter_map do |id|
       next unless (professor = faculty[id])
 
       works = shared.fetch(id, [])
       latest = works.filter_map { |work| papers[work] }.max_by { |paper| [paper.year.to_i, paper.id] }
       Match.new(professor, works.size, latest)
     end
+    ActiveRecord::Associations::Preloader.new(records: matches.filter_map(&:shared_paper), associations: :professors).call
+    matches
   end
 
   def shared_works

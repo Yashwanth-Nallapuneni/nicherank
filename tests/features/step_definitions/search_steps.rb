@@ -139,6 +139,10 @@ Then("I should see the professor profile for {string}") do |name|
   expect(page).to have_css("h1", exact_text: name)
 end
 
+When("I open {string} from the faculty matches") do |name|
+  within(find("#faculty-matches h3", exact_text: name)) { click_link name }
+end
+
 Then("I should see {string} from {string} in the faculty matches") do |name, university|
   within(find('#faculty-matches [data-testid="faculty-result"]', text: name)) do
     expect(page).to have_link(name)
@@ -147,7 +151,7 @@ Then("I should see {string} from {string} in the faculty matches") do |name, uni
 end
 
 Then("I should see {string} with {string} in the matching faculty") do |name, title|
-  within(find('#faculty-in-papers [data-testid="faculty-result"]', text: name)) do
+  within(find("#faculty-in-papers h3", exact_text: name).ancestor('[data-testid="faculty-result"]')) do
     expect(page).to have_link(name)
     expect(page).to have_link(title)
   end
