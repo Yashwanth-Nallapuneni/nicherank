@@ -15,7 +15,11 @@ class ProfessorsController < ApplicationController
   end
 
   def publications
-    @papers = publications_for_professor.load
+    papers = publications_for_professor.to_a
+    versions = Paper.collapse_versions(papers.map(&:id))
+    by_id = papers.index_by(&:id)
+    @papers = papers.select { |paper| versions.copies.key?(paper.id) }
+    @publication_versions = versions.copies.transform_values { |ids| by_id.values_at(*ids) }
   end
 
   private
@@ -28,11 +32,11 @@ class ProfessorsController < ApplicationController
     end
     @professor = Professor.includes(:university).find(params[:id])
     @filters = RankingFilters.new(params)
-    @ranking_publications = params[:publication_scope] == "ranking" || !@filters.all_areas?
-    @publication_years_filtered = @filters.years != (RankingFilters::FIRST_YEAR..Date.current.year)
+    @publication_years_filtered = @filters.years_filtered?
     @saved_view = params[:view] == "saved"
     query = params[:q].strip.first(RankingsController::MAX_QUERY).presence if params[:q].is_a?(String)
     @query = query.to_s
+    @ranking_publications = params[:publication_scope] == "ranking" || (query.blank? && !@filters.all_areas?)
     paper_result = Integer(params[:paper_result], exception: false)
     @return_paper_id = paper_result if query && paper_result&.positive?
     @faculty_return = {
@@ -47,6 +51,7 @@ class ProfessorsController < ApplicationController
       q: query,
       search_school: (Integer(params[:search_school], exception: false) if from_search_results),
       topic_faculty_page: (Integer(params[:topic_faculty_page], exception: false)&.clamp(1, 10_000) if from_search_results),
+      topic_school_page: (Integer(params[:topic_school_page], exception: false)&.clamp(1, 10_000) if from_search_results),
       sort: (params[:sort].presence_in(Paper::SORTS.keys) if from_search_results),
       page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if from_search_results)
     ).compact
@@ -62,9 +67,7 @@ class ProfessorsController < ApplicationController
   def publications_for_professor
     return Ranking.new(@filters).papers_for(@professor) if @ranking_publications
 
-    papers = @professor.papers.with_venue_rating(@filters.venue_rating)
-    papers = papers.where(year: @filters.years) if @publication_years_filtered
-    papers.for_listing.includes(:venue_ratings).order(Arel.sql("papers.year DESC NULLS LAST"), :title, :id)
+    @professor.listed_publications(@filters)
   end
 
   # The professor's papers on the searched topic; nil, with a notice, when search by meaning is unavailable.

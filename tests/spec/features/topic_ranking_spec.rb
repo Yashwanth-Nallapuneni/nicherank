@@ -67,6 +67,25 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     end
   end
 
+  it "returns to the same school page after exploring a school's faculty profile" do
+    stub_const("RankingsController::SCHOOLS_PER_PAGE", 1)
+    second_school = University.create!(openalex_id: "I950002", name: "Southfield University")
+    bob = professor_named("Bob Newcomer")
+    bob.update!(university: second_school)
+    paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
+    search(topic_query)
+
+    expect(page).to have_text("Showing 1–1 of 2 matching schools")
+    click_link "Next schools"
+    expect(page).to have_text("Showing 2–2 of 2 matching schools")
+    click_link "View matching faculty"
+    within("#faculty-in-papers") { click_link bob.name }
+    click_link "Back to matching faculty"
+    click_link "Back to schools"
+    expect(page).to have_text("Showing 2–2 of 2 matching schools")
+    expect(page).to have_css('#topic-schools h3', exact_text: second_school.name)
+  end
+
   it "lists faculty from the matching papers when the query matches no research" do
     reranker_scores("Imitation learning from human video" => 0.3, "Query optimization for column stores" => 0.2)
     search(topic_query)
@@ -131,10 +150,14 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
   it "lists preprints and other venues when opening publications from a name search" do
     paper_by(alice, "Robot learning without a simulator", concept_vector(0)).update!(paper_type: "preprint", venue: "arXiv")
     paper_by(alice, "Open questions in robot learning", concept_vector(0)).update!(paper_type: "article", venue: "Research notes")
+    paper_by(professor_named("Bob Newcomer"), "A different robotics paper", concept_vector(0))
     VenueRating.create!(venue: "NeurIPS", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
+    expect(Paper).not_to receive(:hybrid_versions)
     search(alice.name)
-    within("#faculty-matches") { click_link alice.name }
-    click_link "Publications", exact: true
+    expect(page).to have_css("h2", text: "Recent publications by Alice Researcher")
+    expect(page).to have_no_link("A different robotics paper")
+    expect(page).to have_no_css('[data-testid="paper-results"]')
+    click_link "View all publications"
 
     within('[data-testid="professor-papers"]') do
       expect(page).to have_link("Robot learning without a simulator")
@@ -198,7 +221,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_no_link("Next faculty page")
     click_link "Publications"
     expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
-    expect(page).to have_css('[data-testid="professor-paper"]', count: 7)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 5)
+    expect(page).to have_css("details summary", exact_text: "2 other versions")
     expect(page).to have_link("Early experiments in robotics")
     click_link "Back to profile"
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)

@@ -5,7 +5,7 @@
     <% if searching %>
       <h1>Search results</h1>
     <% else %>
-      <h1><%= @saved_view ? "Saved institutions" : "Institutions" %></h1>
+      <h1>Institutions</h1>
       <p class="metadata"><span><span data-visible-count><%= rows.size %></span> <span data-institution-label><%= "institution".pluralize(rows.size) %></span></span><i aria-hidden="true"></i><span><%= @filters.location %></span><i aria-hidden="true"></i><span><%= @filters.from %>–<%= @filters.to %></span></p>
     <% end %>
   </header>
@@ -14,7 +14,6 @@
     <%= hidden_field_tag :was_all, "1", id: nil if @filters.all_areas? %>
     <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
     <%= hidden_field_tag :sort, @sort, id: nil if @sort != "relevance" %>
-    <%= hidden_field_tag :view, "saved", id: nil if @saved_view %>
     <div class="tools">
       <fieldset class="search">
         <%= ui_icon(:search) %>
@@ -41,7 +40,7 @@
   <% end %>
 
   <% if searching %>
-    <%= render "papers" %>
+    <%= render(@related_professor ? "name_results" : "papers") %>
   <% else %>
     <%= render "institution_rankings", rows: rows %>
   <% end %>

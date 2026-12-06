@@ -50,7 +50,7 @@ class TopicSearch
     cached("professors", limit, university_id) { ranking.rows(limit:, university_id:) }
   end
 
-  def universities(limit: 10) = cached("universities", limit) { ranking.universities(limit:) }
+  def universities = cached("all-universities") { ranking.universities }
 
   def scope = Paper.for_search(venue_rating: @filters.venue_rating, years: @filters.search_years)
 

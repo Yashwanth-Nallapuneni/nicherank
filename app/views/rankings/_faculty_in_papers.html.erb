@@ -2,6 +2,9 @@
 <% search_state = search_navigation_params %>
 <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1"
          data-faculty-page="<%= faculty.number %>" <%= "hidden" if faculty.matches.empty? %>>
+  <% if @back_to_topic_schools %>
+    <p class="topic-schools-back"><%= link_to "Back to schools", root_path(search_state.except(:search_school, :topic_faculty_page).merge(anchor: "topic-schools")) %></p>
+  <% end %>
   <div class="faculty-in-papers-header">
     <h2 id="faculty-in-papers-heading">
       <% if @related_professor %>

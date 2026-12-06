@@ -39,5 +39,6 @@
   .faculty-search-form .reset { padding-top: 0; }
   .faculty-result { flex-wrap: wrap; gap: 12px; padding: 16px; }
   .faculty-result > div { flex: 1; }
+  .faculty-result > .bookmark-actions { flex: none; }
   .faculty-website { flex-basis: 100%; margin-left: 0; }
 }

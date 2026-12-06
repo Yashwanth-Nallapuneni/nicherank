@@ -1,8 +1,8 @@
 @javascript
-Feature: Save institutions
+Feature: Save schools and faculty
   As a prospective graduate student
-  I want to bookmark institutions and revisit my saved list
-  So that I can keep track of universities I am considering.
+  I want to bookmark schools and faculty and revisit my saved list
+  So that I can keep track of programs and potential advisors.
 
   Background:
     Given the following universities and professors exist:
@@ -24,7 +24,6 @@ Feature: Save institutions
     When I open my saved institutions
     Then my visible saved institutions should be "Northbridge University"
     And the institution controls should fit on screen
-    And I should see "Northbridge University" at rank 1
     When I reload the bookmarks page
     Then my visible saved institutions should be "Northbridge University"
     And "Northbridge University" should be marked as saved
@@ -45,37 +44,36 @@ Feature: Save institutions
     Then my visible saved institutions should be "Lakeside University"
     And the saved institution count should be 1
     When I unsave "Lakeside University"
-    Then I should see "No saved institutions yet. Save an institution from Rankings."
+    Then I should see "No saved schools yet. Save a school from Rankings or topic results."
     And my saved list should have no visible institutions
     And the saved institution count should be 0
     When I reload the bookmarks page
     Then my saved list should have no visible institutions
 
-  Scenario: Filters hide bookmarks without deleting them
+  Scenario: Keep the shortlist available while exploring different ranking filters
     When I save "Northbridge University"
-    And I open my saved institutions
     And I select only "Databases" and update the rankings
-    Then I should see "No saved institutions match these filters."
-    And my saved list should have no visible institutions
-    And the saved institution count should be 1
-    When I select only "Machine learning" and update the rankings
+    And I open my saved institutions
     Then my visible saved institutions should be "Northbridge University"
     And "Northbridge University" should be marked as saved
 
-  Scenario: Return to saved institutions after viewing faculty papers
-    When I save "Northbridge University"
+  Scenario: Save a professor from search and reopen their profile from Saved
+    When I search for "Alice Researcher"
+    And I press "Save Alice Researcher"
     And I open my saved institutions
-    And I select only "Machine learning" and update the rankings
-    And I expand "Northbridge University" and view Alice Researcher's papers
-    And I return from papers to my saved institutions
-    Then my visible saved institutions should be "Northbridge University"
-    And only "Machine learning" should remain selected
-    And "Northbridge University" should be marked as saved
+    Then the saved institution count should be 1
+    When I reload the bookmarks page
+    And I follow "Alice Researcher"
+    Then I should see the professor profile for "Alice Researcher"
+    When I follow "Back to Saved"
+    And I press "Unsave Alice Researcher"
+    Then the saved institution count should be 0
+    And I should see "No saved faculty yet"
 
   Scenario: Explain storage failures without pretending an institution was saved
     Given this browser refuses to store bookmarks
     When I save "Northbridge University"
-    Then I should see "Browser storage is unavailable. Allow site storage to save institutions."
+    Then I should see "Browser storage is unavailable. Allow site storage to use Saved."
     And the saved institution count should be 0
     And "Northbridge University" should not be marked as saved
 

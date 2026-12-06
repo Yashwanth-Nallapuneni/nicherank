@@ -41,6 +41,17 @@ When("I search for {string}") do |keyword|
   search_for(keyword)
 end
 
+Then("the paper results should fit without horizontal scrolling") do
+  expect(page.evaluate_script(<<~JS)).to be(true)
+    (() => {
+      const table = document.querySelector('[data-testid="paper-results"]');
+      const container = table.parentElement;
+      return getComputedStyle(table.querySelector("tbody tr")).display === "grid" &&
+        container.scrollWidth <= container.clientWidth;
+    })()
+  JS
+end
+
 When("I follow {string} in the paper results") do |label|
   within('[data-testid="paper-results"]') { click_link label }
 end

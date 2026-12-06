@@ -43,21 +43,21 @@
       <p>No papers found</p>
     <% else %>
       <div class="table-scroll" role="region" aria-labelledby="matching-papers-heading" tabindex="0">
-        <table data-testid="paper-results" class="papers-table">
-          <thead>
-            <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col">Venue</th></tr>
+        <table data-testid="paper-results" class="papers-table papers-table--authors" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col" role="columnheader">Venue</th></tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             <% @papers.each do |paper| %>
-              <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result">
-                <td class="year"><%= paper.year %></td>
-                <td>
+              <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result" role="row">
+                <td class="year" role="cell"><%= paper.year %></td>
+                <td class="paper-title" role="cell">
                   <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
                   <% if (others = @other_versions[paper.id]) %>
                     <span data-testid="other-versions" class="other-versions">Also listed as <%= others.map { |type, year| "#{type.tr('-', ' ')} (#{year})" }.to_sentence %></span>
                   <% end %>
                 </td>
-                <td>
+                <td class="paper-authorship" role="cell">
                   <ul class="paper-authors">
                     <% paper.professors.each do |professor| %>
                       <li data-testid="paper-author" class="author-cols">
@@ -67,7 +67,7 @@
                     <% end %>
                   </ul>
                 </td>
-                <td><%= render "papers/venue", paper: paper %></td>
+                <td class="paper-venue" role="cell"><%= render "papers/venue", paper: paper %></td>
               </tr>
             <% end %>
           </tbody>

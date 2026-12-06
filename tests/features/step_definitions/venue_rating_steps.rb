@@ -37,10 +37,6 @@ When("I sort the rated papers and browse their professor") do
   within("#faculty-in-papers") { click_link professors.values.first.name }
 end
 
-When("I open the saved version of these rated rankings") do
-  visit find('[data-saved-link]', visible: :all)[:href]
-end
-
 Then("the venue rating selection should be {string}") do |label|
   expect(page).to have_select("Venue rating", selected: label)
 end

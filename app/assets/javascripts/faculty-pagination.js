@@ -42,6 +42,7 @@
 
       section.replaceWith(replacement);
       section = replacement;
+      section.dispatchEvent(new Event("bookmarks:refresh", { bubbles: true }));
       syncLinks();
       const label = section.querySelector("[data-faculty-page-label]");
       status.classList.add("sr-only");

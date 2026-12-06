@@ -63,6 +63,9 @@ Feature: Search stored research papers
       | Columbia University | Josh Alman |
     When I search for "josh alman"
     Then I should see "Josh Alman" from "Columbia University" in the faculty matches
+    And I should see "Recent publications by Josh Alman"
+    And I should see "View all publications"
+    And I should see no paper results
     When I follow "Josh Alman"
     Then I should see the professor profile for "Josh Alman"
     When I follow "Back to faculty matches"

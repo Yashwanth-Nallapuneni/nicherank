@@ -1,0 +1,42 @@
+<div class="saved-list">
+  <header class="results-heading">
+    <h1>Saved</h1>
+    <p class="metadata">Your shortlist stays in this browser.</p>
+  </header>
+  <%= form_with url: root_path, method: :get, local: true, class: "controls" do %>
+    <fieldset class="search">
+      <%= ui_icon(:search) %>
+      <%= label_tag :q, "Search all papers or faculty", class: "sr-only" %>
+      <%= search_field_tag :q, nil, placeholder: "Search all topics or professors" %>
+      <%= submit_tag "Search", class: "search-submit" %>
+    </fieldset>
+  <% end %>
+  <noscript><p class="notice">Enable JavaScript to view your shortlist.</p></noscript>
+
+  <section data-saved-schools aria-labelledby="saved-schools-heading" hidden>
+    <h2 id="saved-schools-heading">Schools</h2>
+    <p data-empty-schools class="empty">No saved schools yet. Save a school from Rankings or topic results.</p>
+    <ul class="topic-school-list" hidden>
+      <% @saved_schools.each do |school| %>
+        <li class="topic-school" data-saved-school-id="<%= school.openalex_id %>" hidden>
+          <div class="topic-school-heading">
+            <%= institution_logo(school) %>
+            <h3><%= link_to school.name, school_rankings_path(school, filters: {}) %></h3>
+          </div>
+          <%= render "shared/save_button", record: school %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+  <section data-saved-faculty data-profile-path="<%= professor_path(0, view: "saved") %>" aria-labelledby="saved-faculty-heading" hidden>
+    <h2 id="saved-faculty-heading">Faculty</h2>
+    <p data-empty-faculty class="empty">No saved faculty yet. Save a professor from search results or their profile.</p>
+    <ul class="faculty-results" hidden></ul>
+    <template>
+      <li class="faculty-result">
+        <div><h3><a></a></h3><p></p></div>
+        <button type="button" class="save-button" data-save-type="faculty"><%= ui_icon(:bookmark) %></button>
+      </li>
+    </template>
+  </section>
+</div>

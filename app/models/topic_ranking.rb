@@ -33,11 +33,11 @@ class TopicRanking
   end
 
   # Each professor with topic evidence counts once for their university.
-  def universities(limit: 10)
+  def universities
     faculty = Professor.where(id: by_professor.keys).pluck(:id, :university_id, :name)
     faculty_by_school = faculty.group_by { |_, university_id, _| university_id }
     universities = University.where(id: faculty_by_school.keys).to_a
-    universities.sort_by { |school| [-faculty_by_school.fetch(school.id).size, school.name.downcase, school.id] }.first(limit).map do |school|
+    universities.sort_by { |school| [-faculty_by_school.fetch(school.id).size, school.name.downcase, school.id] }.map do |school|
       people = faculty_by_school.fetch(school.id)
       names = people.sort_by { |professor_id, _, _| [-professor_scores.fetch(professor_id), professor_id] }.first(3).map(&:last)
       UniversityRow.new(school, people.size, names)

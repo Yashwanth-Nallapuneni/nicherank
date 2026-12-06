@@ -4,6 +4,8 @@
       <h2 id="topic-universities-heading">Schools by matching faculty</h2>
       <%= link_to "Jump to papers", "#matching-papers-heading" %>
     </div>
+    <% school_state = search_navigation_params.merge(anchor: "topic-schools") %>
+    <p class="topic-schools-total">Showing <%= @topic_school_offset + 1 %>–<%= @topic_school_offset + @universities.size %> of <%= pluralize(@topic_school_count, "matching school") %></p>
     <ol class="topic-school-list" data-testid="topic-universities" role="list">
       <% @universities.each do |row| %>
         <li class="topic-school" data-testid="topic-university">
@@ -16,13 +18,25 @@
           </div>
           <div class="topic-school-actions">
             <p class="topic-school-count"><%= pluralize(row.professors, "matching faculty member") %></p>
-            <%= link_to root_path(search_navigation_params.merge(search_school: row.university.id, anchor: "faculty-in-papers")),
+            <%= link_to root_path(school_state.merge(search_school: row.university.id, topic_school_page: @topic_school_page, anchor: "faculty-in-papers")),
                         class: "topic-school-link" do %>
               View matching faculty <span class="sr-only">at <%= row.university.name %></span><%= ui_icon(:chevron) %>
             <% end %>
+            <%= render "shared/save_button", record: row.university %>
           </div>
         </li>
       <% end %>
     </ol>
+    <% if @topic_school_pages > 1 %>
+      <nav class="pagination" aria-label="Matching school pages">
+        <% if @topic_school_page > 1 %>
+          <%= link_to "Previous schools", root_path(school_state.merge(topic_school_page: @topic_school_page - 1)), rel: "prev" %>
+        <% end %>
+        <span aria-current="page">Page <%= @topic_school_page %> of <%= @topic_school_pages %></span>
+        <% if @topic_school_page < @topic_school_pages %>
+          <%= link_to "Next schools", root_path(school_state.merge(topic_school_page: @topic_school_page + 1)), rel: "next" %>
+        <% end %>
+      </nav>
+    <% end %>
   </section>
 <% end %>
