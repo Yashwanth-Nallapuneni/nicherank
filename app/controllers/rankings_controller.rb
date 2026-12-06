@@ -2,21 +2,31 @@ class RankingsController < ApplicationController
   MAX_QUERY = 300 # characters; longer searches are cut so each new query stays a small Voyage call
   MODES = { "keyword" => "Keyword", "semantic" => "Meaning (semantic)", "hybrid" => "Both (hybrid)" }.freeze
 
+  before_action :set_view_state, only: %i[index faculty]
+
   def index
-    @filters = RankingFilters.new(params)
-    @ranking = Ranking.new(@filters)
     @expanded = integer_param(:expand)
-    @saved_view = params[:view] == "saved"
-    @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
-    @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
-    @mode = MODES.key?(params[:mode]) ? params[:mode] : "keyword"
     @other_versions = {} # kept paper id => versions left out of meaning results (Paper.collapse_versions)
     return if @query.blank?
 
     @mode == "keyword" ? keyword_search : meaning_search
   end
 
+  def faculty
+    university = University.find(params[:id])
+    render partial: "faculty_list", locals: { professors: @ranking.faculty(university) }
+  end
+
   private
+
+  def set_view_state
+    @filters = RankingFilters.new(params)
+    @ranking = Ranking.new(@filters)
+    @saved_view = params[:view] == "saved"
+    @query = params[:commit] == "Clear search" ? "" : params[:q].to_s.strip.first(MAX_QUERY)
+    @sort = Paper::SORTS.key?(params[:sort]) ? params[:sort] : "relevance"
+    @mode = MODES.key?(params[:mode]) ? params[:mode] : "keyword"
+  end
 
   def keyword_search
     # At most COUNT_CAP + 1 ids, so broad queries stay bounded and show "1000+".

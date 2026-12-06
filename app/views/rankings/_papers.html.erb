@@ -16,7 +16,7 @@
           <%= hidden_field_tag :view, "saved", id: nil if @saved_view %>
           <%= hidden_field_tag :q, @query, id: nil %>
           <%= hidden_field_tag :mode, @mode, id: nil if @mode != "keyword" %>
-          <%= hidden_field_tag :expand, @expanded, id: nil if @expanded.positive? %>
+          <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
           <% @filters.to_params.each do |name, value| %>
             <% Array(value).each do |v| %>
               <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, v, id: nil) %>
@@ -59,7 +59,7 @@
       </table>
       <% if @pages > 1 %>
         <% page_state = @filters.to_params.merge(view: ("saved" if @saved_view), q: @query, mode: (@mode if @mode != "keyword"), sort: (@sort if @sort != "relevance"), expand: (@expanded if @expanded.positive?)).compact %>
-        <nav class="pagination" aria-label="Search result pages">
+        <nav class="pagination" aria-label="Search result pages" data-expansion-links>
           <% if @page > 1 %>
             <%= link_to "First", root_path(page_state.merge(page: 1)), aria: { label: "First page" } %>
             <%= link_to "Previous", root_path(page_state.merge(page: @page - 1)), rel: "prev" %>

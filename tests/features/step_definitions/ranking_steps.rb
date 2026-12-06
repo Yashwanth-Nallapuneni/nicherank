@@ -108,10 +108,21 @@ end
 When("I expand {string}") do |name|
   @expanded = name
   within(university_row(name)) { click_button "Show faculty" }
-  # The toggle reloads the page. Wait for the new page, or the next step can grab
-  # the old row just before it is replaced ("Node ... does not belong to the document").
   expect(page).to have_css('[data-testid="ranking-row"].expanded', text: name)
 end
+
+Given("I have typed {string} without searching") { |query| fill_in "Search papers", with: query }
+
+When("I click the name of {string}") do |name|
+  @expanded = name
+  within(university_row(name)) { click_link name }
+end
+
+Then("my unsubmitted search should still be {string}") do |query|
+  expect(page).to have_field("Search papers", with: query)
+end
+
+When("I go back in the browser") { page.go_back }
 
 When("I collapse {string}") do |name|
   within(university_row(name)) { click_button "Hide faculty" }

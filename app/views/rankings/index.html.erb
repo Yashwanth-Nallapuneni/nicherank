@@ -7,7 +7,7 @@
 
   <%= form_with url: root_path, method: :get, local: true, class: "controls", id: "ranking-controls" do %>
     <%= hidden_field_tag :was_all, "1", id: nil if @filters.all_areas? %>
-    <%= hidden_field_tag :expand, @expanded, id: nil if @expanded.positive? %>
+    <%= hidden_field_tag :expand, (@expanded if @expanded.positive?), id: nil, data: { expansion_field: true } %>
     <%= hidden_field_tag :sort, @sort, id: nil if @sort != "relevance" %>
     <%= hidden_field_tag :view, "saved", id: nil if @saved_view %>
     <div class="tools">
@@ -93,35 +93,30 @@
     <% if !@saved_view && rows.empty? %><p class="empty">No universities match these filters</p><% end %>
     <div class="table-frame">
       <div class="rankings-heading" aria-hidden="true"><span>Rank</span><span>Institution</span><span class="score-title" title="Adjusted publication count: each qualifying paper is split among its roster-faculty authors.">Score</span><span class="sr-only">Save</span><span class="sr-only">Faculty</span></div>
-      <ol data-testid="rankings" class="rankings" <%= "hidden" if @saved_view %>>
+      <ol data-testid="rankings" data-university-rankings class="rankings" <%= "hidden" if @saved_view %>>
         <% max_score = rows.map(&:score).max.to_f %>
+        <% state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
         <% rows.each do |row| %>
-          <% state = @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence, mode: (@mode if @mode != "keyword" && @query.present?)).compact %>
           <% expanded = @expanded == row.university.id %>
-          <% toggle_params = expanded ? state : state.merge(expand: row.university.id) %>
-          <li data-testid="ranking-row" data-institution-id="<%= row.university.openalex_id %>" class="institution-row<%= " expanded" if expanded %>">
+          <% toggle_params = state.merge(expand: (row.university.id unless expanded)) %>
+          <% panel_id = "faculty-#{row.university.id}" %>
+          <li data-testid="ranking-row" data-institution-id="<%= row.university.openalex_id %>" data-university-id="<%= row.university.id %>" data-faculty-url="<%= university_faculty_path(row.university, state) %>" class="institution-row<%= " expanded" if expanded %>">
             <span data-testid="rank" class="rank"><%= row.rank %></span>
             <div class="school">
               <%= institution_logo(row.university) %>
               <div class="school-description">
-                <%= link_to root_path(toggle_params), class: "school-link", aria: { expanded: expanded } do %><span data-testid="university-name"><%= row.university.name %></span><% end %>
+                <%= link_to root_path(toggle_params.compact), class: "school-link", data: { faculty_link: true }, aria: { expanded: expanded, controls: panel_id } do %><span data-testid="university-name"><%= row.university.name %></span><% end %>
                 <% place = [row.university.city, row.university.state].compact_blank.join(", ") %>
                 <% if place.present? %><small><%= place %></small><% end %>
               </div>
             </div>
             <div class="score-inner"><span class="score-track" aria-hidden="true"><i style="width: <%= max_score.positive? ? (row.score / max_score * 100).round(1) : 0 %>%"></i></span><span data-testid="ranking-score" class="score"><%= number_with_delimiter(row.score) %></span></div>
             <button type="button" class="save-button" data-save-institution hidden aria-pressed="false" aria-label="Save <%= row.university.name %>" title="Save institution"><%= ui_icon(:bookmark) %><span class="sr-only" data-save-label>Save</span></button>
-            <%= button_to root_path, method: :get, params: toggle_params, class: "faculty-toggle", title: (expanded ? "Hide faculty" : "Show faculty"), aria: { label: (expanded ? "Hide faculty" : "Show faculty"), expanded: expanded } do %><%= ui_icon(:chevron) %><span class="sr-only"><%= expanded ? "Hide faculty" : "Show faculty" %></span><% end %>
-            <% if expanded %>
-              <ul data-testid="faculty-list" class="faculty-list">
-                <% @ranking.faculty(row.university).each do |professor| %>
-                  <li data-testid="faculty-row">
-                    <span data-testid="faculty-name"><%= professor.homepage_url.present? ? link_to(professor.name, professor.homepage_url) : professor.name %></span>
-                    <%= link_to "View papers", professor_path(professor, state), class: "papers-link" %>
-                  </li>
-                <% end %>
-              </ul>
-            <% end %>
+            <% label = expanded ? "Hide faculty" : "Show faculty" %>
+            <%= button_to root_path, method: :get, params: toggle_params.merge(expand: toggle_params[:expand].to_s), form: { data: { faculty_toggle: true } }, class: "faculty-toggle", title: label, aria: { label: label, expanded: expanded, controls: panel_id } do %><%= ui_icon(:chevron) %><span class="sr-only"><%= label %></span><% end %>
+            <div id="<%= panel_id %>" class="faculty-panel" data-faculty-panel <%= "hidden" unless expanded %>>
+              <%= render "faculty_list", professors: @ranking.faculty(row.university) if expanded %>
+            </div>
           </li>
         <% end %>
       </ol>

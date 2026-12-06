@@ -98,13 +98,18 @@ Feature: Browse and filter university rankings
     And the selected area should still be "Databases" with years 2022 through 2024
 
   # Story 9: As a visitor, I want to expand a university so that I can see the faculty contributing to its ranking.
-  @story_9
-  Scenario: Expand and collapse a university's faculty
-    When I expand "Northbridge University"
+  @story_9 @javascript
+  Scenario: Expand and collapse a university's faculty without reloading the page
+    Given I have typed "draft topic" without searching
+    When I click the name of "Northbridge University"
     Then its faculty list should contain only "Alice Researcher" and "Dana Researcher"
     When I collapse "Northbridge University"
     Then its faculty list should be hidden
     And "Northbridge University" should still appear in the rankings
+    And my unsubmitted search should still be "draft topic"
+    When I go back in the browser
+    Then its faculty list should contain only "Alice Researcher" and "Dana Researcher"
+    And my unsubmitted search should still be "draft topic"
 
   # Story 10: As a visitor, I want a link to a professor's website so that I can learn about their work.
   @story_10
