@@ -4,6 +4,10 @@ class University < ApplicationRecord
   has_many :professors
 
   SearchMatches = Data.define(:schools, :suggestions)
+  EXACT_SEARCH_ALIASES = {
+    "I103635307" => "ucr", # UC Riverside
+    "I63190737" => "ub"    # University at Buffalo
+  }.freeze
 
   def self.matching_search_name(query)
     key = search_key(query)
@@ -12,8 +16,9 @@ class University < ApplicationRecord
     schools_by_name = Hash.new { |hash, name| hash[name] = [] }
     order(:name, :id).each do |school|
       common_name = school.name.sub(/\AUniversity of (?:California )?/i, "").sub(/ University\z/i, "")
-      keys = [school.name, school.short_name, common_name].map { |name| search_key(name) }.reject(&:empty?).uniq
-      keys.each { |name| schools_by_name[name] << school }
+      keys = [school.name, school.short_name, common_name].map { |name| search_key(name) }.reject(&:empty?)
+      keys << key if EXACT_SEARCH_ALIASES[school.openalex_id] == key
+      keys.uniq.each { |name| schools_by_name[name] << school }
     end
 
     exact = schools_by_name.fetch(key, [])
