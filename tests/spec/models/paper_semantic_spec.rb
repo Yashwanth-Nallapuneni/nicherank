@@ -19,6 +19,19 @@ RSpec.describe Paper, "semantic and hybrid search" do
     expect(Paper.semantic_ids("teaching robots by showing them")).to eq([robots.id, near_robots.id, databases.id])
   end
 
+  it "uses the compact index when available and returns scoped full-precision distances" do
+    query = Paper.query_vector("teaching robots by showing them")
+    scope = Paper.where(year: 2023..2024)
+    expected = SemanticIndex.nearest(query, limit: 2, scope:)
+    sql = Rails.root.join("db/semantic_search_compact_index.sql").read.sub("CONCURRENTLY ", "")
+    PaperEmbedding.connection.execute(sql)
+
+    expect(SemanticIndex).to be_compact_index_ready
+    expect(SemanticIndex).to receive(:compact_nearest).and_call_original
+    expect(SemanticIndex.nearest(query, limit: 2, scope:)).to eq(expected)
+    expect(expected.map(&:first)).to eq([near_robots.id, databases.id])
+  end
+
   it "skips papers that have no embedding yet" do
     unembedded = paper("Teaching robots by showing them")
     expect(Paper.semantic_ids("teaching robots by showing them")).not_to include(unembedded.id)

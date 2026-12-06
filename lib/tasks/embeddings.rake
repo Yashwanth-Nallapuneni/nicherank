@@ -1,5 +1,6 @@
 # Semantic search embeddings. Run against the real database with its DATABASE_URL and VOYAGE_API_KEY set:
 #   bin/rails embeddings:create_table   # additive tables + HNSW index (db/semantic_search.sql)
+#   bin/rails embeddings:compact_index  # optional smaller HNSW index, built concurrently
 #   bin/rails embeddings:status
 #   DRY_RUN=1 bin/rails embeddings:backfill   # token estimate, no API calls
 #   bin/rails embeddings:backfill             # embeds only papers that have no embedding yet, then refreshes professors
@@ -9,6 +10,17 @@ namespace :embeddings do
   task create_table: :environment do
     ActiveRecord::Base.connection.execute(Rails.root.join("db/semantic_search.sql").read)
     puts "paper_embeddings and professor_embeddings are ready"
+  end
+
+  desc "Build the optional smaller semantic search index concurrently"
+  task compact_index: :environment do
+    connection = ActiveRecord::Base.connection
+    connection.execute(Rails.root.join("db/semantic_search_compact_index.sql").read)
+    unless SemanticIndex.compact_index_ready?(connection)
+      abort "The compact search index is invalid. Check for an active build or drop the invalid index concurrently and retry."
+    end
+
+    puts "The compact semantic search index is ready"
   end
 
   desc "Rebuild professor_embeddings (mean of each professor's paper embeddings)"

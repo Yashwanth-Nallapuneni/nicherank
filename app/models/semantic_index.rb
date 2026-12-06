@@ -9,8 +9,35 @@ module SemanticIndex
       PaperEmbedding.connection.execute("SET LOCAL hnsw.ef_search = 400")
       PaperEmbedding.connection.execute("SET LOCAL hnsw.iterative_scan = strict_order")
       PaperEmbedding.connection.execute("SET LOCAL hnsw.max_scan_tuples = 60000")
+
+      next compact_nearest(vector, distance, limit:, scope:) if compact_index_ready?
+
       PaperEmbedding.joins(:paper).merge(scope).order(Arel.sql(distance)).limit(limit)
                     .pluck(:paper_id, Arel.sql(distance))
     end
   end
+
+  def self.compact_index_ready?(connection = PaperEmbedding.connection)
+    connection.select_value(<<~SQL)
+      SELECT EXISTS (
+        SELECT 1 FROM pg_index
+        WHERE indexrelid = to_regclass('public.index_paper_embeddings_on_half_embedding')
+          AND indrelid = to_regclass('public.paper_embeddings')
+          AND indisvalid
+      )
+    SQL
+  end
+
+  # Retrieve a few extra candidates to allow for rounding at the cutoff, then
+  # order and score the candidates with the original vectors.
+  def self.compact_nearest(vector, distance, limit:, scope:)
+    query_vector = PaperEmbedding.connection.quote(vector)
+    compact_distance = "paper_embeddings.embedding::halfvec(512) <=> #{query_vector}::halfvec(512)"
+    nearest = PaperEmbedding.joins(:paper).merge(scope).select(:paper_id, Arel.sql("#{distance} AS distance"))
+                            .order(Arel.sql(compact_distance)).limit(limit + 20)
+    PaperEmbedding.from(nearest, :paper_embeddings)
+                  .order(Arel.sql("distance, paper_embeddings.paper_id")).limit(limit)
+                  .pluck(:paper_id, Arel.sql("distance"))
+  end
+  private_class_method :compact_nearest
 end
