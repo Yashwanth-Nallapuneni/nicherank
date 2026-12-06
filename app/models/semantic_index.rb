@@ -18,17 +18,18 @@ module SemanticIndex
   # until `limit` rows pass its filters.
   def self.nearest(vector, limit:, scope: Paper.all, exact: false)
     distance = "paper_embeddings.embedding <=> #{PaperEmbedding.connection.quote(vector)}::vector"
-    candidates = PaperEmbedding.joins(:paper).merge(scope).limit(limit)
     if exact
-      return candidates.order(Arel.sql("(#{distance}) + 0, paper_embeddings.paper_id"))
-                       .pluck(:paper_id, Arel.sql(distance))
+      return PaperEmbedding.joins(:paper).merge(scope).limit(limit)
+                           .order(Arel.sql("(#{distance}) + 0, paper_embeddings.paper_id"))
+                           .pluck(:paper_id, Arel.sql(distance))
     end
 
     PaperEmbedding.transaction do
       PaperEmbedding.connection.execute("SET LOCAL hnsw.ef_search = 400")
       PaperEmbedding.connection.execute("SET LOCAL hnsw.iterative_scan = strict_order")
       PaperEmbedding.connection.execute("SET LOCAL hnsw.max_scan_tuples = 60000")
-      candidates.order(Arel.sql(distance)).pluck(:paper_id, Arel.sql(distance))
+      PaperEmbedding.joins(:paper).merge(scope).order(Arel.sql(distance)).limit(limit)
+                    .pluck(:paper_id, Arel.sql(distance))
     end
   end
 end
