@@ -69,7 +69,9 @@ RSpec.describe TopicRanking do
 
     rows = described_class.new([hit(shared, 1.0), hit(solo, 1.0)]).universities
     expect(rows.map { |row| [row.university, row.professors] }).to eq([[uni, 2], [other, 1]])
-    expect(rows.map(&:faculty_names)).to eq([[bob.name, alice.name], [carol.name]])
+    expect(rows.map { |row| row.faculty.map { |member| [member.id, member.name] } }).to eq(
+      [[[bob.id, bob.name], [alice.id, alice.name]], [[carol.id, carol.name]]]
+    )
   end
 
   describe "venue weights" do

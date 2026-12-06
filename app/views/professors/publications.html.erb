@@ -2,10 +2,16 @@
   <%= render "header", current: :publications %>
   <section class="profile-publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading">Publications</h2>
+    <nav class="section-links publication-scope" aria-label="Publication scope">
+      <%= link_to "All publications", publications_professor_path(@professor, publication_page_params.merge(publication_scope: "all")),
+                  aria: { current: ("page" unless @ranking_publications) } %>
+      <%= link_to "Papers counted in rankings", publications_professor_path(@professor, publication_page_params.merge(publication_scope: "ranking")),
+                  aria: { current: ("page" if @ranking_publications) } %>
+    </nav>
     <% if @ranking_publications %>
-      <p class="metadata">Papers included in rankings · <%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %></p>
+      <p class="metadata">Research areas · <%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %></p>
     <% end %>
     <%= render "publication_filters" %>
-    <%= render "publications_table", profile_params: profile_page_params %>
+    <%= render "publications_table", profile_params: profile_page_params, link_back_to_publications: true %>
   </section>
 </div>

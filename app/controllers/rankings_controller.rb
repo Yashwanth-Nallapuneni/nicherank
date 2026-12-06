@@ -63,7 +63,8 @@ class RankingsController < ApplicationController
   def name_search
     related = RelatedFaculty.new(@related_professor)
     @search_schools = related.schools
-    @search_school = @search_schools.find { |school| school.id == integer_param(:search_school) }
+    school_id = selected_search_school_id
+    @search_school = @search_schools.find { |school| school.id == school_id }
     related = RelatedFaculty.new(@related_professor, university_id: @search_school.id) if @search_school
     @faculty_in_papers = related.page(integer_param(:topic_faculty_page))
     @papers = @related_professor.listed_publications(@filters).limit(5).load unless faculty_fragment?
@@ -85,8 +86,18 @@ class RankingsController < ApplicationController
 
   def paper_filters = { venue_rating: @filters.venue_rating, years: @filters.search_years }
 
+  def selected_search_school_id
+    previous_query = params[:school_scope_query]
+    if params[:commit] == "Search" && previous_query.is_a?(String) &&
+       Paper.normalize_query(previous_query) != Paper.normalize_query(@query)
+      return 0
+    end
+
+    integer_param(:search_school)
+  end
+
   def load_matches(ids, sort:, capped: false)
-    matches = PaperSearchMatches.new(ids, school_id: integer_param(:search_school))
+    matches = PaperSearchMatches.new(ids, school_id: selected_search_school_id)
     @search_schools = matches.schools
     @search_school = matches.school
 
@@ -105,15 +116,18 @@ class RankingsController < ApplicationController
   # Browse schools for a topic and rank individual faculty after a school is selected.
   def topic_rankings
     topic = TopicSearch.new(@query, @filters)
+    schools = topic.universities
+    @close_topic_schools = schools.map(&:university)
+    @search_schools = (@search_schools | @close_topic_schools).sort_by { |school| [school.name, school.id] }
+    @broader_paper_matches = schools.empty? || (@search_school && !@close_topic_schools.include?(@search_school))
     @topic_school_page = [integer_param(:topic_school_page), 1].max
     if @search_school
-      ranked = topic.professors(limit: TOPIC_FACULTY, university_id: @search_school.id).presence
-      @back_to_topic_schools = ranked.present? || integer_param(:topic_school_page).positive?
-      return ranked
+      @back_to_topic_schools = schools.present?
+      return if @broader_paper_matches
+
+      return topic.professors(limit: TOPIC_FACULTY, university_id: @search_school.id).presence
     end
 
-    schools = topic.universities
-    @search_schools = (@search_schools | schools.map(&:university)).sort_by { |school| [school.name, school.id] }
     @topic_school_count = schools.size
     @topic_school_pages = [schools.size.fdiv(SCHOOLS_PER_PAGE).ceil, 1].max
     @topic_school_page = @topic_school_page.clamp(1, @topic_school_pages)
@@ -123,6 +137,8 @@ class RankingsController < ApplicationController
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Topic ranking unavailable, listing faculty by matching papers: #{e.class}: #{e.message}")
     @universities = nil
+    @close_topic_schools = nil
+    @broader_paper_matches = false
     nil
   end
 

@@ -5,7 +5,8 @@
     </thead>
     <tbody role="rowgroup">
       <% @papers.each do |paper| %>
-        <tr data-testid="professor-paper" role="row">
+        <% author_params = local_assigns[:link_back_to_publications] ? publication_author_params(paper) : profile_params %>
+        <tr id="<%= dom_id(paper, :publication) %>" tabindex="-1" data-testid="professor-paper" role="row">
           <td data-testid="paper-year" class="year" role="cell"><%= paper.year || "—" %></td>
           <td class="paper-title" role="cell">
             <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
@@ -18,7 +19,7 @@
                     <% label = [version.paper_type.tr("-", " ").capitalize, version.year, VenueName.display(version.venue)].compact.join(" · ") %>
                     <li>
                       <%= external_link_to label, paper_source_url(version) %>
-                      <%= render "papers/faculty_authors", paper: version, profile_params:, school_links: false %>
+                      <%= render "papers/faculty_authors", paper: version, profile_params: author_params, school_links: false %>
                     </li>
                   <% end %>
                 </ul>
@@ -26,7 +27,7 @@
             <% end %>
           </td>
           <td class="paper-authorship" role="cell">
-            <%= render "papers/faculty_authors", paper:, profile_params:, track_faculty_page: local_assigns[:track_faculty_page] %>
+            <%= render "papers/faculty_authors", paper:, profile_params: author_params, track_faculty_page: local_assigns[:track_faculty_page] %>
           </td>
           <td class="paper-venue" role="cell"><%= render "papers/venue", paper: paper %></td>
         </tr>

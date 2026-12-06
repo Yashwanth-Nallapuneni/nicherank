@@ -42,6 +42,20 @@ RSpec.describe "Publication versions", type: :feature do
       expect(page).to have_link(collaborator_school.name)
     end
 
+    click_link "Papers counted in rankings"
+    expect(page).to have_css('nav[aria-label="Publication scope"] [aria-current="page"]', exact_text: "Papers counted in rankings")
+    expect(page).to have_text("No papers in this selection")
+    click_link "All publications"
+    expect(page).to have_link(title, href: "https://openalex.org/#{preprint.openalex_id}")
+    within(".paper-authorship") { click_link collaborator.name }
+    expect(page).to have_css("h1", exact_text: collaborator.name)
+    click_link "Back to publications"
+    expect(page).to have_css("h1", exact_text: professor.name)
+    expect(URI.parse(current_url).fragment).to eq("publication_paper_#{preprint.id}")
+    expect(page).to have_select("From year", selected: "2023")
+    expect(page).to have_select("Venue rating", selected: "No listed rating")
+    expect(page).to have_css('nav[aria-label="Publication scope"] [aria-current="page"]', exact_text: "All publications")
+
     select "ICORE 2026 · A*", from: "Venue rating"
     click_button "Apply filters"
     expect(page).to have_text("No papers in this selection")

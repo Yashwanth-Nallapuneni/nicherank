@@ -5,9 +5,10 @@
 <% end %>
 <div class="search-filters">
   <% if @search_schools.any? %>
+    <%= hidden_field_tag :school_scope_query, @query, id: nil if @search_school %>
     <div>
       <%= label_tag :search_school, "School" %>
-      <%= select_tag :search_school, options_from_collection_for_select(@search_schools, :id, :name, @search_school&.id), include_blank: "All schools" %>
+      <%= select_tag :search_school, search_school_options %>
     </div>
   <% end %>
   <%= render "shared/paper_filter_fields", filters: @filters, scope: nil %>
