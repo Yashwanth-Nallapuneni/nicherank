@@ -1,4 +1,4 @@
-<% state = faculty_navigation_params %>
+<% state = faculty_navigation_params.merge(publication_scope: "ranking") %>
 <ul data-testid="faculty-list" class="faculty-list">
   <% professors.each do |professor| %>
     <li data-testid="faculty-row">

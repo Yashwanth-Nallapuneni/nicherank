@@ -6,7 +6,7 @@
     <tbody>
       <% @papers.each do |paper| %>
         <tr data-testid="professor-paper">
-          <td data-testid="paper-year" class="year"><%= paper.year %></td>
+        <td data-testid="paper-year" class="year"><%= paper.year || "—" %></td>
           <td data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
           <td><%= render "papers/venue", paper: paper %></td>
         </tr>

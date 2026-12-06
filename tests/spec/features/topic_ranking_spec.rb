@@ -109,6 +109,28 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="professor-topic-papers"]')
   end
 
+  it "lists preprints and other venues when opening publications from a name search" do
+    paper_by(alice, "Robot learning without a simulator", concept_vector(0)).update!(paper_type: "preprint", venue: "arXiv")
+    paper_by(alice, "Open questions in robot learning", concept_vector(0)).update!(paper_type: "article", venue: "Research notes")
+    VenueRating.create!(venue: "NeurIPS", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
+    search(alice.name)
+    within("#faculty-matches") { click_link alice.name }
+    click_link "Publications", exact: true
+
+    within('[data-testid="professor-papers"]') do
+      expect(page).to have_link("Robot learning without a simulator")
+      expect(page).to have_link("Open questions in robot learning")
+      expect(page).to have_link("Imitation learning from human video")
+    end
+
+    visit publications_professor_path(alice, venue_rating: "icore2026:A*")
+    within('[data-testid="professor-papers"]') do
+      expect(page).to have_link("Imitation learning from human video")
+      expect(page).to have_no_link("Robot learning without a simulator")
+      expect(page).to have_no_link("Open questions in robot learning")
+    end
+  end
+
   it "suggests direct collaborators first after a name search and pages the same recommendations on the profile" do
     collaborator = professor_named("Dana Collaborator")
     published = paper_by(alice, "Imitation learning from human video", concept_vector(2))
@@ -157,7 +179,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_no_link("Next faculty page")
     click_link "Publications"
     expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
-    expect(page).to have_css('[data-testid="professor-paper"]', count: 6)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 7)
     expect(page).to have_link("Early experiments in robotics")
     click_link "Back to profile"
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
