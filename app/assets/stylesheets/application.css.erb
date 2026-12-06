@@ -215,3 +215,15 @@ select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmln
 .venue-ratings { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .venue-rating { padding: 3px 6px; border-radius: 4px; background: #eeeff8; color: var(--accent-dark); font-size: .6875rem; line-height: 1.4; }
 .venue-unrated { color: var(--muted); font-size: .6875rem; }
+
+/* Topic ranking: score breakdown on faculty cards, universities by topic, topic papers on profiles. */
+.topic-score { margin-top: 6px; font-size: .8125rem; }
+.topic-score summary { cursor: pointer; color: var(--muted); }
+.topic-score p { margin: 6px 0 0; color: var(--muted); }
+.breakdown { margin: 8px 0 0 18px; display: grid; gap: 6px; font-size: .8125rem; line-height: 1.45; }
+.topic-universities { margin: 8px 0 24px; }
+.topic-universities h2 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.topic-universities ol { margin-left: 20px; display: grid; gap: 4px; font-size: .875rem; }
+.topic-papers, .similar-professors { margin: 20px 0; }
+.topic-papers h2, .similar-professors h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+.similar-professors ul { margin-left: 20px; display: grid; gap: 4px; }

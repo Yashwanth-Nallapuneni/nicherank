@@ -1,5 +1,6 @@
 class PaperSearchMatches
-  FacultyMatch = Struct.new(:professor, :papers)
+  # topic: the professor's TopicRanking::Row when the cards are ordered by topic score, else nil.
+  FacultyMatch = Struct.new(:professor, :papers, :topic)
   FacultyPage = Struct.new(:matches, :number, :pages)
   FACULTY_PAGE_SIZE = 3
   EVIDENCE_LIMIT = 2
@@ -19,7 +20,11 @@ class PaperSearchMatches
     @paper_ids = @school ? ids.select { |id| @authors_by_paper[id].present? } : ids
   end
 
-  def faculty(page:, excluding: [])
+  # ranked: TopicRanking rows for the query (best first). When present they decide the order and each card
+  # shows the professor's strongest papers on the topic; otherwise faculty follow the matching papers.
+  def faculty(page:, excluding: [], ranked: nil)
+    return ranked_faculty(ranked, page:, excluding:) if ranked.present?
+
     evidence = {}
     featured = Set.new
     @paper_ids.each do |id|
@@ -45,6 +50,19 @@ class PaperSearchMatches
       matching_papers = ids.filter_map { |id| papers[id] }
       FacultyMatch.new(professor, matching_papers) if professor && matching_papers.any?
     end
+    FacultyPage.new(matches, number, pages)
+  end
+
+  private
+
+  def ranked_faculty(rows, page:, excluding:)
+    rows = rows.reject { |row| excluding.include?(row.professor.id) }
+    pages = [rows.size.fdiv(FACULTY_PAGE_SIZE).ceil, 1].max
+    number = page.clamp(1, pages)
+    rows = rows.slice((number - 1) * FACULTY_PAGE_SIZE, FACULTY_PAGE_SIZE) || []
+    evidence = rows.to_h { |row| [row.professor.id, row.contributions.first(EVIDENCE_LIMIT).map { |c| c.paper.id }] }
+    papers = Paper.for_listing.where(id: evidence.values.flatten).index_by(&:id)
+    matches = rows.map { |row| FacultyMatch.new(row.professor, evidence[row.professor.id].filter_map { |id| papers[id] }, row) }
     FacultyPage.new(matches, number, pages)
   end
 end

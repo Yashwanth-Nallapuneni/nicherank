@@ -21,3 +21,44 @@ end
 Then("{string} should be the first search result") do |title|
   expect(first('[data-testid="paper-title"]').text).to eq(title)
 end
+
+Given("the following papers by professors are stored with embeddings:") do |table|
+  table.hashes.each do |row|
+    paper = store_paper(title: row["title"])
+    add_author(professor_named(row["professor"], row["university"]), paper)
+    embed_paper!(paper, concept_vector(row["concept"].to_i))
+  end
+end
+
+Given("the reranker finds nothing relevant") do
+  allow(VoyageClient).to receive(:rerank) { |_query, texts| Array.new(texts.size, 0.3) }
+end
+
+Given("the reranker is unavailable") do
+  allow(VoyageClient).to receive(:rerank).and_raise(VoyageClient::Error, "reranker down")
+end
+
+Given("professor research profiles are up to date") do
+  ProfessorEmbedding.rebuild
+end
+
+When("I choose the school {string} for the search") do |name|
+  select name, from: "School"
+  click_button "Apply filters"
+end
+
+When("I open {string} from the matching faculty") do |name|
+  within("#faculty-in-papers") { click_link name }
+end
+
+Then("{string} should be the top professor for the topic") do |name|
+  expect(first('#faculty-in-papers [data-testid="faculty-result"] h3').text).to eq(name)
+end
+
+Then("{string} should be the strongest university for the topic") do |name|
+  expect(first('[data-testid="topic-university"]').text).to start_with(name)
+end
+
+Then("{string} should be the most similar professor") do |name|
+  expect(first('[data-testid="similar-professors"] li').text).to start_with(name)
+end

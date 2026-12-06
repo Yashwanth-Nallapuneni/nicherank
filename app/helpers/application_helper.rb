@@ -1,4 +1,7 @@
 module ApplicationHelper
+  # "2019: 2 · 2021: 3": how many of the papers came out each year.
+  def topic_timeline(papers) = papers.filter_map(&:year).tally.sort.map { |year, count| "#{year}: #{count}" }.join(" · ")
+
   ICON_PATHS = {
     chart: "M3 13h4v8H3z M10 7h4v14h-4z M17 2h4v19h-4z",
     search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",

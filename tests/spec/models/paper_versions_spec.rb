@@ -69,6 +69,16 @@ RSpec.describe Paper, ".collapse_versions" do
     expect(collapse(early, late).ids).to eq([early.id, late.id])
   end
 
+  it "lists every stored copy of each kept work, and a lone paper as its own copy" do
+    other = paper("Learning to rank robot grasps")
+    preprint = paper("Join ordering with mixed integer programming", type: "preprint", year: 2021)
+    published = paper("Join ordering with mixed integer programming")
+
+    result = collapse(preprint, other, published)
+    expect(result.copies.transform_values(&:sort)).to eq(published.id => [preprint.id, published.id].sort, other.id => [other.id])
+    expect(Paper.collapse_versions([other.id]).copies).to eq(other.id => [other.id])
+  end
+
   it "merges a copy that shares an author with either of the other copies" do
     a = paper("Robust planning under uncertainty for robots", authors: [alice])
     b = paper("Robust planning under uncertainty for robots", type: "preprint", authors: [alice, bob])

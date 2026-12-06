@@ -1,13 +1,19 @@
 # Semantic search embeddings. Run against the real database with its DATABASE_URL and VOYAGE_API_KEY set:
-#   bin/rails embeddings:create_table   # additive table + HNSW index (db/paper_embeddings.sql)
+#   bin/rails embeddings:create_table   # additive tables + HNSW index (db/semantic_search.sql)
 #   bin/rails embeddings:status
 #   DRY_RUN=1 bin/rails embeddings:backfill   # token estimate, no API calls
-#   bin/rails embeddings:backfill             # embeds only papers that have no embedding yet; safe to re-run
+#   bin/rails embeddings:backfill             # embeds only papers that have no embedding yet, then refreshes professors
+#   bin/rails embeddings:professors           # rebuild professor_embeddings only
 namespace :embeddings do
-  desc "Create the paper_embeddings table and index if missing"
+  desc "Create the semantic search tables and index if missing"
   task create_table: :environment do
-    ActiveRecord::Base.connection.execute(Rails.root.join("db/paper_embeddings.sql").read)
-    puts "paper_embeddings is ready"
+    ActiveRecord::Base.connection.execute(Rails.root.join("db/semantic_search.sql").read)
+    puts "paper_embeddings and professor_embeddings are ready"
+  end
+
+  desc "Rebuild professor_embeddings (mean of each professor's paper embeddings)"
+  task professors: :environment do
+    puts "#{ProfessorEmbedding.rebuild} professor embeddings rebuilt"
   end
 
   desc "Show how many papers have embeddings"
@@ -77,5 +83,6 @@ namespace :embeddings do
       break if limit && done >= limit
     end
     puts "Finished: #{done} papers embedded this run#{", #{skipped.size} skipped" if skipped.any?}"
+    Rake::Task["embeddings:professors"].invoke
   end
 end

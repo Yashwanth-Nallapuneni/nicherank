@@ -1,10 +1,34 @@
-# Read the research profiles already maintained by the data pipeline.
+# The mean of a professor's paper embeddings: where their research sits in meaning space (db/semantic_search.sql).
+# Rebuilt by `rake embeddings:professors`, which also runs at the end of every backfill.
 class ProfessorEmbedding < ApplicationRecord
   self.primary_key = "professor_id"
   belongs_to :professor
-  attribute :embedding, :string
+  attribute :embedding, :string # pgvector text form; Rails has no native vector type
 
   PAGE_SIZE = 20
+
+  # Recomputes every row from paper_embeddings in one statement. Returns the number of professors.
+  def self.rebuild
+    transaction do
+      connection.execute("DELETE FROM professor_embeddings")
+      connection.exec_update(<<~SQL)
+        INSERT INTO professor_embeddings (professor_id, embedding, papers)
+        SELECT a.professor_id, avg(e.embedding), count(*)
+        FROM authorships a JOIN paper_embeddings e ON e.paper_id = a.paper_id
+        GROUP BY a.professor_id
+      SQL
+    end
+  end
+
+  # Professors whose research is closest to this one's, nearest first.
+  # Empty when the professor has no embedding (no embedded papers).
+  def self.similar_to(professor, limit: 8)
+    Professor.joins("JOIN professor_embeddings pe ON pe.professor_id = professors.id")
+             .joins(sanitize_sql_array(["JOIN professor_embeddings target ON target.professor_id = ?", professor.id]))
+             .where.not(id: professor.id)
+             .order(Arel.sql("pe.embedding <=> target.embedding, professors.id"))
+             .limit(limit).includes(:university)
+  end
 
   def self.with_profiles(institution = nil)
     scope = joins(professor: :university).where("professor_embeddings.papers > 0")
@@ -12,13 +36,7 @@ class ProfessorEmbedding < ApplicationRecord
   end
 
   def self.nearest(query)
-    values = Paper.query_embedding(query)
-    unless values.is_a?(Array) && values.size == VoyageClient::DIMENSIONS &&
-           values.all? { |v| v.is_a?(Numeric) && v.finite? } && values.any? { |v| v != 0 }
-      raise VoyageClient::Error, "Invalid query embedding"
-    end
-    vector = "[#{values.map { |v| Float(v) }.join(',')}]"
-    distance = sanitize_sql_array(["professor_embeddings.embedding <=> ?::vector", vector])
+    distance = sanitize_sql_array(["professor_embeddings.embedding <=> ?::vector", Paper.query_vector(query)])
     # The small profile table uses exact distances; ties stay stable across pages.
     # Use vectors for ordering in Postgres without transferring them into each result card.
     select(:professor_id, :papers).order(Arel.sql("#{distance}, professors.name, professors.id"))

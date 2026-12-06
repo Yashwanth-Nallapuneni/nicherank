@@ -1,6 +1,8 @@
 require "rails_helper"
 
 RSpec.describe Paper, ".query_embedding" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:vector) { Array.new(VoyageClient::DIMENSIONS, 0.5) }
 
   describe ".normalize_query" do
@@ -39,6 +41,16 @@ RSpec.describe Paper, ".query_embedding" do
 
       Paper.query_embedding("graph neural networks")
       Paper.query_embedding("graph neural network")
+    end
+
+    it "skips Voyage for VOYAGE_PAUSE after a failure, then tries again" do
+      expect(VoyageClient).to receive(:embed).twice.and_raise(VoyageClient::Error, "timeout")
+
+      expect { Paper.query_embedding("graph neural networks") }.to raise_error(VoyageClient::Error, "timeout")
+      expect { Paper.query_embedding("program synthesis") }.to raise_error(VoyageClient::Error, /failed in the last/)
+      travel(Paper::VOYAGE_PAUSE + 1.second) do
+        expect { Paper.query_embedding("program synthesis") }.to raise_error(VoyageClient::Error, "timeout")
+      end
     end
   end
 end

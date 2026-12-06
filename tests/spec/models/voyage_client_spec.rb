@@ -51,7 +51,12 @@ RSpec.describe VoyageClient do
 
   it "raises instead of returning a short result when Voyage sends fewer embeddings than texts" do
     respond_with(200, { data: [] }.to_json)
-    expect { described_class.embed(["x"], input_type: "query") }.to raise_error(VoyageClient::Error, /0 embeddings for 1/)
+    expect { described_class.embed(["x"], input_type: "query") }.to raise_error(VoyageClient::Error, /0 results for 1 inputs/)
+  end
+
+  it "raises VoyageClient::Error when the response body is JSON but not an object" do
+    respond_with(200, [].to_json)
+    expect { described_class.embed(["x"], input_type: "query") }.to raise_error(VoyageClient::Error, /Unexpected Voyage response/)
   end
 
   it "retries a dropped connection and then succeeds" do

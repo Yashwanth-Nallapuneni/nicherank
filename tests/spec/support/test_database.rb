@@ -19,9 +19,7 @@ end
 unless ActiveRecord::Base.connection.table_exists?(:venue_rankings)
   ActiveRecord::Base.connection.execute(File.read(Rails.root.join("data/db/postgres/venue_rankings.sql")))
 end
-unless ActiveRecord::Base.connection.table_exists?(:paper_embeddings)
-  ActiveRecord::Base.connection.execute(File.read(Rails.root.join("db/paper_embeddings.sql")))
-end
+ActiveRecord::Base.connection.execute(File.read(Rails.root.join("db/semantic_search.sql")))
 unless ActiveRecord::Base.connection.table_exists?(:paper_keyword_search)
   connection = ActiveRecord::Base.connection
   connection.transaction do
@@ -35,14 +33,3 @@ unless ActiveRecord::Base.connection.table_exists?(:university_ranking_invalidat
   end
 end
 
-# Match the existing production table locally; never run this against Heroku.
-unless ActiveRecord::Base.connection.table_exists?(:professor_embeddings)
-  ActiveRecord::Base.connection.execute(<<~SQL)
-    CREATE TABLE professor_embeddings (
-      professor_id bigint PRIMARY KEY REFERENCES professors(id) ON DELETE CASCADE,
-      embedding vector(512) NOT NULL,
-      papers integer NOT NULL,
-      computed_at timestamptz NOT NULL DEFAULT now()
-    )
-  SQL
-end

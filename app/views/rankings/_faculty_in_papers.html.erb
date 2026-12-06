@@ -3,7 +3,7 @@
 <section id="faculty-in-papers" class="faculty-matches" aria-labelledby="faculty-in-papers-heading" tabindex="-1"
          data-faculty-page="<%= faculty.number %>" <%= "hidden" if faculty.matches.empty? %>>
   <div class="faculty-in-papers-header">
-    <h2 id="faculty-in-papers-heading">Faculty in matching papers</h2>
+    <h2 id="faculty-in-papers-heading"><%= faculty.matches.first&.topic ? "Faculty working on this topic" : "Faculty in matching papers" %></h2>
     <% if faculty.pages > 1 %>
       <% faculty_state = search_state.merge(page: @page, anchor: "faculty-in-papers") %>
       <nav class="pagination faculty-pagination" aria-label="Matching faculty pages">
@@ -23,7 +23,7 @@
   </div>
   <ul class="faculty-results">
     <% faculty.matches.each do |match| %>
-      <%= render "professors/search_result", professor: match.professor, matching_papers: match.papers,
+      <%= render "professors/search_result", professor: match.professor, matching_papers: match.papers, topic: match.topic,
                  profile_path: professor_path(match.professor, search_state.merge(page: @page, return_to: "faculty_in_papers")),
                  school_path: root_path(search_state.except(:topic_faculty_page).merge(search_school: match.professor.university_id)) %>
     <% end %>

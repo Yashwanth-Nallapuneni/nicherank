@@ -16,12 +16,15 @@ class Paper < ApplicationRecord
   SEMANTIC_LIMIT = 200 # semantic and hybrid modes rank the closest 200 papers
   RRF_K = 60           # Reciprocal Rank Fusion constant (Cormack et al. 2009)
   HYBRID_CACHE_FOR = 10.minutes
+  VOYAGE_PAUSE = 30.seconds # after a failed query embedding, skip Voyage this long instead of waiting on each search
+  VOYAGE_DOWN = "voyage-query-embedding-down".freeze
 
   # Versions of one work (see collapse_versions). Published versions are kept over chapters and preprints.
   VERSION_PREFERENCE = { "conference-paper" => 0, "article" => 0, "book-chapter" => 1, "preprint" => 2 }.freeze
   VERSION_MIN_TITLE_WORDS = 4 # shorter titles ("Graph Neural Networks") are too generic to match on
   VERSION_MAX_YEAR_GAP = 3    # a preprint can appear a few years before its published version
-  Versions = Struct.new(:ids, :hidden) # hidden: kept id => [[paper_type, year], ...] of the copies left out
+  # hidden: kept id => [[paper_type, year], ...] of the copies left out; copies: kept id => every id of that work
+  Versions = Struct.new(:ids, :hidden, :copies)
 
   # Sort choices for search results (key => label). Anything else means "relevance".
   # Author-based sorts use a paper's alphabetically first professor / university.
@@ -111,19 +114,16 @@ class Paper < ApplicationRecord
   end
 
   # Paper ids closest in meaning to the query, nearest first (cosine distance on Voyage embeddings).
+  # Unfiltered searches use the HNSW index (SemanticIndex); with a rating filter, eligible papers are compared
+  # exactly rather than dropping matches after an approximate global search.
   def self.semantic_ids(query, venue_rating: nil)
-    vector = "[#{query_embedding(query).map { |x| Float(x) }.join(',')}]"
-    transaction do
-      # HNSW returns at most ef_search rows; raise it so all SEMANTIC_LIMIT neighbours come back.
-      connection.execute("SET LOCAL hnsw.ef_search = #{SEMANTIC_LIMIT * 2}")
-      distance = sanitize_sql_array(["paper_embeddings.embedding <=> ?::vector", vector])
-      # With a rating filter, compare eligible papers exactly rather than dropping
-      # matches after an approximate global HNSW search.
-      order = VenueRating.normalize(venue_rating) ? "(#{distance}) + 0, papers.id" : distance
-      with_venue_rating(venue_rating)
-        .joins("JOIN paper_embeddings ON paper_embeddings.paper_id = papers.id")
-        .order(Arel.sql(order)).limit(SEMANTIC_LIMIT).pluck(:id)
-    end
+    vector = query_vector(query)
+    return SemanticIndex.nearest(vector, limit: SEMANTIC_LIMIT).map(&:first) unless VenueRating.normalize(venue_rating)
+
+    distance = sanitize_sql_array(["paper_embeddings.embedding <=> ?::vector", vector])
+    with_venue_rating(venue_rating)
+      .joins("JOIN paper_embeddings ON paper_embeddings.paper_id = papers.id")
+      .order(Arel.sql("(#{distance}) + 0, papers.id")).limit(SEMANTIC_LIMIT).pluck(:id)
   end
 
   # Keyword and semantic rankings merged with Reciprocal Rank Fusion: score = sum of 1 / (RRF_K + rank).
@@ -156,7 +156,7 @@ class Paper < ApplicationRecord
   # at most VERSION_MAX_YEAR_GAP years apart. One copy per work is kept: a published version over a
   # book chapter over a preprint, then the higher-ranked. It takes the best rank any copy had.
   def self.collapse_versions(ids)
-    return Versions.new(ids, {}) if ids.size < 2
+    return Versions.new(ids, {}, ids.to_h { |id| [id, [id]] }) if ids.size < 2
 
     papers = where(id: ids).pluck(:id, :title, :year, :paper_type).to_h { |id, title, year, type| [id, [version_key(title), year, type]] }
     ids = ids.select { |id| papers.key?(id) } # ranked_page would drop a missing paper anyway
@@ -180,13 +180,15 @@ class Paper < ApplicationRecord
     copies = ids.group_by { |id| find.(id) }.values
     keep = copies.to_h { |group| [group, group.min_by { |id| [VERSION_PREFERENCE.fetch(papers[id][2], 3), rank[id]] }] }
     hidden = {}
+    all_copies = {}
     kept = copies.sort_by { |group| group.map { |id| rank[id] }.min }.map do |group|
       kept_id = keep[group]
       others = (group - [kept_id]).sort_by { |id| rank[id] }
       hidden[kept_id] = others.map { |id| [papers[id][2], papers[id][1]] } if others.any?
+      all_copies[kept_id] = group
       kept_id
     end
-    Versions.new(kept, hidden)
+    Versions.new(kept, hidden, all_copies)
   end
 
   # A title reduced to lowercase letters and digits separated by single spaces ("é" becomes "e").
@@ -213,9 +215,27 @@ class Paper < ApplicationRecord
   def self.query_embedding(query)
     text = normalize_query(query)
     Rails.cache.fetch(["query-embedding", VoyageClient::MODEL, text], expires_in: 1.week) do
+      raise VoyageClient::Error, "Voyage failed in the last #{VOYAGE_PAUSE.inspect}" if Rails.cache.read(VOYAGE_DOWN)
+
       VoyageQuota.consume!(Current.visitor_ip) # only cache misses reach Voyage, so only they count
-      VoyageClient.embed([text], input_type: "query", timeout: 3).first
+      begin
+        VoyageClient.embed([text], input_type: "query", timeout: 3).first
+      rescue VoyageClient::Error
+        Rails.cache.write(VOYAGE_DOWN, true, expires_in: VOYAGE_PAUSE) # later searches fall back at once
+        raise
+      end
     end
+  end
+
+  # The query's embedding as a pgvector literal. A malformed or all-zero vector would make every
+  # cosine distance meaningless, so it is rejected like any other embedding failure.
+  def self.query_vector(query)
+    values = query_embedding(query)
+    unless values.is_a?(Array) && values.size == VoyageClient::DIMENSIONS &&
+           values.all? { |v| v.is_a?(Numeric) && v.finite? } && values.any? { |v| v != 0 }
+      raise VoyageClient::Error, "Invalid query embedding"
+    end
+    "[#{values.map { |v| Float(v) }.join(',')}]"
   end
 
   # The text embedded for a search: Unicode compatibility forms unified (NFKC, so full-width

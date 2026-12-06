@@ -1,0 +1,15 @@
+# Known-item paper search: a description that avoids the paper's own title words => papers.id in nicherank-db.
+representing a 3D scene as a continuous volumetric function learned by an MLP to render new viewpoints: 37193
+broad benchmark measuring large language models across many scenarios and metrics: 54997
+very deep image classifiers trained with identity shortcut connections: 4050
+generating images by learning to reverse a gradual noising process: 33588
+replacing B-trees with machine learned models that predict where a record is stored: 16266
+off-policy reinforcement learning that maximizes reward plus entropy: 16569
+training model parameters so that a few gradient steps on a new task work well: 12002
+adding Laplace noise scaled to a function's sensitivity to protect individuals: 878388
+distributed system for reinforcement learning workloads with tasks and actors: 16533
+compiler that automatically optimizes deep learning operators for different hardware backends: 18665
+managing the key-value cache in pages to serve language models with high throughput: 58095
+tiling the attention computation to cut GPU memory reads and writes: 78178
+language models exploring several reasoning paths with lookahead and backtracking: 394083
+federated learning when clients have different data and compute, using a proximal term: 22923

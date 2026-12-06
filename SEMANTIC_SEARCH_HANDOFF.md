@@ -35,7 +35,7 @@ Semantic and hybrid results reuse the normal results table, sort options and pag
 | `app/models/paper_embedding.rb` | Model for `paper_embeddings`; `text_for` defines the exact embedded text. Changing it means re-embedding every paper. |
 | `app/models/paper.rb` | `semantic_ids`, `hybrid_ids`, `ranked_page`, `query_embedding` (constants `SEMANTIC_LIMIT = 200`, `RRF_K = 60`). |
 | `app/controllers/rankings_controller.rb` | Mode selection, `MAX_QUERY`, keyword fallback. |
-| `db/paper_embeddings.sql` | Creates the table and HNSW index. Additive and safe to re-run. |
+| `db/semantic_search.sql` | Creates `paper_embeddings` (HNSW index) and `professor_embeddings`. Additive and safe to re-run. |
 | `lib/tasks/embeddings.rake` | `create_table`, `status`, `backfill`. |
 
 ## Database
@@ -107,14 +107,17 @@ RAILS_ENV=test bundle exec cucumber
 - Keyword results still list each stored copy of a work. Version collapsing applies to Meaning and Both only.
 - Some papers have scraped full text or no abstract, which hurts their embedding.
 
-## Building semantic ranking on this
+## Topic ranking (faculty cards and universities)
 
-Everything ranking needs is already here: a query vector (`Paper.query_embedding`), nearest papers (`paper_embeddings` + `<=>`), and `authorships` linking papers to professors and universities. Things to decide:
+Every search also ranks faculty by how much of their work is about the query (`TopicSearch` + `TopicRanking`). The ranking orders the "Faculty working on this topic" cards (`PaperSearchMatches#faculty(ranked:)`) and fills "Universities strongest in this topic".
 
-- How many nearest papers to consider, and where to cut off papers that aren't really about the query.
-- How to turn a professor's matching papers into one score (relevance, recency, venue tier from `venue_rankings`, author position from `authorships.position`), and how to roll that up to universities without counting a shared paper twice.
-- Whether results respect the year and area filters (they should, to match the keyword rankings).
-- Caching per query and filter set, since every new query costs a Voyage call and a vector search.
+- **On-topic papers.** The 300 nearest papers (`SemanticIndex`, HNSW with iterative scan) are rescored by Voyage's reranker (`rerank-2.5-lite`). Papers below 0.5 (`ON_TOPIC`) are dropped. If even the best is below 0.6 (`GATE`), the query is not about any research here (a name, "banana bread") and the cards fall back to faculty from the matching papers.
+- **Professor score** = sum over their on-topic papers of relevance x recency x venue grade x author role. Recency is 1 this year, halving towards 0.5 every 6 years. Venue grade is the best of `papers.venue_tier` and the `venue_rankings` that apply to the paper type (A* 1, A or Q1 0.85, B 0.7, C 0.6, unrated 0.7, preprint 0.5). Middle authors count 0.6. Copies of one work count once, and authors of every copy get credit.
+- **Cards.** Top 30 professors, 3 per page, each showing their two strongest papers and an expandable per-paper breakdown. The School filter ranks only that school; professors already shown as name matches are skipped.
+- **Profiles** opened from a search list the professor's own papers on the topic (their 100 nearest, scored the same way) with a by-year timeline. Every profile shows 8 professors with similar research (`professor_embeddings`, rebuilt by `rake embeddings:professors` and after every backfill).
+- **Failures.** Voyage or the embeddings table down: the cards use the matching papers as before. Reranker down: scores use cosine similarity (within 0.2 of the nearest paper, none if the nearest is farther than 0.45), cached 5 minutes.
+- **Caching.** Per normalized query and venue rating, for a day. Only the venue rating filter applies, like the paper results.
+- **Quality.** `bin/rails semantic:eval` (79 topics with known experts, 14 described papers): a known expert in the top 10 for 96% of topics, recall@10 0.81, MRR 0.67.
 
 ## Duplicate versions (added on `feature/semantic-search-improvements`)
 

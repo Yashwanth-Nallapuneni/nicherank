@@ -1,4 +1,4 @@
-# One Voyage embedding per paper, stored in paper_embeddings (db/paper_embeddings.sql).
+# One Voyage embedding per paper, stored in paper_embeddings (db/semantic_search.sql).
 class PaperEmbedding < ApplicationRecord
   self.primary_key = "paper_id"
   belongs_to :paper

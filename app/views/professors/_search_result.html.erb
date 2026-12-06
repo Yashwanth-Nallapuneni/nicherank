@@ -10,6 +10,19 @@
         <% end %>
       </ul>
     <% end %>
+    <% if (row = local_assigns[:topic]) %>
+      <details class="topic-score" data-testid="topic-score">
+        <% newest = row.contributions.filter_map { |c| c.paper.year }.max %>
+        <summary>Topic score <strong data-testid="topic-professor-score"><%= row.score %></strong> from <%= pluralize(row.contributions.size, "on-topic paper") %><%= ", newest #{newest}" if newest %></summary>
+        <p>Each paper adds relevance × recency × venue grade × author role (first and last authors count fully).</p>
+        <ol class="breakdown" data-testid="score-breakdown">
+          <% row.contributions.each do |c| %>
+            <li><%= c.paper.title %> (<%= [c.paper.venue, c.paper.year].compact_blank.join(", ") %>):
+              <%= number_to_percentage(c.relevance * 100, precision: 0) %> relevance × <%= c.recency.round(2) %> recency × <%= c.venue.round(2) %> venue (<%= c.grade || (c.paper.paper_type == "preprint" ? "preprint" : "unrated") %>) × <%= c.role.round(2) %> role = <strong><%= c.weight.round(2) %></strong></li>
+          <% end %>
+        </ol>
+      </details>
+    <% end %>
     <% if local_assigns[:publication_count] %>
       <small>Profile based on <%= number_with_delimiter(publication_count) %> <%= "publication".pluralize(publication_count) %></small>
     <% end %>

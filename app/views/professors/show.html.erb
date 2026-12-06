@@ -14,6 +14,34 @@
 <p><%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %>, <%= @filters.from %>–<%= @filters.to %></p>
 <% if @filters.venue_rating %><p class="metadata">Venue rating: <%= VenueRating::OPTIONS.fetch(@filters.venue_rating) %></p><% end %>
 </header>
+<% if @notice %><p class="notice" role="status"><%= @notice %></p><% end %>
+<% if @topic_papers&.any? %>
+<section class="topic-papers" aria-labelledby="topic-papers-heading">
+<h2 id="topic-papers-heading">Papers on “<%= @query %>”</h2>
+<p data-testid="topic-timeline" class="metadata">By year: <%= topic_timeline(@topic_papers.map(&:first)) %></p>
+<div class="table-scroll">
+<table data-testid="professor-topic-papers" class="papers-table">
+  <caption class="sr-only">Papers on this topic, best match first</caption>
+  <thead>
+    <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">Venue</th><th scope="col">Match</th></tr>
+  </thead>
+  <tbody>
+    <% @topic_papers.each do |paper, score| %>
+      <tr data-testid="professor-topic-paper">
+        <td class="year"><%= paper.year %></td>
+        <td data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
+        <td><%= render "papers/venue", paper: paper %></td>
+        <td data-testid="topic-match"><%= number_to_percentage(score * 100, precision: 0) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
+</section>
+<h2>All papers</h2>
+<% elsif @topic_papers %>
+<p data-testid="no-topic-papers">No papers by <%= @professor.name %> on “<%= @query %>” in this selection.</p>
+<% end %>
 <div class="table-scroll">
 <table data-testid="professor-papers" class="papers-table">
   <thead>
@@ -31,4 +59,14 @@
 </table>
 </div>
 <% if @papers.empty? %><p>No papers in this selection</p><% end %>
+<% if @similar.any? %>
+<section class="similar-professors" aria-labelledby="similar-heading">
+<h2 id="similar-heading">Professors with similar research</h2>
+<ul data-testid="similar-professors">
+  <% @similar.each do |professor| %>
+    <li><%= link_to professor.name, professor_path(professor, @filters.to_params.merge(q: @query.presence).compact) %>, <%= professor.university.name %></li>
+  <% end %>
+</ul>
+</section>
+<% end %>
 </div>

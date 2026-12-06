@@ -1,6 +1,7 @@
 class RankingsController < ApplicationController
   MAX_QUERY = 300 # characters; longer searches are cut so each new query stays a small Voyage call
   FACULTY_MATCH_LIMIT = 5
+  TOPIC_FACULTY = 30 # professors ranked by topic score for the faculty cards (10 pages of 3)
 
   before_action :set_view_state, only: %i[index faculty]
 
@@ -59,11 +60,24 @@ class RankingsController < ApplicationController
     names = Professor.matching_name(@query)
     names = names.where(university: @search_school) if @search_school
     @faculty_matches = names.includes(:university).limit(FACULTY_MATCH_LIMIT).to_a
-    @faculty_in_papers = matches.faculty(page: integer_param(:topic_faculty_page), excluding: @faculty_matches.map(&:id))
+    @faculty_in_papers = matches.faculty(page: integer_param(:topic_faculty_page), excluding: @faculty_matches.map(&:id),
+                                         ranked: topic_faculty)
 
     @total_capped = capped && !@search_school
     @total = matches.paper_ids.size
     paginate { |page| Paper.ranked_page(matches.paper_ids, page: page, sort: sort) }
+  end
+
+  # Professors ranked by their work on the query (TopicSearch), or nil when that is unavailable or the query
+  # matches no research (a name, "banana bread"): the cards then list faculty from the matching papers.
+  def topic_faculty
+    @topic = TopicSearch.new(@query, @filters)
+    rows = @topic.professors(limit: TOPIC_FACULTY, university_id: @search_school&.id)
+    @universities = @topic.universities unless @search_school || faculty_fragment?
+    rows.presence
+  rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
+    Rails.logger.warn("Topic ranking unavailable, listing faculty by matching papers: #{e.class}: #{e.message}")
+    @topic = nil
   end
 
   def paginate
