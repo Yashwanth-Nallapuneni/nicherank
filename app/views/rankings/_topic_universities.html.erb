@@ -1,10 +1,23 @@
 <%# Universities ranked by their professors' work on the query (TopicRanking#universities). %>
 <% if @universities.present? %>
-  <section class="topic-universities" aria-labelledby="topic-universities-heading">
-    <h2 id="topic-universities-heading">Universities strongest in this topic</h2>
-    <ol data-testid="topic-universities">
+  <section id="topic-schools" class="topic-universities" aria-labelledby="topic-universities-heading" tabindex="-1">
+    <h2 id="topic-universities-heading">Schools with matching research</h2>
+    <ol class="topic-school-list" data-testid="topic-universities" role="list">
       <% @universities.each do |row| %>
-        <li data-testid="topic-university"><%= link_to row.university.name, root_path(search_navigation_params.except(:topic_faculty_page).merge(search_school: row.university.id)) %>: <%= row.score %> (<%= pluralize(row.professors, "professor") %>)</li>
+        <li class="topic-school" data-testid="topic-university">
+          <div class="topic-school-heading">
+            <%= institution_logo(row.university) %>
+            <div>
+              <h3><%= row.university.name %></h3>
+              <p class="topic-school-count"><%= pluralize(row.professors, "matching faculty member") %></p>
+            </div>
+          </div>
+          <p class="topic-school-faculty"><%= row.faculty_names.to_sentence %></p>
+          <%= link_to root_path(search_navigation_params.except(:topic_faculty_page).merge(search_school: row.university.id, anchor: "faculty-in-papers")),
+                      class: "topic-school-link" do %>
+            View matching faculty <span class="sr-only">at <%= row.university.name %></span><%= ui_icon(:chevron) %>
+          <% end %>
+        </li>
       <% end %>
     </ol>
   </section>

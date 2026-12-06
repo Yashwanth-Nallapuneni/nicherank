@@ -1,27 +1,23 @@
 <li class="faculty-result" data-testid="faculty-result">
   <%= institution_logo(professor.university) %>
   <div>
+    <% topic = local_assigns[:topic] %>
     <h3><%= link_to professor.name, profile_path %></h3>
-    <p><%= professor.title %> · <%= link_to professor.university.name, local_assigns[:school_path] || school_rankings_path(professor.university) %></p>
-    <% if local_assigns[:matching_papers] %>
+    <% school = link_to professor.university.name, local_assigns[:school_path] || school_rankings_path(professor.university) %>
+    <% if (related = local_assigns[:related]) %>
+      <% description = related.shared_count.positive? ? "Coauthored #{pluralize(related.shared_count, "paper")}" : "Similar research" %>
+      <p class="topic-faculty-context"><%= school %> <span><%= description %></span></p>
+    <% elsif topic %>
+      <p class="topic-faculty-context"><%= school %><span><%= topic_paper_summary(topic.contributions.map(&:paper)) %></span></p>
+    <% else %>
+      <p><%= professor.title %> · <%= school %></p>
+    <% end %>
+    <% if local_assigns[:matching_papers].present? %>
       <ul class="faculty-paper-links">
         <% matching_papers.each do |paper| %>
           <li><%= external_link_to paper.title, paper_source_url(paper) %> <span><%= paper.year %></span></li>
         <% end %>
       </ul>
-    <% end %>
-    <% if (row = local_assigns[:topic]) %>
-      <details class="topic-score" data-testid="topic-score">
-        <% newest = row.contributions.filter_map { |c| c.paper.year }.max %>
-        <summary>Topic score <strong data-testid="topic-professor-score"><%= row.score %></strong> from <%= pluralize(row.contributions.size, "on-topic paper") %><%= ", newest #{newest}" if newest %></summary>
-        <p>Each paper adds relevance × recency × venue grade × author role (first and last authors count fully).</p>
-        <ol class="breakdown" data-testid="score-breakdown">
-          <% row.contributions.each do |c| %>
-            <li><%= c.paper.title %> (<%= [c.paper.venue, c.paper.year].compact_blank.join(", ") %>):
-              <%= number_to_percentage(c.relevance * 100, precision: 0) %> relevance × <%= c.recency.round(2) %> recency × <%= c.venue.round(2) %> venue (<%= c.grade || (c.paper.paper_type == "preprint" ? "preprint" : "unrated") %>) × <%= c.role.round(2) %> role = <strong><%= c.weight.round(2) %></strong></li>
-          <% end %>
-        </ol>
-      </details>
     <% end %>
     <% if local_assigns[:publication_count] %>
       <small>Profile based on <%= number_with_delimiter(publication_count) %> <%= "publication".pluralize(publication_count) %></small>

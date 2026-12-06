@@ -15,7 +15,7 @@ class TopicRanking
     def weight = relevance * recency * venue * role
   end
   Row = Data.define(:rank, :professor, :score, :contributions)
-  UniversityRow = Data.define(:rank, :university, :score, :professors)
+  UniversityRow = Data.define(:rank, :university, :score, :professors, :faculty_names)
 
   # hits: TopicSearch::Hit list, best first.
   def initialize(hits, params: Params.default)
@@ -25,16 +25,17 @@ class TopicRanking
 
   # university_id: rank only that school's professors (the search's School filter).
   def rows(limit: 20, university_id: nil)
-    listed = by_professor
-    listed = listed.slice(*Professor.where(id: listed.keys, university_id:).ids) if university_id
-    top = ranked(listed.transform_values { |list| list.sum(&:weight) }, limit)
+    scores = professor_scores
+    scores = scores.slice(*Professor.where(id: scores.keys, university_id:).ids) if university_id
+    top = ranked(scores, limit)
     professors = Professor.includes(:university).where(id: top.map(&:first)).index_by(&:id)
-    top.each_with_index.map { |(id, score), i| Row.new(i + 1, professors[id], score.round(2), listed[id]) }
+    top.each_with_index.map { |(id, score), i| Row.new(i + 1, professors[id], score.round(2), by_professor[id]) }
   end
 
   # Universities by their professors' work on the topic. A paper shared by colleagues counts once per university.
   def universities(limit: 10)
-    university_of = Professor.where(id: by_professor.keys).pluck(:id, :university_id).to_h
+    faculty = Professor.where(id: by_professor.keys).pluck(:id, :university_id, :name)
+    university_of = faculty.to_h { |id, university_id, _| [id, university_id] }
     paper_weights = Hash.new(0.0)
     by_professor.each do |id, list|
       list.each do |c|
@@ -43,10 +44,14 @@ class TopicRanking
       end
     end
     totals = paper_weights.each_with_object(Hash.new(0.0)) { |((university_id, _), weight), sums| sums[university_id] += weight }
-    people = university_of.values.tally
+    faculty_by_school = faculty.group_by { |_, university_id, _| university_id }
     top = ranked(totals, limit)
     universities = University.where(id: top.map(&:first)).index_by(&:id)
-    top.each_with_index.map { |(id, score), i| UniversityRow.new(i + 1, universities[id], score.round(2), people[id]) }
+    top.each_with_index.map do |(id, score), i|
+      people = faculty_by_school.fetch(id)
+      names = people.sort_by { |professor_id, _, _| [-professor_scores.fetch(professor_id), professor_id] }.first(3).map(&:last)
+      UniversityRow.new(i + 1, universities[id], score.round(2), people.size, names)
+    end
   end
 
   private
@@ -55,6 +60,8 @@ class TopicRanking
   def by_professor
     @by_professor ||= contributions.group_by(&:first).transform_values { |list| list.map(&:last).sort_by { |c| -c.weight } }
   end
+
+  def professor_scores = @professor_scores ||= by_professor.transform_values { |list| list.sum(&:weight) }
 
   def ranked(scores, limit) = scores.sort_by { |id, score| [-score, id] }.first(limit)
 

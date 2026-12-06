@@ -1,10 +1,12 @@
 (() => {
   "use strict";
 
-  let section = document.getElementById("faculty-in-papers");
+  let section = document.querySelector("[data-faculty-page]");
   if (!section) return;
 
   const status = document.querySelector("[data-faculty-page-status]");
+  const pageParam = section.dataset.facultyPageParam || "topic_faculty_page";
+  const fragment = section.dataset.facultyFragment || "faculty_in_papers";
   let pending;
 
   function syncLinks() {
@@ -15,8 +17,8 @@
     const links = document.querySelectorAll("[data-faculty-page-link], [data-faculty-page-links] a, #faculty-matches h3 a");
     links.forEach(link => {
       const url = new URL(link.href);
-      if (page === "1") url.searchParams.delete("topic_faculty_page");
-      else url.searchParams.set("topic_faculty_page", page);
+      if (page === "1") url.searchParams.delete(pageParam);
+      else url.searchParams.set(pageParam, page);
       link.href = url;
     });
   }
@@ -29,7 +31,7 @@
 
     try {
       const fragmentUrl = new URL(url);
-      fragmentUrl.searchParams.set("fragment", "faculty_in_papers");
+      fragmentUrl.searchParams.set("fragment", fragment);
       const response = await fetch(fragmentUrl, { signal: request.signal });
       if (!response.ok) throw new Error("Faculty page unavailable");
 
@@ -76,7 +78,7 @@
 
   window.addEventListener("popstate", () => {
     const url = new URL(location.href);
-    const page = url.searchParams.get("topic_faculty_page") || "1";
+    const page = url.searchParams.get(pageParam) || "1";
     if (page !== section.dataset.facultyPage) loadPage(url.href);
     else pending?.abort();
   });

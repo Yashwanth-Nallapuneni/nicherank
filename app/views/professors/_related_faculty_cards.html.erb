@@ -1,0 +1,6 @@
+<ul class="faculty-results<%= " related-faculty-all" if full_list %>" data-testid="similar-professors" role="list">
+  <% matches.each do |match| %>
+    <%= render "professors/search_result", professor: match.professor, related: match, matching_papers: [match.shared_paper].compact,
+               profile_path: professor_path(match.professor, @profile_context) %>
+  <% end %>
+</ul>

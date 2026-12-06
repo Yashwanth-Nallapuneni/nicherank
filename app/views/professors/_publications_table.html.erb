@@ -1,0 +1,17 @@
+<div class="table-scroll">
+  <table data-testid="professor-papers" class="papers-table">
+    <thead>
+      <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">Venue</th></tr>
+    </thead>
+    <tbody>
+      <% @papers.each do |paper| %>
+        <tr data-testid="professor-paper">
+          <td data-testid="paper-year" class="year"><%= paper.year %></td>
+          <td data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
+          <td><%= render "papers/venue", paper: paper %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if @papers.empty? %><p>No papers in this selection</p><% end %>

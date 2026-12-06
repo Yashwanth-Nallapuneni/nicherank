@@ -5,7 +5,7 @@ require_relative "../support/ranking_helpers"
 require_relative "../support/embedding_helpers"
 
 # Story: As a student, I want the faculty for my search ordered by how much of their work is about my topic,
-# with the papers behind each score, so that I can find the right advisor.
+# with the papers that connect them to the query, so that I can find the right advisor.
 RSpec.describe "Topic ranking of faculty", type: :feature do
   include RankingHelpers
   include EmbeddingHelpers
@@ -44,7 +44,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     stub_query_embedding(topic_query => concept_vector(0))
   end
 
-  it "orders the faculty cards by topic score, with each card's strongest papers and a per-paper breakdown" do
+  it "orders the faculty cards by topic score and shows each card's strongest papers" do
     bob = professor_named("Bob Newcomer")
     paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
     search(topic_query)
@@ -52,12 +52,18 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).to have_css("h2", text: "Faculty working on this topic")
     expect(card_names).to eq(["Alice Researcher", "Bob Newcomer"])
     within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
-      expect(page).to have_css('[data-testid="topic-professor-score"]', text: /\d/)
-      expect(page).to have_text("from 2 on-topic papers, newest 2024")
+      expect(page).to have_text("2 matching papers · latest 2024")
       expect(page).to have_link("Imitation learning from human video")
-      expect(all('[data-testid="score-breakdown"] li', visible: :all).size).to eq(2)
+      expect(page).to have_no_css("summary", exact_text: "Why this match?", visible: :all)
     end
-    expect(page).to have_css('[data-testid="topic-university"]', text: "Northbridge University")
+    within('[data-testid="topic-university"]') do
+      expect(page).to have_css("h3", exact_text: "Northbridge University")
+      expect(page).to have_text("Alice Researcher and Bob Newcomer")
+      expect(page).to have_text("2 matching faculty members")
+      click_link "View matching faculty"
+    end
+    expect(page).to have_select("School", selected: uni.name)
+    expect(page).to have_field("Search papers", with: topic_query)
   end
 
   it "lists faculty from the matching papers when the query matches no research" do
@@ -65,7 +71,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     search(topic_query)
 
     expect(page).to have_css("h2", text: "Faculty in matching papers")
-    expect(page).not_to have_css('[data-testid="topic-score"]')
+    expect(page).not_to have_css(".topic-faculty-context")
     expect(page).not_to have_css('[data-testid="topic-universities"]')
   end
 
@@ -75,7 +81,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     within("#faculty-in-papers") { click_link "Alice Researcher" }
 
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")
-    expect(page).to have_css('[data-testid="topic-timeline"]', text: "By year: 2024: 2")
+    expect(page).to have_text("2 matching papers · latest 2024")
+    expect(page).to have_css('[data-testid="topic-timeline"] li', text: "2024 · 2 papers", visible: :all)
     rows = all('[data-testid="professor-topic-paper"]')
     expect(rows.map { |row| row.find('[data-testid="paper-title"]').text }).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     expect(rows.map { |row| row.find('[data-testid="topic-match"]').text }).to eq(%w[90% 80%])
@@ -100,13 +107,74 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     expect(page).not_to have_css('[data-testid="professor-topic-papers"]')
   end
 
-  it "shows professors with similar research, nearest first" do
+  it "suggests direct collaborators first after a name search and pages the same recommendations on the profile" do
+    collaborator = professor_named("Dana Collaborator")
+    published = paper_by(alice, "Imitation learning from human video", concept_vector(2))
+    preprint = paper_by(alice, published.title, concept_vector(2))
+    preprint.update!(paper_type: "preprint", year: 2023)
+    second_work = paper_by(alice, "Query optimization for distributed stores", concept_vector(2))
+    [published, preprint, second_work].each { |paper| Authorship.create!(professor: collaborator, paper:) }
+    paper_by(alice, "Early experiments in robotics", concept_vector(0)).update!(year: 2022)
+    paper_by(alice, "Recent experiments in robotics", concept_vector(0))
+    ["Bob Similar", "Carol Similar", "Evan Similar"].each do |name|
+      paper_by(professor_named(name), "Robot demonstrations by #{name}", concept_vector(0))
+    end
+    ProfessorEmbedding.rebuild
+    search("Alice Researcher")
+
+    expect(page).to have_css("h2", exact_text: "Researchers similar to Alice Researcher")
+    expect(card_names.size).to eq(3)
+    expect(card_names.first).to eq(collaborator.name)
+    within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
+      expect(page).to have_text("Coauthored 2 papers")
+      expect(page).to have_link(second_work.title)
+      click_link collaborator.name
+    end
+    expect(page).to have_no_css('[data-testid="professor-topic-papers"]')
+    click_link "Back to similar faculty"
+    within("#faculty-in-papers") { click_link "Next faculty page" }
+    remaining = card_names
+    expect(remaining.size).to eq(1)
+    expect(remaining).not_to include(collaborator.name)
+    within("#faculty-matches") { click_link alice.name }
+
+    within("#related-faculty") do
+      expect(all("h3 a").map(&:text).first).to eq(collaborator.name)
+      click_link "Next faculty page"
+    end
+    expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
+    within('[data-testid="professor-papers"]') do
+      expect(page).to have_css('[data-testid="professor-paper"]', count: 5)
+      expect(page).to have_link("Recent experiments in robotics")
+      expect(page).to have_no_link("Early experiments in robotics")
+    end
+    click_link "Similar faculty"
+    expect(page).to have_current_path(similar_faculty_professor_path(alice), ignore_query: true)
+    expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to include(collaborator.name, *remaining)
+    expect(page).to have_css('[data-testid="similar-professors"] [data-testid="faculty-result"]', count: 4)
+    expect(page).to have_no_link("Next faculty page")
+    click_link "Publications"
+    expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 6)
+    expect(page).to have_link("Early experiments in robotics")
+    click_link "Back to profile"
+    expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
+    click_link "Back to faculty matches"
+    expect(card_names).to eq(remaining)
+  end
+
+  it "shows similar professors before the general publication list and keeps the search context" do
     paper_by(professor_named("Bob Similar"), "Imitation from demonstrations", concept_vector(0, toward: 2, weight: 1.0))
     paper_by(professor_named("Carol Distant"), "Sparse linear algebra", concept_vector(4))
     ProfessorEmbedding.rebuild
-    visit professor_path(alice)
+    visit professor_path(alice, q: topic_query, search_school: uni.id, return_to: "faculty_in_papers")
 
-    expect(all('[data-testid="similar-professors"] li').map { |li| li.text[/\A[\w ]+/] }).to eq(["Bob Similar", "Carol Distant"])
+    expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to eq(["Bob Similar", "Carol Distant"])
+    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research", "Recent publications"])
+    click_link "Bob Similar"
+    click_link "Back to matching faculty"
+    expect(page).to have_select("School", selected: uni.name)
+    expect(page).to have_field("Search papers", with: topic_query)
   end
 
   it "still shows a professor page when similar professors can't be read" do

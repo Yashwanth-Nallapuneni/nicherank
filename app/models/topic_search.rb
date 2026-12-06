@@ -13,7 +13,7 @@ class TopicSearch
   FALLBACK_GATE = 0.45       # without the reranker: no match if even the nearest paper is farther than this
   FALLBACK_TTL = 5.minutes
   CACHE_TTL = 1.day          # new papers reach meaning search within a day of `rake embeddings:backfill`
-  CACHE_VERSION = 4          # bump when Hit, Result or TopicRanking's rows change shape
+  CACHE_VERSION = 5          # bump when Hit, Result or TopicRanking's rows change shape
 
   # score: 0..1 match (reranker score, or cosine similarity without it). relevance: score rescaled so the best
   # paper is 1 and the on-topic threshold is 0. copy_ids: every stored copy of this work (Paper.collapse_versions),
