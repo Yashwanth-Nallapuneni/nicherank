@@ -6,7 +6,7 @@
   <%= form_with url: faculty_path, method: :get, local: true, class: "faculty-search-form" do %>
     <div>
       <%= label_tag :q, "Research topic" %>
-      <%= search_field_tag :q, @query, placeholder: "e.g. teaching robots through demonstrations", maxlength: 300 %>
+      <%= search_field_tag :q, @query, autocomplete: "off", placeholder: "e.g. teaching robots through demonstrations", maxlength: 300 %>
     </div>
     <div>
       <%= label_tag :institution, "Institution" %>

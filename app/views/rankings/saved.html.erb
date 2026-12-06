@@ -7,7 +7,7 @@
     <fieldset class="search">
       <%= ui_icon(:search) %>
       <%= label_tag :q, "Search all papers, faculty, or schools", class: "sr-only" %>
-      <%= search_field_tag :q, nil, placeholder: "Topic, professor, or school" %>
+      <%= search_field_tag :q, nil, autocomplete: "off", placeholder: "Topic, professor, or school" %>
       <%= submit_tag "Search", class: "search-submit" %>
     </fieldset>
   <% end %>
