@@ -9,7 +9,7 @@
 <% end %>
 <header class="profile-header">
 <h1><%= @professor.name %></h1>
-<p><%= link_to @professor.university.name, school_rankings_path(@professor.university) %><% if @professor.homepage_url.present? %> · <%= link_to "Website", @professor.homepage_url %><% end %></p>
+<p><%= link_to @professor.university.name, school_rankings_path(@professor.university) %><% if @professor.homepage_url.present? %> · <%= external_link_to "Website", @professor.homepage_url %><% end %></p>
 <p><%= @filters.all_areas? ? "All areas" : @filters.areas.join(", ") %>, <%= @filters.from %>–<%= @filters.to %></p>
 <% if @filters.venue_rating %><p class="metadata">Venue rating: <%= VenueRating::OPTIONS.fetch(@filters.venue_rating) %></p><% end %>
 </header>
@@ -22,7 +22,7 @@
     <% @papers.each do |paper| %>
       <tr data-testid="professor-paper">
         <td data-testid="paper-year" class="year"><%= paper.year %></td>
-        <td data-testid="paper-title"><%= link_to paper.title, paper_source_url(paper) %></td>
+        <td data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
         <td><%= render "papers/venue", paper: paper %></td>
       </tr>
     <% end %>
