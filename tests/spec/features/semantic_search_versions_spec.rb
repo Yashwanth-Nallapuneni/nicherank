@@ -4,8 +4,7 @@ require "rails_helper"
 require_relative "../support/ranking_helpers"
 require_relative "../support/embedding_helpers"
 
-# Meaning and hybrid results list each work once (Paper.collapse_versions).
-RSpec.describe "Semantic search results", type: :feature do
+RSpec.describe "Paper versions in search results", type: :feature do
   include RankingHelpers
   include EmbeddingHelpers
 
@@ -31,17 +30,10 @@ RSpec.describe "Semantic search results", type: :feature do
     stub_query_embedding("teaching robots by showing them" => concept_vector(0))
   end
 
-  def search(query, mode)
-    open_rankings
-    fill_in "Search papers", with: query
-    choose mode
-    click_button "Search"
-  end
-
   def titles = all('[data-testid="paper-title"]').map(&:text)
 
   it "lists a work once, in its published version, and names the version it left out" do
-    search("teaching robots by showing them", "Meaning (semantic)")
+    visit root_path(q: "teaching robots by showing them")
 
     expect(titles).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     within(first('[data-testid="paper-result"]')) do
@@ -50,38 +42,24 @@ RSpec.describe "Semantic search results", type: :feature do
     expect(page).to have_css('[data-testid="other-versions"]', count: 1)
   end
 
-  it "counts works, not copies" do
+  it "paginates distinct works" do
     stub_const("Paper::SEARCH_LIMIT", 1)
-    search("teaching robots by showing them", "Meaning (semantic)")
+    visit root_path(q: "teaching robots by showing them")
 
-    expect(page).to have_text("Showing the top 1 of 2 closest papers")
+    expect(page).to have_text("Showing the top 1 of 2 matching papers")
+    click_link "Next"
+    expect(titles).to eq(["Query optimization for column stores"])
   end
 
-  it "lists each work once in hybrid mode too" do
-    search("teaching robots by showing them", "Both (hybrid)")
-
-    expect(titles.count { |t| t.casecmp?("Imitation learning from human video") }).to eq(1)
-  end
-
-  it "leaves keyword results unchanged" do
-    search("imitation learning", "Keyword")
-
-    expect(titles).to contain_exactly("Imitation learning from human video", "Imitation Learning from Human Video")
-    expect(page).to have_no_css('[data-testid="other-versions"]')
-  end
-
-  it "applies venue ratings before collapsing versions in meaning and hybrid results" do
+  it "applies venue ratings before collapsing versions" do
     Paper.find_by!(openalex_id: "W990003").update!(venue: "Unrated venue")
     store("W990004", "Imitation learning from human video", concept_vector(0, toward: 1, weight: 0.2), type: "article", year: 2025)
     VenueRating.create!(venue: "NeurIPS", source: "icore2026", ranking: "A*", kind: "conference", match_method: "exact_title")
     VenueRating.create!(venue: "NeurIPS", source: "era2010", ranking: "A", kind: "journal", match_method: "exact_title")
 
-    %w[semantic hybrid].each do |mode|
-      visit root_path(q: "teaching robots by showing them", mode: mode, venue_rating: "rated")
-      expect(titles).to eq(["Imitation learning from human video"])
-      expect(page).to have_css('[data-testid="other-versions"]', exact_text: "Also listed as article (2025)")
-      expect(page).to have_css('.venue-rating', exact_text: "ICORE 2026 · A*")
-      expect(page).not_to have_text("Search by meaning is unavailable")
-    end
+    visit root_path(q: "teaching robots by showing them", venue_rating: "rated")
+    expect(titles).to eq(["Imitation learning from human video"])
+    expect(page).to have_css('[data-testid="other-versions"]', exact_text: "Also listed as article (2025)")
+    expect(page).to have_css('.venue-rating', exact_text: "ICORE 2026 · A*")
   end
 end

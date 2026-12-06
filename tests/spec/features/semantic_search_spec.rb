@@ -4,9 +4,7 @@ require "rails_helper"
 require_relative "../support/ranking_helpers"
 require_relative "../support/embedding_helpers"
 
-# Story: As a student, I want to search papers by meaning so that papers that
-# describe my topic in different words still show up.
-RSpec.describe "Searching papers by meaning", type: :feature do
+RSpec.describe "Default paper search", type: :feature do
   include RankingHelpers
   include EmbeddingHelpers
 
@@ -30,48 +28,49 @@ RSpec.describe "Searching papers by meaning", type: :feature do
     stub_query_embedding("teaching robots by showing them" => concept_vector(0))
   end
 
-  def search(query, mode)
-    open_rankings
+  def search(query)
     fill_in "Search papers", with: query
-    choose mode
     click_button "Search"
   end
 
   def titles = all('[data-testid="paper-title"]').map(&:text)
 
-  it "finds a paper with no words in common with the query" do
-    search("teaching robots by showing them", "Keyword")
-    expect(page).to have_text("No papers found")
-
-    search("teaching robots by showing them", "Meaning (semantic)")
+  it "uses the default search even when an old link specifies a mode" do
+    visit root_path(q: "teaching robots by showing them", mode: "keyword")
     expect(titles.first).to eq("Imitation learning from human video")
-    expect(page).to have_checked_field("Meaning (semantic)")
+    expect(page).to have_no_field("mode", type: :radio)
   end
 
-  it "keeps the chosen mode when sorting and when going back from a professor" do
-    search("teaching robots by showing them", "Both (hybrid)")
+  it "keeps meaning matches when sorting and when going back from a professor" do
+    open_rankings
+    search("teaching robots by showing them")
     select "Year (newest first)", from: "Sort by"
     click_button "Sort"
-    expect(page).to have_checked_field("Both (hybrid)")
+    expect(titles).to include("Imitation learning from human video")
 
     within(find('[data-testid="ranking-row"]', text: "Northbridge University")) { click_button "Show faculty" }
     click_link "View papers"
     click_link "Back to rankings"
-    expect(page).to have_checked_field("Both (hybrid)")
+    expect(titles).to include("Imitation learning from human video")
   end
 
   it "falls back to keyword results with a notice when the embedding service fails" do
     allow(Paper).to receive(:query_embedding).and_raise(VoyageClient::Error, "down")
-    search("query optimization", "Meaning (semantic)")
+    open_rankings
+    search("query optimization")
 
     expect(page).to have_text("Search by meaning is unavailable right now")
     expect(titles).to eq(["Query optimization for column stores"])
-    expect(page).to have_checked_field("Keyword")
+
+    stub_query_embedding("teaching robots by showing them" => concept_vector(0))
+    search("teaching robots by showing them")
+    expect(titles.first).to eq("Imitation learning from human video")
   end
 
   it "falls back to keyword results when the embeddings table can't be read" do
     allow(Paper).to receive(:semantic_ids).and_raise(ActiveRecord::StatementInvalid, "relation does not exist")
-    search("query optimization", "Meaning (semantic)")
+    open_rankings
+    search("query optimization")
 
     expect(page).to have_text("Search by meaning is unavailable right now")
     expect(titles).to eq(["Query optimization for column stores"])
@@ -80,12 +79,7 @@ RSpec.describe "Searching papers by meaning", type: :feature do
   it "cuts very long searches before they reach the embedding service" do
     long = "robots " * 100
     expect(Paper).to receive(:query_embedding).with(long.strip.first(RankingsController::MAX_QUERY)).and_return(concept_vector(0))
-    visit root_path(q: long, mode: "semantic")
+    visit root_path(q: long)
     expect(titles.first).to eq("Imitation learning from human video")
-  end
-
-  it "uses keyword search by default" do
-    open_rankings
-    expect(page).to have_checked_field("Keyword")
   end
 end

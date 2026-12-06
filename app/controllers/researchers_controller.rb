@@ -2,7 +2,7 @@ class ResearchersController < ApplicationController
   def index
     @filters = RankingFilters.new({})
     @query = params[:q].is_a?(String) ? params[:q].strip.first(300) : ""
-    @mode, @sort = "keyword", "relevance"
+    @sort = "relevance"
     @universities = University.order(:name)
     @institution = params[:institution].presence_in(@universities.map(&:openalex_id))
     @page = 1

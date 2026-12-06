@@ -24,20 +24,12 @@
         <%= label_tag :institution_sort, "Sort institutions", class: "sr-only" %>
         <%= select_tag :institution_sort, options_for_select(Ranking::SORTS.map { |key, label| [label, key] }, @filters.institution_sort), data: { auto_submit: true } %>
       </div>
-      <fieldset class="search-mode">
-        <legend>Search by</legend>
-        <% RankingsController::MODES.each do |value, label| %>
-          <%= label_tag "mode_#{value}" do %>
-            <%= radio_button_tag :mode, value, @mode == value %><%= label %>
-          <% end %>
-        <% end %>
-      </fieldset>
     </div>
 
     <aside class="filters-panel" id="filter-panel" aria-label="Ranking filters">
       <div class="panel-title">
         <h2><%= ui_icon(:filters) %> Filters</h2>
-        <%= link_to "Reset", root_path(q: @query.presence, mode: @mode, view: ("saved" if @saved_view)), class: "reset" %>
+        <%= link_to "Reset", root_path(q: @query.presence, view: ("saved" if @saved_view)), class: "reset" %>
       </div>
       <section class="filter-section">
         <h3>Research areas</h3>

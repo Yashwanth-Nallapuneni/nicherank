@@ -18,12 +18,6 @@ Given("the embedding service is down") do
   allow(Paper).to receive(:query_embedding).and_raise(VoyageClient::Error, "service down")
 end
 
-When("I search by {string} for {string}") do |mode, query|
-  fill_in "Search papers", with: query
-  choose mode
-  click_button "Search"
-end
-
 Then("{string} should be the first search result") do |title|
   expect(first('[data-testid="paper-title"]').text).to eq(title)
 end
