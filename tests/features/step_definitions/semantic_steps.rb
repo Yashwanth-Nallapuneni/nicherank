@@ -55,7 +55,7 @@ Then("{string} should be the top professor for the topic") do |name|
   expect(first('#faculty-in-papers [data-testid="faculty-result"] h3').text).to eq(name)
 end
 
-Then("{string} should be the strongest university for the topic") do |name|
+Then("{string} should be the first school by matching faculty") do |name|
   expect(first('[data-testid="topic-university"] h3').text).to eq(name)
 end
 

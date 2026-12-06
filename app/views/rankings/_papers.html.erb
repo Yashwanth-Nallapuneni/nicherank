@@ -4,13 +4,6 @@
     <% if @notice %>
       <p class="notice" role="status"><%= @notice %></p>
     <% end %>
-    <% if @universities.present? %>
-      <nav class="section-links" aria-label="Jump to search results">
-        <%= link_to "Faculty", "#faculty-in-papers" unless @faculty_in_papers.matches.empty? %>
-        <%= link_to "Schools", "#topic-schools" %>
-        <%= link_to "Papers", "#matching-papers-heading" %>
-      </nav>
-    <% end %>
     <% if @faculty_matches.present? %>
       <section id="faculty-matches" class="faculty-matches" aria-labelledby="faculty-matches-heading" tabindex="-1">
         <h2 id="faculty-matches-heading">Faculty matching “<%= @query %>”</h2>
@@ -22,7 +15,7 @@
         </ul>
       </section>
     <% end %>
-    <%= render "faculty_in_papers" %>
+    <%= render "faculty_in_papers" if @faculty_in_papers %>
     <%= render "topic_universities" %>
     <p class="notice sr-only" data-faculty-page-status role="status"></p>
     <h2 id="matching-papers-heading" tabindex="-1">Papers matching “<%= @query %>”</h2>

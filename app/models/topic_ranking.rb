@@ -15,7 +15,7 @@ class TopicRanking
     def weight = relevance * recency * venue * role
   end
   Row = Data.define(:rank, :professor, :score, :contributions)
-  UniversityRow = Data.define(:rank, :university, :score, :professors, :faculty_names)
+  UniversityRow = Data.define(:university, :professors, :faculty_names)
 
   # hits: TopicSearch::Hit list, best first.
   def initialize(hits, params: Params.default)
@@ -32,25 +32,15 @@ class TopicRanking
     top.each_with_index.map { |(id, score), i| Row.new(i + 1, professors[id], score.round(2), by_professor[id]) }
   end
 
-  # Universities by their professors' work on the topic. A paper shared by colleagues counts once per university.
+  # Each professor with topic evidence counts once for their university.
   def universities(limit: 10)
     faculty = Professor.where(id: by_professor.keys).pluck(:id, :university_id, :name)
-    university_of = faculty.to_h { |id, university_id, _| [id, university_id] }
-    paper_weights = Hash.new(0.0)
-    by_professor.each do |id, list|
-      list.each do |c|
-        key = [university_of[id], c.paper.id]
-        paper_weights[key] = [paper_weights[key], c.weight].max
-      end
-    end
-    totals = paper_weights.each_with_object(Hash.new(0.0)) { |((university_id, _), weight), sums| sums[university_id] += weight }
     faculty_by_school = faculty.group_by { |_, university_id, _| university_id }
-    top = ranked(totals, limit)
-    universities = University.where(id: top.map(&:first)).index_by(&:id)
-    top.each_with_index.map do |(id, score), i|
-      people = faculty_by_school.fetch(id)
+    universities = University.where(id: faculty_by_school.keys).to_a
+    universities.sort_by { |school| [-faculty_by_school.fetch(school.id).size, school.name.downcase, school.id] }.first(limit).map do |school|
+      people = faculty_by_school.fetch(school.id)
       names = people.sort_by { |professor_id, _, _| [-professor_scores.fetch(professor_id), professor_id] }.first(3).map(&:last)
-      UniversityRow.new(i + 1, universities[id], score.round(2), people.size, names)
+      UniversityRow.new(school, people.size, names)
     end
   end
 

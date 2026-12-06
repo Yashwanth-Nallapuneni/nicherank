@@ -116,7 +116,7 @@ module ApplicationHelper
 
   def search_navigation_params
     faculty_navigation_params.merge(search_school: @search_school&.id,
-                                    topic_faculty_page: (@faculty_in_papers.number if @faculty_in_papers.number > 1),
+                                    topic_faculty_page: (@faculty_in_papers.number if @faculty_in_papers&.number.to_i > 1),
                                     expand: (@expanded if @expanded.positive?),
                                     sort: (@sort if @sort != "relevance")).compact
   end

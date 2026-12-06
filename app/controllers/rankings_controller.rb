@@ -12,7 +12,11 @@ class RankingsController < ApplicationController
     return if @query.blank?
 
     hybrid_search
-    render partial: "faculty_in_papers" if faculty_fragment?
+    if faculty_fragment?
+      return head :not_found unless @faculty_in_papers
+
+      render partial: "faculty_in_papers"
+    end
   end
 
   def faculty
@@ -62,10 +66,11 @@ class RankingsController < ApplicationController
     name_matches = names.to_a
     @related_professor = name_matches.first if name_matches.one?
     faculty_page = integer_param(:topic_faculty_page)
+    ranked_faculty = topic_rankings unless @related_professor
     @faculty_in_papers = if @related_professor
                           RelatedFaculty.new(@related_professor, university_id: @search_school&.id).page(faculty_page)
-                        else
-                          matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: topic_faculty)
+                        elsif @universities.blank?
+                          matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: ranked_faculty)
                         end
 
     @total_capped = capped && !@search_school
@@ -73,16 +78,17 @@ class RankingsController < ApplicationController
     paginate { |page| Paper.ranked_page(matches.paper_ids, page: page, sort: sort) }
   end
 
-  # Professors ranked by their work on the query (TopicSearch), or nil when that is unavailable or the query
-  # matches no research: the cards then list faculty from the matching papers.
-  def topic_faculty
-    @topic = TopicSearch.new(@query, @filters)
-    rows = @topic.professors(limit: TOPIC_FACULTY, university_id: @search_school&.id)
-    @universities = @topic.universities unless @search_school || faculty_fragment?
-    rows.presence
+  # Browse schools for a topic and rank individual faculty after a school is selected.
+  def topic_rankings
+    topic = TopicSearch.new(@query, @filters)
+    return topic.professors(limit: TOPIC_FACULTY, university_id: @search_school.id).presence if @search_school
+
+    @universities = topic.universities
+    nil
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Topic ranking unavailable, listing faculty by matching papers: #{e.class}: #{e.message}")
-    @topic = nil
+    @universities = nil
+    nil
   end
 
   def paginate
