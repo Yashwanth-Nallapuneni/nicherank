@@ -83,6 +83,18 @@ module ApplicationHelper
 
   def faculty_search_active? = controller_name == "researchers" || @faculty_back.present?
 
+  def paper_source_url(paper)
+    doi = paper.doi.to_s.strip.sub(%r{\A(?:https?://(?:dx\.)?doi\.org/|doi:\s*)}i, "")
+    return "https://openalex.org/#{paper.openalex_id}" unless doi.match?(%r{\A10\.\d+/\S+\z})
+
+    path = doi.split("/", -1).map { |segment| ERB::Util.url_encode(URI::DEFAULT_PARSER.unescape(segment)) }.join("/")
+    "https://doi.org/#{path}"
+  end
+
+  def school_rankings_path(university, filters: @filters.to_params)
+    root_path(filters.merge(school: university.id, anchor: dom_id(university, :ranking)))
+  end
+
   def faculty_navigation_params
     @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence).compact
   end

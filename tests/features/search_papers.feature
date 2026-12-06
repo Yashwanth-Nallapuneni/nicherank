@@ -32,15 +32,22 @@ Feature: Search stored research papers
       | neural  |
       | NEURAL  |
 
-  # Story 3: As a visitor, I want to see each paper's authors and universities so that I know who does this research.
+  # Story 3: As a prospective PhD student, I want to follow a paper's authors and schools so that I can explore potential advisors and programs.
   @story_3
-  Scenario: See who wrote a matching paper
+  Scenario: Follow a matching paper to its author and university ranking
     When I search for "networks"
     Then I should see exactly one result for "Graph neural networks"
-    And that result should list these authors and their universities:
+    And that result should link to these authors and their universities:
       | author           | university             |
       | Alice Researcher | Northbridge University |
       | Ben Researcher   | Lakeside University    |
+    When I follow "Alice Researcher" in the paper results
+    Then I should see the professor profile for "Alice Researcher"
+    When I follow "Back to paper results"
+    Then I should see exactly one result for "Graph neural networks"
+    When I follow "Lakeside University" in the paper results
+    Then I should see "Lakeside University" at rank 2
+    And I should see no paper results
 
   # Story 4: As a visitor, I want to know when nothing matches so that I can try another keyword.
   @story_4

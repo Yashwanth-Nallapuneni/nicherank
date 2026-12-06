@@ -29,16 +29,17 @@
     <% if @papers.empty? %>
       <p>No papers found</p>
     <% else %>
+      <% search_state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
       <table data-testid="paper-results" class="papers-table">
         <thead>
           <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col"><span class="author-cols"><span>Name</span><span>University</span></span></th><th scope="col">Venue</th></tr>
         </thead>
         <tbody>
           <% @papers.each do |paper| %>
-            <tr data-testid="paper-result">
+            <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result">
               <td class="year"><%= paper.year %></td>
               <td>
-                <span data-testid="paper-title"><%= paper.title %></span>
+                <%= link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
                 <% if (others = @other_versions[paper.id]) %>
                   <span data-testid="other-versions" class="other-versions">Also listed as <%= others.map { |type, year| "#{type.tr('-', ' ')} (#{year})" }.to_sentence %></span>
                 <% end %>
@@ -46,7 +47,10 @@
               <td>
                 <ul class="paper-authors">
                   <% paper.professors.each do |professor| %>
-                    <li data-testid="paper-author" class="author-cols"><span><%= professor.name %></span> <span><%= professor.university.name %></span></li>
+                    <li data-testid="paper-author" class="author-cols">
+                      <%= link_to professor.name, professor_path(professor, search_state.merge(paper_result: paper.id)) %>
+                      <%= link_to professor.university.name, school_rankings_path(professor.university) %>
+                    </li>
                   <% end %>
                 </ul>
               </td>
@@ -56,7 +60,7 @@
         </tbody>
       </table>
       <% if @pages > 1 %>
-        <% page_state = @filters.to_params.merge(view: ("saved" if @saved_view), q: @query, sort: (@sort if @sort != "relevance"), expand: (@expanded if @expanded.positive?)).compact %>
+        <% page_state = search_state.merge(expand: (@expanded if @expanded.positive?)).compact %>
         <nav class="pagination" aria-label="Search result pages" data-expansion-links>
           <% if @page > 1 %>
             <%= link_to "First", root_path(page_state.merge(page: 1)), aria: { label: "First page" } %>

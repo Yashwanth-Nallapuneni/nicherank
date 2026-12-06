@@ -5,6 +5,8 @@ class RankingsController < ApplicationController
 
   def index
     @expanded = integer_param(:expand)
+    school_id = integer_param(:school)
+    @focused_school = University.find_by(id: school_id) if school_id.positive?
     return if @query.blank?
 
     hybrid_search

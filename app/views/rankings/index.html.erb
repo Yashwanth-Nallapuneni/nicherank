@@ -79,6 +79,14 @@
   <%= render "papers" if @query.present? %>
 
   <section class="rankings-section" aria-label="Institution rankings">
+    <% if @focused_school && rows.none? { |row| row.university.id == @focused_school.id } %>
+      <p id="<%= dom_id(@focused_school, :ranking) %>" class="notice" tabindex="-1">
+        <%= @focused_school.name %> has no rank under these filters.
+        <% if !@filters.all_areas? || @filters.venue_rating || @filters.years != (RankingFilters::FIRST_YEAR..Date.current.year) %>
+          <%= link_to "Reset ranking filters", school_rankings_path(@focused_school, filters: {}) %>
+        <% end %>
+      </p>
+    <% end %>
     <% if @saved_view %><p class="bookmark-help">Saved institutions stay in this browser. Clearing browser data removes them.</p><% end %>
     <noscript><p class="notice">Enable JavaScript to save institutions and view your saved list. Use Update rankings to apply sorting and filters.</p></noscript>
     <p data-saved-empty class="empty" hidden></p>
@@ -92,7 +100,7 @@
           <% expanded = @expanded == row.university.id %>
           <% toggle_params = state.merge(expand: (row.university.id unless expanded)) %>
           <% panel_id = "faculty-#{row.university.id}" %>
-          <li data-testid="ranking-row" data-institution-id="<%= row.university.openalex_id %>" data-university-id="<%= row.university.id %>" data-faculty-url="<%= university_faculty_path(row.university, state) %>" class="institution-row<%= " expanded" if expanded %>">
+          <li id="<%= dom_id(row.university, :ranking) %>" tabindex="-1" data-testid="ranking-row" data-institution-id="<%= row.university.openalex_id %>" data-university-id="<%= row.university.id %>" data-faculty-url="<%= university_faculty_path(row.university, state) %>" class="institution-row<%= " expanded" if expanded %>">
             <span data-testid="rank" class="rank"><%= row.rank %></span>
             <div class="school">
               <%= institution_logo(row.university) %>
