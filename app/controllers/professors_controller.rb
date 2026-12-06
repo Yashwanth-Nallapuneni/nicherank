@@ -1,5 +1,26 @@
 class ProfessorsController < ApplicationController
+  before_action :set_profile_context
+
   def show
+    @similar = RelatedFaculty.new(@professor).page(@related_faculty_page)
+    @related_faculty_page = @similar.number
+    return render partial: "related_faculty" if params[:fragment] == "related_faculty"
+
+    @papers = publications_for_professor.limit(3).load
+    @topic_papers = topic_papers if @query.present? && !params[:return_to].in?(%w[faculty_matches related_faculty])
+  end
+
+  def similar_faculty
+    @related_faculty = RelatedFaculty.new(@professor).all
+  end
+
+  def publications
+    @papers = publications_for_professor.load
+  end
+
+  private
+
+  def set_profile_context
     if params[:faculty_q].is_a?(String) && params[:faculty_q].strip.present?
       @faculty_back = { q: params[:faculty_q].strip.first(300),
                         institution: (params[:faculty_institution].presence if params[:faculty_institution].is_a?(String)),
@@ -28,14 +49,14 @@ class ProfessorsController < ApplicationController
       page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if from_search_results)
     ).compact
 
-    @similar = RelatedFaculty.new(@professor).page(Integer(params[:related_faculty_page], exception: false).to_i)
-    return render partial: "related_faculty" if params[:fragment] == "related_faculty"
-
-    @papers = Ranking.new(@filters).papers_for(@professor)
-    @topic_papers = topic_papers if query && !params[:return_to].in?(%w[faculty_matches related_faculty])
+    @related_faculty_page = Integer(params[:related_faculty_page], exception: false).to_i.clamp(1, 10_000)
+    @profile_context = @back.merge(
+      return_to: (params[:return_to] if @faculty_return), paper_result: @return_paper_id,
+      faculty_q: @faculty_back&.dig(:q), faculty_institution: @faculty_back&.dig(:institution), faculty_page: @faculty_back&.dig(:page)
+    ).compact
   end
 
-  private
+  def publications_for_professor = Ranking.new(@filters).papers_for(@professor)
 
   # The professor's papers on the searched topic; nil, with a notice, when search by meaning is unavailable.
   def topic_papers

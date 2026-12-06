@@ -218,6 +218,9 @@ select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmln
 
 .section-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; font-size: .875rem; }
 .section-links a { text-decoration: underline; text-underline-offset: .2em; }
+.profile-navigation [aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: none; }
+.faculty-results.related-faculty-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px; border: 0; overflow: visible; }
+.faculty-results.related-faculty-all > .faculty-result { border: 1px solid var(--line); border-radius: 7px; align-items: flex-start; }
 .topic-faculty-context { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .topic-faculty-context a { font-weight: 500; }
 .topic-universities { margin: 8px 0 28px; }

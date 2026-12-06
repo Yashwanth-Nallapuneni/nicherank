@@ -121,6 +121,10 @@ module ApplicationHelper
                                     sort: (@sort if @sort != "relevance")).compact
   end
 
+  def profile_page_params
+    @profile_context.merge(related_faculty_page: (@related_faculty_page if @related_faculty_page > 1)).compact
+  end
+
   def ranking_navigation_params
     return @back.except(:expand, :view, :q, :sort, :page, :search_school, :topic_faculty_page) if @back
     @filters.to_params.merge(expand: (@expanded if @expanded.to_i.positive?)).compact

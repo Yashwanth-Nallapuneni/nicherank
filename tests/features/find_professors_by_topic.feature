@@ -48,7 +48,11 @@ Feature: Find professors working on a research topic
     And I open "Alice Researcher" from the matching faculty
     Then I should see "Papers on “teaching robots by showing them”"
     And I should see "2 matching papers · latest 2024"
+    When I follow "Similar faculty"
+    Then I should see "Professors with similar research"
     And "Bob Newcomer" should be the most similar professor
+    When I follow "Back to profile"
+    Then I should see "Papers on “teaching robots by showing them”"
 
   Scenario: Discover a professor's collaborators from a name search
     Given "Carol Systems" from "Southfield University" is also an author of "Imitation learning from human video"

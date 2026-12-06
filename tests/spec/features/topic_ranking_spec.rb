@@ -141,6 +141,17 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
       click_link "Next faculty page"
     end
     expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 3)
+    click_link "Similar faculty"
+    expect(page).to have_current_path(similar_faculty_professor_path(alice), ignore_query: true)
+    expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to include(collaborator.name, *remaining)
+    expect(page).to have_css('[data-testid="similar-professors"] [data-testid="faculty-result"]', count: 4)
+    expect(page).to have_no_link("Next faculty page")
+    click_link "Publications"
+    expect(page).to have_current_path(publications_professor_path(alice), ignore_query: true)
+    expect(page).to have_css('[data-testid="professor-paper"]', count: 4)
+    click_link "Back to profile"
+    expect(all('#related-faculty h3 a').map(&:text)).to eq(remaining)
     click_link "Back to faculty matches"
     expect(card_names).to eq(remaining)
   end
@@ -152,7 +163,7 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     visit professor_path(alice, q: topic_query, search_school: uni.id, return_to: "faculty_in_papers")
 
     expect(all('[data-testid="similar-professors"] h3 a').map(&:text)).to eq(["Bob Similar", "Carol Distant"])
-    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research", "Publications"])
+    expect(all(".profile h2").map(&:text)).to eq(["Papers on “#{topic_query}”", "Professors with similar research", "Recent publications"])
     click_link "Bob Similar"
     click_link "Back to matching faculty"
     expect(page).to have_select("School", selected: uni.name)
