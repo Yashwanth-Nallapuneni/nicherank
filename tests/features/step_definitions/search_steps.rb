@@ -92,13 +92,25 @@ Then("I should see exactly one result for {string}") do |title|
   end
 end
 
-Then("that result should list these authors and their universities:") do |table|
+Then("that result should link to these authors and their universities:") do |table|
   within('[data-testid="paper-result"]') do
     expect(page).to have_css('[data-testid="paper-author"]', count: table.hashes.length)
     table.hashes.each do |row|
-      within('[data-testid="paper-author"]', text: row["author"]) { expect(page).to have_text(row["university"]) }
+      professor = professors.fetch(row["author"])
+      university = universities.fetch(row["university"])
+      within('[data-testid="paper-author"]', text: row["author"]) do
+        author_url = URI.parse(find_link(row["author"], exact: true)[:href])
+        school_url = URI.parse(find_link(row["university"], exact: true)[:href])
+        expect(author_url.path).to eq(Rails.application.routes.url_helpers.professor_path(professor))
+        expect(school_url.path).to eq("/")
+        expect(school_url.fragment).to eq("ranking_university_#{university.id}")
+      end
     end
   end
+end
+
+Then("I should see the professor profile for {string}") do |name|
+  expect(page).to have_css("h1", exact_text: name)
 end
 
 Then("I should see {string}") do |text|
