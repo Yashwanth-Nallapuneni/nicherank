@@ -1,0 +1,14 @@
+<% school_links = local_assigns.fetch(:school_links, true) %>
+<% link_data = { faculty_page_link: true } if local_assigns[:track_faculty_page] %>
+<% if paper.professors.any? %>
+  <ul class="paper-authors" aria-label="Faculty authors">
+    <% paper.professors.each do |author| %>
+      <li data-testid="paper-author"<% if school_links %> class="author-cols"<% end %>>
+        <%= link_to author.name, professor_path(author, profile_params), data: link_data %>
+        <% if school_links %><%= link_to author.university.name, school_rankings_path(author.university) %><% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <span class="paper-authors-empty">No faculty authors listed</span>
+<% end %>

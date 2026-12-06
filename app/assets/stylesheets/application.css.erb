@@ -148,6 +148,7 @@ select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmln
 .papers-table .year { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .paper-authors { list-style: none; margin: 0; padding: 0; }
 .paper-authors > li + li { margin-top: 6px; }
+.paper-authors-empty { color: var(--muted); font-size: .8125rem; }
 .papers-table td a { text-decoration: underline; text-underline-offset: .15em; }
 .institution-row:target, .papers-table tr:target { background: var(--light); outline: 2px solid var(--accent); outline-offset: -2px; }
 .other-versions { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
@@ -170,14 +171,13 @@ select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmln
   }
   .papers-table tbody tr + tr { border-top: 1px solid var(--line); }
   .papers-table--authors tbody tr { grid-template-areas: "title title" "authors authors" "venue year"; }
-  .papers-table--scores tbody tr { grid-template-areas: "title title" "venue year" "score score"; }
+  .papers-table--scores tbody tr { grid-template-areas: "title title" "authors authors" "venue year" "score score"; }
   .papers-table tbody td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
   .papers-table .paper-title { grid-area: title; font-size: .9375rem; font-weight: 600; }
   .papers-table .paper-venue, .papers-table .year, .papers-table .paper-match { color: var(--muted); font-size: .8125rem; }
   .papers-table .paper-venue { grid-area: venue; }
   .papers-table .year { grid-area: year; }
   .paper-authorship { grid-area: authors; }
-  .paper-authorship:has(ul:empty) { display: none; }
   .paper-authors .author-cols { grid-template-columns: 1fr; gap: 2px; }
   .paper-authors .author-cols a:last-child { font-size: .8125rem; }
   .paper-match { grid-area: score; }

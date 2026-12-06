@@ -81,7 +81,7 @@ RSpec.describe "Search paging, counts and keeping the visitor's place", type: :f
 
     within("#faculty-in-papers") do
       expect(page).to have_css('[data-testid="faculty-result"]', count: 2)
-      within('[data-testid="faculty-result"]', text: ben.name) do
+      within(find("h3", exact_text: ben.name).ancestor('[data-testid="faculty-result"]')) do
         expect(page).to have_link(papers.second.title, href: "https://openalex.org/W940002")
         expect(page).to have_no_link(papers.last.title)
       end

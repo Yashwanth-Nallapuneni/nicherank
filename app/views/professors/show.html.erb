@@ -8,16 +8,17 @@
       <h2 id="topic-papers-heading" tabindex="-1">Papers on “<%= @query %>”</h2>
       <p class="metadata"><%= topic_paper_summary(@topic_papers.map(&:first)) %></p>
       <div class="table-scroll">
-        <table data-testid="professor-topic-papers" class="papers-table papers-table--scores" role="table">
+        <table data-testid="professor-topic-papers" class="papers-table papers-table--authors papers-table--scores" role="table">
           <caption class="sr-only">Papers on this topic, best match first</caption>
           <thead role="rowgroup">
-            <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader">Venue</th><th scope="col" role="columnheader">Match score</th></tr>
+            <tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader">Faculty authors</th><th scope="col" role="columnheader">Venue</th><th scope="col" role="columnheader">Match score</th></tr>
           </thead>
           <tbody role="rowgroup">
             <% @topic_papers.each do |paper, score| %>
               <tr data-testid="professor-topic-paper" role="row">
                 <td class="year" role="cell"><%= paper.year %></td>
                 <td class="paper-title" role="cell" data-testid="paper-title"><%= external_link_to paper.title, paper_source_url(paper) %></td>
+                <td class="paper-authorship" role="cell"><%= render "papers/faculty_authors", paper:, profile_params: profile_page_params %></td>
                 <td class="paper-venue" role="cell"><%= render "papers/venue", paper: paper %></td>
                 <td class="paper-match" role="cell"><span class="paper-match-label" aria-hidden="true">Match score </span><span data-testid="topic-match"><%= number_to_percentage(score * 100, precision: 0) %></span></td>
               </tr>
@@ -38,7 +39,7 @@
   <% if @papers %>
     <section class="profile-publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Recent publications</h2>
-      <%= render "publications_table" %>
+      <%= render "publications_table", profile_params: profile_page_params %>
     </section>
   <% end %>
 </div>

@@ -117,10 +117,12 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
   end
 
   it "lists a professor's papers on the topic, best match first, with match percentages" do
+    collaborator = professor_named("Dana Collaborator")
+    Authorship.create!(professor: collaborator, paper: Paper.find_by!(title: "Imitation learning from human video"))
     reranker_scores("Imitation learning from human video" => 0.9, "Query optimization for column stores" => 0.8)
     search(topic_query)
     click_link "View matching faculty"
-    within("#faculty-in-papers") { click_link "Alice Researcher" }
+    within(find("#faculty-in-papers h3", exact_text: alice.name)) { click_link alice.name }
 
     expect(page).to have_css("h2", text: "Papers on “#{topic_query}”")
     expect(page).to have_no_css('[data-testid="professor-papers"]')
@@ -128,6 +130,10 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     rows = all('[data-testid="professor-topic-paper"]')
     expect(rows.map { |row| row.find('[data-testid="paper-title"]').text }).to eq(["Imitation learning from human video", "Query optimization for column stores"])
     expect(rows.map { |row| row.find('[data-testid="topic-match"]').text }).to eq(%w[90% 80%])
+    within(rows.first.find(".paper-authorship")) do
+      expect(all('[data-testid="paper-author"] a:first-child').map(&:text)).to eq([alice.name, collaborator.name])
+      expect(page).to have_link(collaborator.name, href: /#{professor_path(collaborator)}/)
+    end
     click_link "Back to matching faculty"
     expect(card_names.first).to eq("Alice Researcher")
   end
@@ -197,7 +203,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
       expect(page).to have_text("Coauthored 2 papers")
       expect(page).to have_link(second_work.title)
-      click_link collaborator.name
+      expect(page).to have_css("details summary", exact_text: "Faculty authors (2)")
+      within("h3") { click_link collaborator.name }
     end
     expect(page).to have_no_css('[data-testid="professor-topic-papers"]')
     click_link "Back to similar faculty"

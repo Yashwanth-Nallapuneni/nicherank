@@ -15,7 +15,15 @@
     <% if local_assigns[:matching_papers].present? %>
       <ul class="faculty-paper-links">
         <% matching_papers.each do |paper| %>
-          <li><%= external_link_to paper.title, paper_source_url(paper) %> <span><%= paper.year %></span></li>
+          <li>
+            <%= external_link_to paper.title, paper_source_url(paper) %> <span><%= paper.year %></span>
+            <% if paper.professors.any? %>
+              <details class="faculty-author-details">
+                <summary>Faculty authors (<%= paper.professors.size %>)</summary>
+                <%= render "papers/faculty_authors", paper:, profile_params: author_params, school_links: false %>
+              </details>
+            <% end %>
+          </li>
         <% end %>
       </ul>
     <% end %>

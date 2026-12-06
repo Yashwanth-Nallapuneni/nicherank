@@ -48,7 +48,17 @@ When("I open the matching faculty at {string}") do |name|
 end
 
 When("I open {string} from the matching faculty") do |name|
-  within("#faculty-in-papers") { click_link name }
+  within(find("#faculty-in-papers h3", exact_text: name)) { click_link name }
+end
+
+Then("{string} should list {string} and {string} as faculty authors") do |title, first, second|
+  within(find('[data-testid="professor-paper"]', text: title).find(".paper-authorship")) do
+    expect(all('[data-testid="paper-author"] a:first-child').map(&:text)).to eq([first, second])
+    [first, second].each do |name|
+      path = Rails.application.routes.url_helpers.professor_path(professors.fetch(name))
+      expect(URI.parse(find_link(name, exact: true)[:href]).path).to eq(path)
+    end
+  end
 end
 
 Then("{string} should be the top professor for the topic") do |name|

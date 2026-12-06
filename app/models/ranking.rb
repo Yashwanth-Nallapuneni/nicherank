@@ -40,7 +40,7 @@ class Ranking
   end
 
   def papers_for(professor)
-    papers.for_listing.joins(:authorships).where(authorships: { professor_id: professor.id }).includes(:venue_ratings).order(year: :desc, title: :asc)
+    papers.for_table.joins(:authorships).where(authorships: { professor_id: professor.id }).order(year: :desc, title: :asc)
   end
 
   private

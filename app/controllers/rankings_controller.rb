@@ -62,7 +62,7 @@ class RankingsController < ApplicationController
 
   def name_search
     related = RelatedFaculty.new(@related_professor)
-    @search_schools = related.all.map { |match| match.professor.university }.uniq.sort_by(&:name)
+    @search_schools = related.schools
     @search_school = @search_schools.find { |school| school.id == integer_param(:search_school) }
     related = RelatedFaculty.new(@related_professor, university_id: @search_school.id) if @search_school
     @faculty_in_papers = related.page(integer_param(:topic_faculty_page))

@@ -66,7 +66,7 @@ Feature: Search stored research papers
     And I should see "Recent publications by Josh Alman"
     And I should see "View all publications"
     And I should see no paper results
-    When I follow "Josh Alman"
+    When I open "Josh Alman" from the faculty matches
     Then I should see the professor profile for "Josh Alman"
     When I follow "Back to faculty matches"
     Then I should see "Josh Alman" from "Columbia University" in the faculty matches
