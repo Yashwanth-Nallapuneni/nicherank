@@ -1,0 +1,8 @@
+<% school = record.is_a?(University) %>
+<button type="button" class="save-button" hidden aria-pressed="false"
+        data-save-type="<%= school ? "school" : "faculty" %>"
+        data-save-id="<%= school ? record.openalex_id : record.id %>"
+        data-save-name="<%= record.name %>"
+        <% unless school %>data-save-school="<%= record.university.name %>"<% end %>>
+  <%= ui_icon(:bookmark) %>
+</button>

@@ -17,7 +17,7 @@
   function syncNavigation() {
     const id = expanded?.dataset.universityId || "";
     document.querySelectorAll("[data-expansion-field]").forEach(field => { field.value = id; });
-    document.querySelectorAll("[data-expansion-links] a[href]").forEach(link => {
+    document.querySelectorAll("[data-expansion-links] a[href]:not([data-saved-link])").forEach(link => {
       link.href = expansionUrl(link.href, id);
     });
   }
@@ -52,7 +52,10 @@
       const response = await fetch(row.dataset.facultyUrl, { signal: request.signal });
       if (!response.ok) throw new Error("Faculty list unavailable");
       const html = await response.text();
-      if (!request.signal.aborted) panel.innerHTML = html;
+      if (!request.signal.aborted) {
+        panel.innerHTML = html;
+        panel.dispatchEvent(new Event("bookmarks:refresh", { bubbles: true }));
+      }
     } catch (_) {
       if (!request.signal.aborted) status.textContent = "Couldn’t load faculty. Close and reopen to try again.";
     } finally {

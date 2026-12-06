@@ -109,6 +109,12 @@ select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmln
 .save-button, .faculty-toggle { display: grid; place-items: center; width: 28px; height: 36px; border-radius: 4px; color: #8a91a3; }
 .save-button:hover, .save-button[aria-pressed="true"] { color: var(--accent); background: #ededf9; }
 .save-button[aria-pressed="true"] .icon { fill: #dedff4; }
+.bookmark-actions, .profile-name { display: flex; align-items: center; gap: 8px; }
+.bookmark-actions { flex: none; margin-left: auto; }
+.saved-list section { margin: 24px 0; }
+.saved-list section h2 { margin-bottom: 12px; }
+.saved-list .topic-school { grid-template-columns: minmax(0, 1fr) auto; }
+.saved-list .faculty-result > .save-button { margin-left: auto; }
 .faculty-toggle:hover { color: var(--accent); background: #ededf9; }
 .faculty-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
 .institution-row > form { margin: 0; }

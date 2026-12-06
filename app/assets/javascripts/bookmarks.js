@@ -4,86 +4,119 @@
   const section = document.querySelector("[data-bookmarks]");
   if (!section) return;
 
-  const storageKey = "nicherank.savedInstitutions.v1";
-  const savedView = section.dataset.savedView === "true";
-  const rows = Array.from(section.querySelectorAll("[data-institution-id]"));
-  const list = section.querySelector('[data-testid="rankings"]');
+  const schoolKey = "nicherank.savedInstitutions.v1";
+  const facultyKey = "nicherank.savedFaculty.v1";
+  const savedLink = section.querySelector("[data-saved-link]");
   const status = section.querySelector("[data-bookmark-status]");
-  const empty = section.querySelector("[data-saved-empty]");
+  const schools = section.querySelector("[data-saved-schools]");
+  const faculty = section.querySelector("[data-saved-faculty]");
 
-  function showError() {
-    status.textContent = "Browser storage is unavailable. Allow site storage to save institutions.";
+  function announce(message) {
+    status.textContent = message;
     status.hidden = false;
   }
 
-  function readSaved() {
-    const value = window.localStorage.getItem(storageKey);
-    let parsed;
+  function readList(key) {
+    const stored = window.localStorage.getItem(key);
     try {
-      parsed = JSON.parse(value || "[]");
+      const parsed = JSON.parse(stored || "[]");
+      return Array.isArray(parsed) ? parsed : [];
     } catch (_) {
-      parsed = [];
+      return [];
     }
-    return new Set(Array.isArray(parsed) ? parsed.filter(id => typeof id === "string" && /^I\d+$/.test(id)) : []);
   }
 
-  function render(saved) {
-    let visibleCount = 0;
-    rows.forEach(row => {
-      const isSaved = saved.has(row.dataset.institutionId);
-      const button = row.querySelector("[data-save-institution]");
-      const name = row.querySelector('[data-testid="university-name"]').textContent.trim();
-      button.querySelector("[data-save-label]").textContent = isSaved ? "Saved" : "Save";
-      button.title = isSaved ? "Unsave institution" : "Save institution";
-      button.setAttribute("aria-pressed", String(isSaved));
-      button.setAttribute("aria-label", `${isSaved ? "Unsave" : "Save"} ${name}`);
-      button.hidden = false;
-      row.hidden = savedView && !isSaved;
-      if (!row.hidden) visibleCount += 1;
+  function readSaved() {
+    return {
+      school: new Set(readList(schoolKey).filter(id => typeof id === "string" && /^I\d+$/.test(id))),
+      faculty: new Map(readList(facultyKey)
+        .filter(item => item && typeof item.id === "string" && /^\d+$/.test(item.id) &&
+          typeof item.name === "string" && typeof item.school === "string")
+        .map(item => [item.id, item]))
+    };
+  }
+
+  function renderShortlist(saved) {
+    if (!schools) return;
+
+    let visible = 0;
+    schools.querySelectorAll("[data-saved-school-id]").forEach(row => {
+      row.hidden = !saved.school.has(row.dataset.savedSchoolId);
+      if (!row.hidden) visible += 1;
     });
-    section.querySelector("[data-saved-count]").textContent = saved.size;
-    section.querySelector("[data-saved-link]").hidden = false;
-    section.querySelectorAll("[data-visible-count]").forEach(count => { count.textContent = visibleCount; });
-    section.querySelectorAll("[data-institution-label]").forEach(label => { label.textContent = visibleCount === 1 ? "institution" : "institutions"; });
-    if (!list) return;
-    empty.textContent = saved.size === 0
-      ? "No saved institutions yet. Save an institution from Rankings."
-      : "No saved institutions match these filters.";
-    empty.hidden = !savedView || visibleCount > 0;
-    list.hidden = false;
+    schools.querySelector("ul").hidden = visible === 0;
+    schools.querySelector("[data-empty-schools]").hidden = visible > 0;
+
+    const template = faculty.querySelector("template");
+    const rows = Array.from(saved.faculty.values()).sort((a, b) => a.name.localeCompare(b.name)).map(item => {
+      const row = template.content.firstElementChild.cloneNode(true);
+      const link = row.querySelector("a");
+      link.href = faculty.dataset.profilePath.replace(/0(?=\?)/, item.id);
+      link.textContent = item.name;
+      row.querySelector("p").textContent = item.school;
+      Object.assign(row.querySelector("button").dataset, { saveId: item.id, saveName: item.name });
+      return row;
+    });
+    const list = faculty.querySelector("ul");
+    list.replaceChildren(...rows);
+    list.hidden = rows.length === 0;
+    faculty.querySelector("[data-empty-faculty]").hidden = rows.length > 0;
+    schools.hidden = false;
+    faculty.hidden = false;
   }
 
-  function refresh() {
+  function render(saved, scope = section) {
+    if (scope === section) renderShortlist(saved);
+    scope.querySelectorAll("[data-save-type]").forEach(button => {
+      const { saveType, saveId, saveName } = button.dataset;
+      const isSaved = saved[saveType].has(saveId);
+      const action = isSaved ? "Unsave" : "Save";
+      button.title = `${action} ${saveName}`;
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-pressed", String(isSaved));
+      button.hidden = false;
+    });
+    section.querySelector("[data-saved-count]").textContent = saved.school.size + saved.faculty.size;
+    savedLink.hidden = false;
+  }
+
+  function refresh(scope = section) {
     try {
-      render(readSaved());
+      render(readSaved(), scope);
     } catch (_) {
-      showError();
+      announce("Browser storage is unavailable. Allow site storage to use Saved.");
     }
   }
 
   refresh();
 
   section.addEventListener("click", event => {
-    const button = event.target.closest("[data-save-institution]");
+    const button = event.target.closest("[data-save-type]");
     if (!button) return;
-    const id = button.closest("[data-institution-id]").dataset.institutionId;
+
+    const { saveType, saveId, saveName, saveSchool } = button.dataset;
     try {
-      // Read again so saving in one tab does not overwrite changes in another.
       const saved = readSaved();
-      const removing = saved.has(id);
-      if (removing) saved.delete(id);
-      else saved.add(id);
-      window.localStorage.setItem(storageKey, JSON.stringify(Array.from(saved)));
+      const removing = saved[saveType].has(saveId);
+      if (removing) saved[saveType].delete(saveId);
+      else if (saveType === "school") saved.school.add(saveId);
+      else saved.faculty.set(saveId, { id: saveId, name: saveName, school: saveSchool });
+
+      const key = saveType === "school" ? schoolKey : facultyKey;
+      window.localStorage.setItem(key, JSON.stringify(Array.from(saved[saveType].values())));
       render(saved);
-      status.textContent = removing ? "Institution removed from Saved." : "Institution saved.";
-      status.hidden = false;
-      if (savedView && removing) section.querySelector("[data-saved-link]").focus();
+      announce(removing ? `${saveName} removed from Saved.` : `${saveName} added to Saved.`);
+      if (schools && removing) savedLink.focus();
     } catch (_) {
-      showError();
+      announce("Browser storage is unavailable. Allow site storage to use Saved.");
     }
   });
 
+  section.addEventListener("bookmarks:refresh", event => refresh(event.target));
   window.addEventListener("storage", event => {
-    if (event.key === storageKey || event.key === null) refresh();
+    if (event.key === schoolKey || event.key === facultyKey || event.key === null) refresh();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) refresh();
   });
 })();

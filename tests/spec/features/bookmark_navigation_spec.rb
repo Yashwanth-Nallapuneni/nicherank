@@ -1,31 +1,17 @@
 require "rails_helper"
 
-RSpec.describe "Saved institution navigation", type: :feature do
-  before do
-    stub_const("Paper::SEARCH_LIMIT", 1)
-    university = University.create!(openalex_id: "I970001", name: "Example University")
-    professor = Professor.create!(openalex_id: "A970001", name: "Alice", university: university,
-                                  title: "Professor", match_confidence: "manual")
-    2.times do |number|
-      paper = Paper.create!(openalex_id: "W97000#{number}", title: "Graph paper #{number}",
-                            year: 2024, venue: "NeurIPS", paper_type: "conference-paper")
-      Authorship.create!(professor: professor, paper: paper)
-    end
-  end
+RSpec.describe "Saved navigation", type: :feature do
+  it "opens the full shortlist independently of ranking filters and searches globally from Saved" do
+    visit "/?from=2022&to=2024&expand=1"
+    expect(find("[data-saved-link]", visible: :all)[:href]).to eq("/?view=saved")
 
-  it "carries the saved view through search sorting, pagination, clearing and filters" do
-    visit "/?view=saved&q=graph&from=2022&to=2024"
-    expect(page).to have_css("h1", exact_text: "Search results")
-    select "Year (newest first)", from: "Sort by"
-    click_button "Sort"
-    click_link "Next"
+    visit "/?view=saved"
+    expect(page).to have_css("h1", exact_text: "Saved")
+    expect(page).to have_no_field("From year")
+    fill_in "Search all papers or faculty", with: "graph"
+    click_button "Search"
     expect(page).to have_css("h1", exact_text: "Search results")
     expect(page).to have_field("Search papers", with: "graph")
-    click_button "Clear search"
-    expect(page).to have_css("h1", exact_text: "Saved institutions")
-    select "2023", from: "From year"
-    click_button "Update rankings"
-    expect(page).to have_css("h1", exact_text: "Saved institutions")
-    expect(page).to have_select("From year", selected: "2023")
+    expect(URI.decode_www_form(URI.parse(current_url).query).to_h).not_to have_key("view")
   end
 end

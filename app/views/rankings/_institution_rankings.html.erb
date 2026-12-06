@@ -7,13 +7,11 @@
       <% end %>
     </p>
   <% end %>
-  <% if @saved_view %><p class="bookmark-help">Saved institutions stay in this browser. Clearing browser data removes them.</p><% end %>
   <noscript><p class="notice">Enable JavaScript to save institutions and view your saved list. Use Update rankings to apply sorting and filters.</p></noscript>
-  <p data-saved-empty class="empty" hidden></p>
-  <% if !@saved_view && rows.empty? %><p class="empty">No universities match these filters</p><% end %>
+  <% if rows.empty? %><p class="empty">No universities match these filters</p><% end %>
   <div class="table-frame">
     <div class="rankings-heading" aria-hidden="true"><span>Rank</span><span>Institution</span><span class="score-title" title="Adjusted publication count: each qualifying paper is split among its roster-faculty authors.">Score</span><span class="sr-only">Save</span><span class="sr-only">Faculty</span></div>
-    <ol data-testid="rankings" data-university-rankings class="rankings" <%= "hidden" if @saved_view %>>
+    <ol data-testid="rankings" data-university-rankings class="rankings">
       <% max_score = rows.map(&:score).max.to_f %>
       <% state = faculty_navigation_params.merge(page: @page, sort: (@sort if @sort != "relevance")).compact %>
       <% rows.each do |row| %>
@@ -31,7 +29,7 @@
             </div>
           </div>
           <div class="score-inner"><span class="score-track" aria-hidden="true"><i style="width: <%= max_score.positive? ? (row.score / max_score * 100).round(1) : 0 %>%"></i></span><span data-testid="ranking-score" class="score"><%= number_with_delimiter(row.score) %></span></div>
-          <button type="button" class="save-button" data-save-institution hidden aria-pressed="false" aria-label="Save <%= row.university.name %>" title="Save institution"><%= ui_icon(:bookmark) %><span class="sr-only" data-save-label>Save</span></button>
+          <%= render "shared/save_button", record: row.university %>
           <% label = expanded ? "Hide faculty" : "Show faculty" %>
           <%= button_to root_path, method: :get, params: toggle_params.merge(expand: toggle_params[:expand].to_s), form: { data: { faculty_toggle: true } }, class: "faculty-toggle", title: label, aria: { label: label, expanded: expanded, controls: panel_id } do %><%= ui_icon(:chevron) %><span class="sr-only"><%= label %></span><% end %>
           <div id="<%= panel_id %>" class="faculty-panel" data-faculty-panel <%= "hidden" unless expanded %>>

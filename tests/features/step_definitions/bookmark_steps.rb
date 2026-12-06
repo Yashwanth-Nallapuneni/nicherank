@@ -1,14 +1,22 @@
+def bookmark_row(name)
+  if page.has_css?("[data-saved-schools]", wait: 0)
+    find("[data-saved-school-id]", text: name)
+  else
+    university_row(name)
+  end
+end
+
 When("I save {string}") do |name|
-  within(university_row(name)) { click_button "Save #{name}", exact: true }
+  within(bookmark_row(name)) { click_button "Save #{name}", exact: true }
 end
 
 When("I unsave {string}") do |name|
-  within(university_row(name)) { click_button "Unsave #{name}", exact: true }
+  within(bookmark_row(name)) { click_button "Unsave #{name}", exact: true }
 end
 
 When("I open my saved institutions") do
   find('[data-saved-link]').click
-  expect(page).to have_css("h1", exact_text: "Saved institutions")
+  expect(page).to have_css("h1", exact_text: "Saved")
 end
 
 When("I return to all institution rankings") do
@@ -19,32 +27,27 @@ When("I reload the bookmarks page") do
   page.refresh
 end
 
-When("I return from papers to my saved institutions") do
-  click_link "Back to rankings"
-  expect(page).to have_css("h1", exact_text: "Saved institutions")
-end
-
 Then("the saved institution count should be {int}") do |count|
   expect(page).to have_css('[data-saved-count]', exact_text: count.to_s)
 end
 
 Then("my visible saved institutions should be {string}") do |name|
-  expect(page).to have_css('[data-testid="ranking-row"]', count: 1)
-  expect(page).to have_css('[data-testid="university-name"]', exact_text: name)
+  expect(page).to have_css("[data-saved-school-id]", count: 1)
+  expect(page).to have_link(name, exact: true)
 end
 
 Then("my saved list should have no visible institutions") do
-  expect(page).to have_no_css('[data-testid="ranking-row"]')
+  expect(page).to have_no_css("[data-saved-school-id]")
 end
 
 Then("{string} should be marked as saved") do |name|
-  expect(university_row(name)).to have_button("Unsave #{name}", exact: true)
-  expect(university_row(name)).to have_css('button[aria-pressed="true"]')
+  expect(bookmark_row(name)).to have_button("Unsave #{name}", exact: true)
+  expect(bookmark_row(name)).to have_css('button[aria-pressed="true"]')
 end
 
 Then("{string} should not be marked as saved") do |name|
-  expect(university_row(name)).to have_button("Save #{name}", exact: true)
-  expect(university_row(name)).to have_no_css('button[aria-pressed="true"]')
+  expect(bookmark_row(name)).to have_button("Save #{name}", exact: true)
+  expect(bookmark_row(name)).to have_no_css('button[aria-pressed="true"]')
 end
 
 Given("this browser refuses to store bookmarks") do
@@ -64,7 +67,7 @@ end
 
 When("I go back to the previous bookmarks page") do
   page.go_back
-  expect(page).to have_css("h1", exact_text: "Saved institutions")
+  expect(page).to have_css("h1", exact_text: "Saved")
 end
 
 Given("I am browsing on a narrow screen") do

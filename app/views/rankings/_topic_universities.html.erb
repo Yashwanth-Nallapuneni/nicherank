@@ -22,6 +22,7 @@
                         class: "topic-school-link" do %>
               View matching faculty <span class="sr-only">at <%= row.university.name %></span><%= ui_icon(:chevron) %>
             <% end %>
+            <%= render "shared/save_button", record: row.university %>
           </div>
         </li>
       <% end %>

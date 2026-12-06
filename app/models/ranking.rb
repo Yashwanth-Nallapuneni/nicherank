@@ -35,7 +35,8 @@ class Ranking
   end
 
   def faculty(university)
-    university.professors.where(id: Authorship.where(paper_id: papers.select(:id)).select(:professor_id)).order(:name)
+    university.professors.includes(:university)
+              .where(id: Authorship.where(paper_id: papers.select(:id)).select(:professor_id)).order(:name)
   end
 
   def papers_for(professor)
