@@ -50,7 +50,7 @@ class TopicSearch
     cached("professors", limit, university_id) { ranking.rows(limit:, university_id:) }
   end
 
-  def universities(limit: 10) = cached("universities", limit) { ranking.universities(limit:) }
+  def universities = cached("all-universities") { ranking.universities }
 
   # The papers this search may return. Like the paper results, only the venue rating filter applies.
   def scope = Paper.with_venue_rating(@filters.venue_rating)

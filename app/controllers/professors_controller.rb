@@ -47,6 +47,7 @@ class ProfessorsController < ApplicationController
       q: query,
       search_school: (Integer(params[:search_school], exception: false) if from_search_results),
       topic_faculty_page: (Integer(params[:topic_faculty_page], exception: false)&.clamp(1, 10_000) if from_search_results),
+      topic_school_page: (Integer(params[:topic_school_page], exception: false)&.clamp(1, 10_000) if from_search_results),
       sort: (params[:sort].presence_in(Paper::SORTS.keys) if from_search_results),
       page: (Integer(params[:page], exception: false)&.clamp(1, 10_000) if from_search_results)
     ).compact

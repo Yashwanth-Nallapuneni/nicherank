@@ -67,6 +67,25 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     end
   end
 
+  it "returns to the same school page after exploring a school's faculty profile" do
+    stub_const("RankingsController::SCHOOLS_PER_PAGE", 1)
+    second_school = University.create!(openalex_id: "I950002", name: "Southfield University")
+    bob = professor_named("Bob Newcomer")
+    bob.update!(university: second_school)
+    paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
+    search(topic_query)
+
+    expect(page).to have_text("Showing 1–1 of 2 matching schools")
+    click_link "Next schools"
+    expect(page).to have_text("Showing 2–2 of 2 matching schools")
+    click_link "View matching faculty"
+    within("#faculty-in-papers") { click_link bob.name }
+    click_link "Back to matching faculty"
+    click_link "Back to schools"
+    expect(page).to have_text("Showing 2–2 of 2 matching schools")
+    expect(page).to have_css('#topic-schools h3', exact_text: second_school.name)
+  end
+
   it "lists faculty from the matching papers when the query matches no research" do
     reranker_scores("Imitation learning from human video" => 0.3, "Query optimization for column stores" => 0.2)
     search(topic_query)
