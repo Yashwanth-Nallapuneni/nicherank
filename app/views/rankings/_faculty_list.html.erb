@@ -1,0 +1,9 @@
+<% state = faculty_navigation_params %>
+<ul data-testid="faculty-list" class="faculty-list">
+  <% professors.each do |professor| %>
+    <li data-testid="faculty-row">
+      <span data-testid="faculty-name"><%= professor.homepage_url.present? ? link_to(professor.name, professor.homepage_url) : professor.name %></span>
+      <%= link_to "View papers", professor_path(professor, state), class: "papers-link" %>
+    </li>
+  <% end %>
+</ul>
