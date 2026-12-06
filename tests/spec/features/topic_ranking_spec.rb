@@ -45,6 +45,8 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
   end
 
   it "starts with schools and shows ranked faculty with evidence after choosing a school" do
+    stub_const("TopicSearch::CANDIDATES", 2)
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     bob = professor_named("Bob Newcomer")
     paper_by(bob, "Learning from kinesthetic teaching", concept_vector(0))
     search(topic_query)
@@ -64,7 +66,11 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     within(first('#faculty-in-papers [data-testid="faculty-result"]')) do
       expect(page).to have_text("2 matching papers · latest 2024")
       expect(page).to have_link("Imitation learning from human video")
+      click_link alice.name
     end
+    expect(page).to have_text("2 matching papers · latest 2024")
+    expect(page).to have_css('[data-testid="professor-topic-paper"]', count: 2)
+    expect(VoyageClient).to have_received(:rerank).twice
   end
 
   it "returns to the same school page after exploring a school's faculty profile" do
@@ -146,10 +152,11 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
       expect(page).to have_text("1 matching paper · latest 2025")
       expect(page).to have_link("Recent methods for imitation learning")
     end
-    expect(SemanticIndex).to have_received(:nearest).once
+    expect(SemanticIndex).to have_received(:nearest).twice
     within("#faculty-in-papers") { click_link alice.name }
     expect(page).to have_link("Recent methods for imitation learning")
     expect(page).to have_no_link("Imitation learning from human video")
+    expect(SemanticIndex).to have_received(:nearest).twice
   end
 
   it "lists a professor's papers on the topic, best match first, with match percentages" do

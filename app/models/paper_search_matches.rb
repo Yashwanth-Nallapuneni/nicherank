@@ -1,6 +1,5 @@
 class PaperSearchMatches
-  # topic: the professor's TopicRanking::Row when the cards are ordered by topic score, else nil.
-  FacultyMatch = Struct.new(:professor, :papers, :topic)
+  FacultyMatch = Struct.new(:professor, :papers, :topic_papers)
   FacultyPage = Struct.new(:matches, :number, :pages)
   FACULTY_PAGE_SIZE = 3
   EVIDENCE_LIMIT = 2
@@ -20,11 +19,7 @@ class PaperSearchMatches
     @paper_ids = @school ? ids.select { |id| @authors_by_paper[id].present? } : ids
   end
 
-  # ranked: TopicRanking rows for the query (best first). When present they decide the order and each card
-  # shows the professor's strongest papers on the topic; otherwise faculty follow the matching papers.
-  def faculty(page:, excluding: [], ranked: nil)
-    return ranked_faculty(ranked, page:, excluding:) if ranked.present?
-
+  def faculty(page:, excluding: [])
     evidence = {}
     featured = Set.new
     @paper_ids.each do |id|
@@ -53,16 +48,25 @@ class PaperSearchMatches
     FacultyPage.new(matches, number, pages)
   end
 
-  private
-
-  def ranked_faculty(rows, page:, excluding:)
+  def ranked_faculty(rows, page:, excluding:, topic:)
     rows = rows.reject { |row| excluding.include?(row.professor.id) }
     pages = [rows.size.fdiv(FACULTY_PAGE_SIZE).ceil, 1].max
     number = page.clamp(1, pages)
     rows = rows.slice((number - 1) * FACULTY_PAGE_SIZE, FACULTY_PAGE_SIZE) || []
-    evidence = rows.to_h { |row| [row.professor.id, row.contributions.first(EVIDENCE_LIMIT).map { |c| c.paper.id }] }
-    papers = Paper.for_listing.where(id: evidence.values.flatten).preload(:professors).index_by(&:id)
-    matches = rows.map { |row| FacultyMatch.new(row.professor, evidence[row.professor.id].filter_map { |id| papers[id] }, row) }
+    papers_by_faculty = topic_papers(topic, rows.map(&:professor))
+    matches = rows.map do |row|
+      papers = papers_by_faculty[row.professor.id]&.map(&:first)
+      FacultyMatch.new(row.professor, papers&.first(EVIDENCE_LIMIT), papers)
+    end
     FacultyPage.new(matches, number, pages)
+  end
+
+  private
+
+  def topic_papers(topic, professors)
+    topic.papers_by_faculty(professors)
+  rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
+    Rails.logger.warn("Faculty topic papers unavailable: #{e.class}: #{e.message}")
+    {}
   end
 end

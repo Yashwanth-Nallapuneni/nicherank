@@ -111,9 +111,15 @@ class RankingsController < ApplicationController
 
     @faculty_matches = (@search_school ? @name_matches.where(university: @search_school) : @name_matches).to_a
     faculty_page = integer_param(:topic_faculty_page)
-    ranked_faculty = topic_rankings
+    topic = TopicSearch.new(@query, @filters)
+    ranked_faculty = topic_rankings(topic)
     if @universities.blank?
-      @faculty_in_papers = matches.faculty(page: faculty_page, excluding: @faculty_matches.map(&:id), ranked: ranked_faculty)
+      excluding = @faculty_matches.map(&:id)
+      @faculty_in_papers = if ranked_faculty
+                            matches.ranked_faculty(ranked_faculty, page: faculty_page, excluding:, topic:)
+                          else
+                            matches.faculty(page: faculty_page, excluding:)
+                          end
     end
 
     @total_capped = capped && !@search_school
@@ -122,8 +128,7 @@ class RankingsController < ApplicationController
   end
 
   # Browse schools for a topic and rank individual faculty after a school is selected.
-  def topic_rankings
-    topic = TopicSearch.new(@query, @filters)
+  def topic_rankings(topic)
     schools = topic.universities
     @close_topic_schools = schools.map(&:university)
     @search_schools = (@search_schools | @close_topic_schools).sort_by { |school| [school.name, school.id] }

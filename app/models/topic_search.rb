@@ -5,7 +5,7 @@
 # those results are cached only briefly so the reranked ones return as soon as Voyage does.
 class TopicSearch
   CANDIDATES = SemanticIndex::SEARCH_CANDIDATES # nearest papers sent to the reranker
-  PROFESSOR_CANDIDATES = 100 # nearest papers of one professor, for their page
+  PROFESSOR_CANDIDATES = 100 # nearest papers of one professor, for their card and profile
   ON_TOPIC = 0.5             # rerank score below which a paper is not about the query
   GATE = 0.6                 # if even the best paper scores below this, the query matches nothing ("banana bread")
   RERANK_CHARS = 1500
@@ -37,12 +37,31 @@ class TopicSearch
 
   # [paper, match score] for one professor's papers on the topic, best first: their own nearest papers, scored
   # the same way, so prolific professors are not limited to what made the global top CANDIDATES.
-  def papers_by(professor)
-    own = cached("professor", professor.id) do
-      score(nearest(PROFESSOR_CANDIDATES, scope.where(id: professor.authorships.select(:paper_id))), gate: false)
+  def papers_by(professor) = papers_by_faculty([professor]).fetch(professor.id)
+
+  # Score uncached profiles on the same faculty page in one request, including shared papers only once.
+  def papers_by_faculty(professors)
+    keys = professors.to_h { |professor| [professor.id, cache_key("professor", professor.id)] }
+    results = Rails.cache.read_multi(*keys.values)
+    missing = professors.reject { |professor| results.key?(keys.fetch(professor.id)) }
+    if missing.any?
+      candidates = missing.to_h do |professor|
+        [professor.id, nearest(PROFESSOR_CANDIDATES, scope.where(id: professor.authorships.select(:paper_id)))]
+      end
+      scores = rerank_scores(candidates.values.flatten(1).map(&:first).uniq)
+      candidates.each do |id, nearest|
+        result = score(nearest, gate: false, reranked_scores: scores)
+        key = keys.fetch(id)
+        Rails.cache.write(key, result, expires_in: result.reranked ? CACHE_TTL : FALLBACK_TTL)
+        results[key] = result
+      end
     end
-    papers = Paper.where(id: own.hits.map(&:paper_id)).for_table.index_by(&:id)
-    own.hits.filter_map { |hit| [papers[hit.paper_id], hit.score] if papers[hit.paper_id] }
+
+    hits = keys.transform_values { |key| results.fetch(key).hits }
+    papers = Paper.where(id: hits.values.flatten.map(&:paper_id)).for_table.index_by(&:id)
+    hits.transform_values do |matches|
+      matches.filter_map { |hit| [papers[hit.paper_id], hit.score] if papers[hit.paper_id] }
+    end
   end
 
   # Top professors for the topic; university_id limits them to one school.
@@ -71,8 +90,12 @@ class TopicSearch
 
   # Keyed on the query and only the filters that change results (not, say, the institution sort order).
   # Fallback results expire quickly; everything derived from them does too.
+  def cache_key(*parts)
+    ["topic-search", CACHE_VERSION, @text, VenueRating.normalize(@filters.venue_rating), @filters.search_years, *parts]
+  end
+
   def cached(*parts)
-    key = ["topic-search", CACHE_VERSION, @text, VenueRating.normalize(@filters.venue_rating), @filters.search_years, *parts]
+    key = cache_key(*parts)
     value = Rails.cache.read(key)
     return value unless value.nil?
 
@@ -83,11 +106,17 @@ class TopicSearch
   end
 
   # nearest: [paper_id, cosine distance] pairs. gate: drop everything when even the best paper is off topic.
-  def score(nearest, gate:)
+  def score(nearest, gate:, reranked_scores: rerank_scores(nearest.map(&:first)))
     return Result.new([], true) if nearest.empty?
 
     ids = nearest.map(&:first)
-    scores, floor, threshold, reranked = scores_for(ids, nearest.map(&:last))
+    reranked = !reranked_scores.nil?
+    scores, floor, threshold = if reranked
+                                [ids.map { |id| reranked_scores.fetch(id) }, ON_TOPIC, GATE]
+                              else
+                                similarities = nearest.map { |_, distance| 1.0 - distance.to_f }
+                                [similarities, similarities.max - FALLBACK_SPAN, 1.0 - FALLBACK_GATE]
+                              end
     best = scores.max
     # Similarity alone can't tell a professor's least-unrelated papers from on-topic ones, so without the
     # reranker the gate always applies.
@@ -104,13 +133,13 @@ class TopicSearch
     Result.new(hits, reranked)
   end
 
-  # [scores, on-topic floor, gate threshold, reranked?] for the candidate ids.
-  def scores_for(ids, distances)
-    [VoyageClient.rerank(@text, rerank_texts(ids), timeout: 5), ON_TOPIC, GATE, true]
+  def rerank_scores(ids)
+    return {} if ids.empty?
+
+    ids.zip(VoyageClient.rerank(@text, rerank_texts(ids), timeout: 5)).to_h
   rescue VoyageClient::Error => e
     Rails.logger.warn("Reranker unavailable, scoring by similarity: #{e.message}")
-    similarities = distances.map { |d| 1.0 - d.to_f }
-    [similarities, similarities.max - FALLBACK_SPAN, 1.0 - FALLBACK_GATE, false]
+    nil
   end
 
   def rerank_texts(ids)
