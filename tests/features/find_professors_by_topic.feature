@@ -32,7 +32,8 @@ Feature: Find professors working on a research topic
   Scenario: A search unrelated to research lists faculty from the matching papers instead
     Given the reranker finds nothing relevant
     When I search for "teaching robots by showing them"
-    Then I should see "Faculty in matching papers"
+    Then I should see "No close topic match."
+    And I should see "Faculty in broader paper matches"
     And I should not see "Schools by matching faculty"
 
   @story_14

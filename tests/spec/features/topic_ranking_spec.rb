@@ -84,15 +84,51 @@ RSpec.describe "Topic ranking of faculty", type: :feature do
     click_link "Back to schools"
     expect(page).to have_text("Showing 2–2 of 2 matching schools")
     expect(page).to have_css('#topic-schools h3', exact_text: second_school.name)
+    row = "#topic_school_university_#{second_school.id}"
+    within(row) { click_link bob.name }
+    expect(page).to have_css("h1", exact_text: bob.name)
+    click_link "Back to schools"
+    expect(URI.parse(current_url).fragment).to eq(row.delete_prefix("#"))
+    expect(page).to have_text("Showing 2–2 of 2 matching schools")
+    expect(page).to have_css(row, text: bob.name)
   end
 
-  it "lists faculty from the matching papers when the query matches no research" do
+  it "labels broader faculty and papers when the query has no close topic match" do
     reranker_scores("Imitation learning from human video" => 0.3, "Query optimization for column stores" => 0.2)
     search(topic_query)
 
-    expect(page).to have_css("h2", text: "Faculty in matching papers")
+    expect(page).to have_text("No close topic match.")
+    expect(page).to have_link("Refine search", href: "#q")
+    expect(page).to have_css("h2", text: "Faculty in broader paper matches")
     expect(page).not_to have_css(".topic-faculty-context")
     expect(page).not_to have_css('[data-testid="topic-universities"]')
+  end
+
+  it "separates broader schools and drops the previous school when starting a new query" do
+    second_school = University.create!(openalex_id: "I950002", name: "Southfield University")
+    bob = professor_named("Bob Systems")
+    bob.update!(university: second_school)
+    paper_by(bob, "Distributed database indexing", concept_vector(2))
+    other_query = "database indexing"
+    stub_query_embedding({ topic_query => concept_vector(0), other_query => concept_vector(2) },
+                         "Distributed database indexing" => 0.3)
+
+    search(topic_query)
+    expect(page).to have_css('optgroup[label="Close topic matches"] option', exact_text: uni.name)
+    expect(page).to have_css('optgroup[label="Broader paper matches"] option', exact_text: second_school.name)
+    select second_school.name, from: "School"
+    select "2024", from: "From year"
+    select "2024", from: "To year"
+    click_button "Apply filters"
+    expect(page).to have_text("No close topic match at Southfield University.")
+    expect(page).to have_css("h2", exact_text: "Faculty in broader paper matches at Southfield University")
+
+    fill_in "Search papers", with: other_query
+    click_button "Search", exact: true
+    expect(page).to have_select("School", selected: "All schools")
+    expect(page).to have_select("From year", selected: "2024")
+    expect(page).to have_select("To year", selected: "2024")
+    expect(page).to have_css("h2", exact_text: "Schools by matching faculty")
   end
 
   it "uses the chosen years for topic matches, faculty evidence, and the professor's topic papers" do

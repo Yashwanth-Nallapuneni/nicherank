@@ -108,8 +108,24 @@ module ApplicationHelper
     root_path(filters.merge(school: university.id, anchor: dom_id(university, :ranking)))
   end
 
+  def topic_school_anchor(school_id) = "topic_school_university_#{school_id}"
+
   def faculty_navigation_params
     @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence).compact
+  end
+
+  def search_school_options
+    selected = @search_school&.id
+    options = if @close_topic_schools
+                groups = {
+                  "Close topic matches" => @close_topic_schools,
+                  "Broader paper matches" => @search_schools - @close_topic_schools
+                }.reject { |_, schools| schools.empty? }
+                grouped_options_for_select(groups.transform_values { |schools| schools.map { |school| [school.name, school.id] } }, selected)
+              else
+                options_from_collection_for_select(@search_schools, :id, :name, selected)
+              end
+    safe_join([options_for_select([["All schools", ""]], selected.to_s), options])
   end
 
   def search_navigation_params
@@ -122,6 +138,27 @@ module ApplicationHelper
 
   def profile_page_params
     @profile_context.merge(related_faculty_page: (@related_faculty_page if @related_faculty_page > 1)).compact
+  end
+
+  def publication_page_params
+    profile_page_params.merge(publication_filters: @publication_filter_params.presence).compact
+  end
+
+  def publication_author_params(paper)
+    profile_page_params.merge(publication_origin: {
+      professor_id: @professor.id,
+      paper_id: paper.id,
+      scope: (@ranking_publications ? "ranking" : "all"),
+      filters: @publication_filter_params.presence
+    }.compact)
+  end
+
+  def publication_return_path
+    publications_professor_path(@publication_origin.fetch(:professor_id), profile_page_params.except(:publication_origin).merge(
+      publication_scope: @publication_origin.fetch(:scope),
+      publication_filters: @publication_origin[:filters],
+      anchor: "publication_paper_#{@publication_origin.fetch(:paper_id)}"
+    ).compact)
   end
 
   def ranking_navigation_params

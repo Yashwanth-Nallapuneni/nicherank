@@ -4,6 +4,12 @@
     <% if @notice %>
       <p class="notice" role="status"><%= @notice %></p>
     <% end %>
+    <% if @broader_paper_matches %>
+      <p class="notice" role="status">
+        No close topic match<%= " at #{@search_school.name}" if @search_school %>.
+        <%= link_to "Refine search", "#q" %><%= " or browse broader paper matches below" if @papers.any? %>.
+      </p>
+    <% end %>
     <% if @faculty_matches.present? %>
       <section id="faculty-matches" class="faculty-matches" aria-labelledby="faculty-matches-heading" tabindex="-1">
         <h2 id="faculty-matches-heading">Faculty matching “<%= @query %>”</h2>
@@ -18,7 +24,7 @@
     <%= render "faculty_in_papers" if @faculty_in_papers %>
     <%= render "topic_universities" %>
     <p class="notice sr-only" data-faculty-page-status role="status"></p>
-    <h2 id="matching-papers-heading" tabindex="-1">Papers matching “<%= @query %>”</h2>
+    <h2 id="matching-papers-heading" tabindex="-1"><%= @broader_paper_matches ? "Broader paper matches for" : "Papers matching" %> “<%= @query %>”</h2>
     <% unless @papers.empty? %>
       <div class="results-bar">
         <% if @page == 1 && @total > @papers.size %>

@@ -1,5 +1,7 @@
-<% if @faculty_back %><p><%= link_to "Back to faculty results", faculty_path(@faculty_back) %></p><% end %>
-<% if @return_paper_id %>
+<% if @faculty_back && !@publication_origin %><p><%= link_to "Back to faculty results", faculty_path(@faculty_back) %></p><% end %>
+<% if @publication_origin %>
+  <p><%= link_to "Back to publications", publication_return_path %></p>
+<% elsif @return_paper_id %>
   <p><%= link_to "Back to paper results", root_path(@back.merge(anchor: "paper_#{@return_paper_id}")) %></p>
 <% elsif @faculty_return %>
   <% label, anchor = @faculty_return %>
@@ -28,6 +30,6 @@
   <% end %>
   <%= link_to "Similar faculty", similar_faculty_professor_path(@professor, context),
               data: paging, aria: { current: ("page" if current == :similar_faculty) } %>
-  <%= link_to "Publications", publications_professor_path(@professor, context),
+  <%= link_to "Publications", publications_professor_path(@professor, current == :publications ? publication_page_params : context),
               data: paging, aria: { current: ("page" if current == :publications) } %>
 </nav>

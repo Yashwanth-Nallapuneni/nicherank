@@ -8,12 +8,13 @@
     <p class="topic-schools-total">Showing <%= @topic_school_offset + 1 %>–<%= @topic_school_offset + @universities.size %> of <%= pluralize(@topic_school_count, "matching school") %></p>
     <ol class="topic-school-list" data-testid="topic-universities" role="list">
       <% @universities.each do |row| %>
-        <li class="topic-school" data-testid="topic-university">
+        <% faculty_state = school_state.except(:anchor).merge(return_to: "topic_schools", return_school: row.university.id) %>
+        <li id="<%= topic_school_anchor(row.university.id) %>" class="topic-school" data-testid="topic-university" tabindex="-1">
           <div class="topic-school-heading">
             <%= institution_logo(row.university) %>
             <div>
               <h3><%= row.university.name %></h3>
-              <p class="topic-school-faculty"><%= row.faculty_names.to_sentence %></p>
+              <p class="topic-school-faculty"><%= to_sentence(row.faculty.map { |faculty| link_to faculty.name, professor_path(faculty.id, faculty_state) }) %></p>
             </div>
           </div>
           <div class="topic-school-actions">

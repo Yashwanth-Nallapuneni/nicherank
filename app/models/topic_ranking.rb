@@ -15,7 +15,8 @@ class TopicRanking
     def weight = relevance * recency * venue * role
   end
   Row = Data.define(:rank, :professor, :score, :contributions)
-  UniversityRow = Data.define(:university, :professors, :faculty_names)
+  FacultyPreview = Data.define(:id, :name)
+  UniversityRow = Data.define(:university, :professors, :faculty)
 
   # hits: TopicSearch::Hit list, best first.
   def initialize(hits, params: Params.default)
@@ -39,8 +40,8 @@ class TopicRanking
     universities = University.where(id: faculty_by_school.keys).to_a
     universities.sort_by { |school| [-faculty_by_school.fetch(school.id).size, school.name.downcase, school.id] }.map do |school|
       people = faculty_by_school.fetch(school.id)
-      names = people.sort_by { |professor_id, _, _| [-professor_scores.fetch(professor_id), professor_id] }.first(3).map(&:last)
-      UniversityRow.new(school, people.size, names)
+      previews = people.sort_by { |professor_id, _, _| [-professor_scores.fetch(professor_id), professor_id] }.first(3)
+      UniversityRow.new(school, people.size, previews.map { |id, _, name| FacultyPreview.new(id, name) })
     end
   end
 
