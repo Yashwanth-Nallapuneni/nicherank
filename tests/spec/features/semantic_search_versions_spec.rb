@@ -42,21 +42,29 @@ RSpec.describe "Paper versions in search results", type: :feature do
     expect(page).to have_css('[data-testid="other-versions"]', count: 1)
   end
 
-  it "paginates distinct works" do
+  it "reuses the ranking of distinct works when paging and sorting" do
     stub_const("Paper::SEARCH_LIMIT", 1)
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    expect(Paper).to receive(:hybrid_ids).once.and_call_original
     visit root_path(q: "teaching robots by showing them")
 
     expect(page).to have_text("Showing the top 1 of 2 matching papers")
     click_link "Next"
     expect(titles).to eq(["Query optimization for column stores"])
+    select "Year (oldest first)", from: "Sort by"
+    click_button "Sort"
+    expect(page).to have_select("Sort by", selected: "Year (oldest first)")
   end
 
   it "applies venue ratings before collapsing versions" do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     Paper.find_by!(openalex_id: "W990003").update!(venue: "Unrated venue")
     store("W990004", "Imitation learning from human video", concept_vector(0, toward: 1, weight: 0.2), type: "article", year: 2025)
     VenueRating.create!(venue: "NeurIPS", source: "icore2026", ranking: "A*", kind: "conference", match_method: "exact_title")
     VenueRating.create!(venue: "NeurIPS", source: "era2010", ranking: "A", kind: "journal", match_method: "exact_title")
 
+    visit root_path(q: "teaching robots by showing them")
+    expect(titles).to include("Query optimization for column stores")
     visit root_path(q: "teaching robots by showing them", venue_rating: "rated")
     expect(titles).to eq(["Imitation learning from human video"])
     expect(page).to have_css('[data-testid="other-versions"]', exact_text: "Also listed as article (2025)")

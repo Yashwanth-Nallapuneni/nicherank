@@ -36,7 +36,7 @@ class RankingsController < ApplicationController
   end
 
   def hybrid_search
-    versions = Paper.collapse_versions(Paper.hybrid_ids(@query, venue_rating: @filters.venue_rating))
+    versions = Paper.hybrid_versions(@query, venue_rating: @filters.venue_rating)
     @other_versions = versions.hidden
     @total = versions.ids.size
     paginate { |page| Paper.ranked_page(versions.ids, page: page, sort: @sort) }

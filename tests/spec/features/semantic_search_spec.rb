@@ -55,6 +55,7 @@ RSpec.describe "Default paper search", type: :feature do
   end
 
   it "falls back to keyword results with a notice when the embedding service fails" do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     allow(Paper).to receive(:query_embedding).and_raise(VoyageClient::Error, "down")
     open_rankings
     search("query optimization")
@@ -62,9 +63,9 @@ RSpec.describe "Default paper search", type: :feature do
     expect(page).to have_text("Search by meaning is unavailable right now")
     expect(titles).to eq(["Query optimization for column stores"])
 
-    stub_query_embedding("teaching robots by showing them" => concept_vector(0))
-    search("teaching robots by showing them")
-    expect(titles.first).to eq("Imitation learning from human video")
+    stub_query_embedding("query optimization" => concept_vector(0))
+    search("query optimization")
+    expect(titles).to contain_exactly("Imitation learning from human video", "Query optimization for column stores")
   end
 
   it "falls back to keyword results when the embeddings table can't be read" do
