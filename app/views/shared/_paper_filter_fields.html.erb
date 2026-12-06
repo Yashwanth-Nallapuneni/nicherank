@@ -1,0 +1,13 @@
+<% years = RankingFilters.year_options %>
+<% { from: "From year", to: "To year" }.each do |key, label| %>
+  <% name = field_name(scope, key) %>
+  <div>
+    <%= label_tag name, label %>
+    <%= select_tag name, options_for_select(years, filters.public_send(key)) %>
+  </div>
+<% end %>
+<% rating_name = field_name(scope, :venue_rating) %>
+<div>
+  <%= label_tag rating_name, "Venue rating" %>
+  <%= select_tag rating_name, options_for_select(VenueRating::OPTIONS.invert, filters.venue_rating.to_s) %>
+</div>

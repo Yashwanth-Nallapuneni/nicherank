@@ -11,6 +11,7 @@ RSpec.describe "Publication versions", type: :feature do
     preprint = Paper.create!(openalex_id: "W990012", title:, year: 2023,
                              venue: "arXiv", paper_type: "preprint")
     [published, preprint].each { |paper| Authorship.create!(professor:, paper:) }
+    VenueRating.create!(venue: "NeurIPS", kind: "conference", source: "icore2026", ranking: "A*", match_method: "exact_title")
 
     visit publications_professor_path(professor)
     expect(page).to have_css('[data-testid="professor-paper"]', count: 1)
@@ -20,8 +21,18 @@ RSpec.describe "Publication versions", type: :feature do
       expect(page).to have_link("Preprint · 2023 · arXiv", href: "https://openalex.org/#{preprint.openalex_id}", visible: :all)
     end
 
-    visit publications_professor_path(professor, from: 2023, to: 2023)
+    select "2023", from: "From year"
+    select "2023", from: "To year"
+    select "No listed rating", from: "Venue rating"
+    click_button "Apply filters"
     expect(page).to have_link(title, href: "https://openalex.org/#{preprint.openalex_id}")
     expect(page).to have_no_css("details")
+
+    select "ICORE 2026 · A*", from: "Venue rating"
+    click_button "Apply filters"
+    expect(page).to have_text("No papers in this selection")
+    click_link "Reset filters"
+    expect(page).to have_link(title, href: "https://openalex.org/#{published.openalex_id}")
+    expect(page).to have_css("details summary", exact_text: "1 other version")
   end
 end

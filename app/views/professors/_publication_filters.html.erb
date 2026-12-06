@@ -1,0 +1,15 @@
+<% context = profile_page_params %>
+<%= form_with url: publications_professor_path(@professor), method: :get, local: true,
+              html: { class: "search-filters", aria: { label: "Publication filters" } } do %>
+  <% context.each do |name, value| %>
+    <% Array(value).each do |entry| %>
+      <%= hidden_field_tag(value.is_a?(Array) ? "#{name}[]" : name, entry, id: nil) %>
+    <% end %>
+  <% end %>
+  <%= render "shared/paper_filter_fields", filters: @publication_filters, scope: :publication_filters %>
+  <%= submit_tag "Apply filters", name: nil %>
+  <% if @publication_filters.years_filtered? || @publication_filters.venue_rating %>
+    <% defaults = { from: RankingFilters::FIRST_YEAR, to: Date.current.year, venue_rating: "" } %>
+    <%= link_to "Reset filters", publications_professor_path(@professor, context.merge(publication_filters: defaults)), class: "reset" %>
+  <% end %>
+<% end %>

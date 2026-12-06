@@ -177,6 +177,14 @@ Then("I should see exactly these papers with their years and venues:") do |table
   end
 end
 
+When("I filter publications from {int} through {int}") do |from, to|
+  within('form[aria-label="Publication filters"]') do
+    select from.to_s, from: "From year"
+    select to.to_s, from: "To year"
+    click_button "Apply filters"
+  end
+end
+
 Then(/^I should not see "([^"]*)" or another professor's papers in that list$/) do |title|
   others = Paper.joins(:authorships).where.not(authorships: { professor_id: professors.fetch(@viewed_professor).id }).pluck(:title)
   within('[data-testid="professor-papers"]') do
