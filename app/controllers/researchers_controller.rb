@@ -19,6 +19,10 @@ class ResearchersController < ApplicationController
                        .offset((@page - 1) * ProfessorEmbedding::PAGE_SIZE).to_a
   rescue VoyageClient::Error, ActiveRecord::StatementInvalid => e
     Rails.logger.warn("Faculty search unavailable: #{e.class}")
-    @notice = "Faculty search is unavailable right now. Try again shortly or browse institution rankings."
+    @notice = if e.is_a?(VoyageQuota::Exceeded)
+                "You have run many new faculty searches in the last minute. Try again in a minute or browse institution rankings."
+              else
+                "Faculty search is unavailable right now. Try again shortly or browse institution rankings."
+              end
   end
 end

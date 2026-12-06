@@ -16,49 +16,49 @@ module ApplicationHelper
   end
 
   INSTITUTION_LOGOS = {
-    "I74973139" => "cmu.ico",
+    "I74973139" => "cmu.png",
     "I63966007" => "mit.svg",
     "I157725225" => "illinois.svg",
     "I97018004" => "stanford.png",
-    "I130701444" => "georgia-tech.ico",
+    "I130701444" => "georgia-tech.svg",
     "I95457486" => "berkeley.svg",
     "I201448701" => "washington.svg",
     "I205783295" => "cornell.png",
-    "I36258959" => "ucsd.ico",
-    "I27837315" => "michigan.ico",
+    "I36258959" => "ucsd.png",
+    "I27837315" => "michigan.svg",
     "I66946132" => "umd.png",
     "I12912129" => "northeastern.png",
     "I219193219" => "purdue.png",
     "I57206974" => "nyu.png",
     "I86519309" => "utexas.png",
-    "I135310074" => "wisc.ico",
-    "I20089843" => "princeton.ico",
+    "I135310074" => "wisc.svg",
+    "I20089843" => "princeton.png",
     "I79576946" => "upenn.ico",
-    "I78577930" => "columbia.png",
-    "I161318765" => "ucla.png",
+    "I78577930" => "columbia.svg",
+    "I161318765" => "ucla.svg",
     "I1174212" => "usc.png",
     "I40347166" => "uchicago.png",
     "I24603500" => "umass.png",
     "I204250578" => "uci.png",
     "I59553526" => "stonybrook.png",
     "I111979921" => "northwestern.png",
-    "I103635307" => "ucr.ico",
-    "I51556381" => "virginia.ico",
+    "I103635307" => "ucr.png",
+    "I51556381" => "virginia.svg",
     "I102322142" => "rutgers.ico",
     "I223532165" => "utah.png",
     "I170897317" => "duke.png",
     "I27804330" => "brown.png",
-    "I111088046" => "bu.png",
-    "I63190737" => "buffalo.ico",
+    "I111088046" => "bu.svg",
+    "I63190737" => "buffalo.svg",
     "I136199984" => "harvard.png",
     "I145311948" => "jhu.png",
     "I130769515" => "psu.png",
-    "I154570441" => "ucsb.png",
+    "I154570441" => "ucsb.svg",
     "I185103710" => "ucsc.png",
     "I39422238" => "uic.png",
     "I130238516" => "umn.png",
-    "I859038795" => "vt.png",
-    "I162714631" => "gmu.ico",
+    "I859038795" => "vt.svg",
+    "I162714631" => "gmu.svg",
     "I84218800" => "ucdavis.png",
     "I114027177" => "unc.png",
     "I74775410" => "rice.ico",
@@ -66,7 +66,7 @@ module ApplicationHelper
     "I32971472" => "yale.png",
     "I137902535" => "ncsu.svg",
     "I188538660" => "colorado.png",
-    "I55732556" => "asu.ico",
+    "I55732556" => "asu.png",
     "I52357470" => "osu.svg"
   }.freeze
 
@@ -82,6 +82,11 @@ module ApplicationHelper
   end
 
   def faculty_search_active? = controller_name == "researchers" || @faculty_back.present?
+
+  def faculty_navigation_params
+    @filters.to_params.merge(view: ("saved" if @saved_view), q: @query.presence,
+                             mode: (@mode if @mode != "keyword" && @query.present?)).compact
+  end
 
   def ranking_navigation_params
     return @back.except(:expand) if @back

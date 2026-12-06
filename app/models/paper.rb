@@ -37,13 +37,14 @@ class Paper < ApplicationRecord
   FIRST_UNIVERSITY = "(SELECT MIN(un.name) FROM authorships au JOIN professors pr ON pr.id = au.professor_id JOIN universities un ON un.id = pr.university_id WHERE au.paper_id = papers.id)".freeze
 
   # EXISTS keeps a paper with multiple sources from being counted more than once.
+  # OpenAlex also labels some conference publications as articles.
   def self.with_venue_rating(value)
     selection = VenueRating.normalize(value)
     return all unless selection
 
     ratings = VenueRating.listed
       .where("venue_rankings.venue = papers.venue")
-      .where("venue_rankings.kind = CASE papers.paper_type WHEN 'conference-paper' THEN 'conference' WHEN 'article' THEN 'journal' END")
+      .where("(papers.paper_type = 'article' OR (papers.paper_type = 'conference-paper' AND venue_rankings.kind = 'conference'))")
     if selection.include?(":")
       source, grade = selection.split(":", 2)
       ratings = ratings.where(source: source, ranking: grade)
@@ -54,8 +55,7 @@ class Paper < ApplicationRecord
 
   def listed_venue_ratings
     venue_ratings.select do |rating|
-      rating.kind == VenueRating.for_paper_type(paper_type) &&
-        VenueRating::GRADES.fetch(rating.source, []).include?(rating.ranking)
+      rating.applies_to?(paper_type)
     end.sort_by { |rating| [rating.source, rating.ranking] }
   end
 
@@ -76,12 +76,28 @@ class Paper < ApplicationRecord
 
   # One page (SEARCH_LIMIT papers) of matches, best first, with authors loaded.
   def self.search(query, page: 1, sort: "relevance", venue_rating: nil)
-    order = [sort_order(sort), "ts_rank(papers.search_vector, #{tsquery(query)}) DESC", "papers.id"].compact.join(", ")
     matching(query).with_venue_rating(venue_rating).for_listing
-      .order(Arel.sql(order))
+      .order(keyword_order(query, sort))
       .limit(SEARCH_LIMIT)
       .offset((page - 1) * SEARCH_LIMIT)
       .includes(:venue_ratings, professors: :university)
+  end
+
+  # Ids of the first COUNT_CAP + 1 matches in the order `search` lists them (the extra id only
+  # tells the page to show "1000+"). Ranking a broad query scores every match, so one pass
+  # serves the count and all pages, and is cached: going to page 2 or repeating a search is a
+  # cheap id lookup (ranked_page). Results match `search` page for page.
+  KEYWORD_CACHE_FOR = 10.minutes
+
+  def self.keyword_ids(query, sort: "relevance", venue_rating: nil)
+    venue_rating = VenueRating.normalize(venue_rating)
+    Rails.cache.fetch(["keyword-ids", query, sort, venue_rating], expires_in: KEYWORD_CACHE_FOR) do
+      matching(query).with_venue_rating(venue_rating).order(keyword_order(query, sort)).limit(COUNT_CAP + 1).pluck(:id)
+    end
+  end
+
+  def self.keyword_order(query, sort)
+    Arel.sql([sort_order(sort), "ts_rank(papers.search_vector, #{tsquery(query)}) DESC", "papers.id"].compact.join(", "))
   end
 
   # Paper ids closest in meaning to the query, nearest first (cosine distance on Voyage embeddings).
@@ -177,6 +193,7 @@ class Paper < ApplicationRecord
   def self.query_embedding(query)
     text = normalize_query(query)
     Rails.cache.fetch(["query-embedding", VoyageClient::MODEL, text], expires_in: 1.week) do
+      VoyageQuota.consume!(Current.visitor_ip) # only cache misses reach Voyage, so only they count
       VoyageClient.embed([text], input_type: "query", timeout: 3).first
     end
   end
@@ -186,5 +203,5 @@ class Paper < ApplicationRecord
   def self.normalize_query(query) = query.to_s.scrub.unicode_normalize(:nfkc).downcase.squish
 
   def self.tsquery(query) = sanitize_sql_array(["websearch_to_tsquery('english', ?)", query])
-  private_class_method :tsquery
+  private_class_method :tsquery, :keyword_order
 end

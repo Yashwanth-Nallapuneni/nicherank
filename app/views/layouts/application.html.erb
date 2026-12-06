@@ -8,7 +8,7 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "faculty-search" %>
-    <%= javascript_include_tag "bookmarks", "interface", defer: true %>
+    <%= javascript_include_tag "bookmarks", "interface", "faculty-expansion", defer: true %>
   </head>
   <body data-bookmarks data-saved-view="<%= @saved_view == true %>">
     <a class="skip-link" href="#main-content">Skip to results</a>
@@ -18,7 +18,7 @@
           <span class="brand-mark"><%= ui_icon(:chart) %></span><span>NicheRank</span>
         <% end %>
         <% navigation = ranking_navigation_params.except(:view) %>
-        <nav class="bookmark-navigation" aria-label="Institutions">
+        <nav class="bookmark-navigation" aria-label="Institutions" data-expansion-links>
           <%= link_to "Rankings", root_path(navigation), aria: { current: ("page" unless @saved_view || faculty_search_active?) } %>
           <%= link_to root_path(navigation.merge(view: "saved")), data: { saved_link: true }, hidden: true, aria: { current: ("page" if @saved_view) } do %>
             <%= ui_icon(:bookmark) %> Saved <span class="saved-count" data-saved-count>0</span>
