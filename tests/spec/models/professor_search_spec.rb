@@ -22,4 +22,11 @@ RSpec.describe Professor, ".matching_name" do
     expect(Professor.matching_name("Alm")).to eq([match])
     expect(Professor.matching_name("Alman.*")).to be_empty
   end
+
+  it "finds a professor when the query omits a middle initial" do
+    match = professor("A957001", "Alex C. Snoeren")
+    professor("A957002", "James Snoeren")
+
+    expect(Professor.matching_name("Alex Snoeren")).to eq([match])
+  end
 end

@@ -7,8 +7,8 @@ class Professor < ApplicationRecord
     name = query.squish
     return none unless name.match?(/[[:alpha:]].*[[:alpha:]]/)
 
-    # Start at a word boundary so a search for Alman does not pick up Salman.
-    pattern = "\\m#{Regexp.escape(name)}"
+    # Match word prefixes in order so visitors can omit middle names or initials.
+    pattern = name.split.map { |part| "\\m#{Regexp.escape(part)}" }.join(".*")
     exact_first = sanitize_sql_array(["CASE WHEN lower(professors.name) = lower(?) THEN 0 ELSE 1 END", name])
     where("professors.name ~* ?", pattern).order(Arel.sql(exact_first), :name, :id)
   end
