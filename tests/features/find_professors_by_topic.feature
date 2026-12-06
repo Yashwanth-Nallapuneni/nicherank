@@ -47,6 +47,7 @@ Feature: Find professors working on a research topic
     And I open "Alice Researcher" from the matching faculty
     Then I should see "Papers on “teaching robots by showing them”"
     And I should see "2 matching papers · latest 2024"
+    And I should not see "Recent publications"
     When I follow "Similar faculty"
     Then I should see "Professors with similar research"
     And "Bob Newcomer" should be the most similar professor

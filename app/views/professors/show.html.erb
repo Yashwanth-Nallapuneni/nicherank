@@ -45,8 +45,10 @@
     <p class="notice sr-only" data-faculty-page-status role="status"></p>
   <% end %>
 
-  <section class="profile-publications" aria-labelledby="publications-heading">
-    <h2 id="publications-heading">Recent publications</h2>
-    <%= render "publications_table" %>
-  </section>
+  <% if @papers %>
+    <section class="profile-publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Recent publications</h2>
+      <%= render "publications_table" %>
+    </section>
+  <% end %>
 </div>
