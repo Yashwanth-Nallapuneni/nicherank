@@ -41,3 +41,23 @@ jobs:
 
       - name: Cucumber
         run: bundle exec cucumber
+
+      # SimpleCov merges both suites into coverage/. Show the total on the run page and keep the
+      # HTML report as a downloadable artifact (Summary > Artifacts > coverage).
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/.last_run.json ]; then
+            pct=$(ruby -rjson -e 'puts JSON.parse(File.read("coverage/.last_run.json")).dig("result", "line")')
+            echo "Line coverage of app/ and lib/ (RSpec + Cucumber): **${pct}%**" >> "$GITHUB_STEP_SUMMARY"
+            echo "Line coverage: ${pct}%"
+          fi
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
+          if-no-files-found: ignore
