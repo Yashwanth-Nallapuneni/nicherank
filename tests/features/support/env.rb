@@ -1,5 +1,6 @@
 # Cucumber setup: Rails + Capybara (rack_test, no JS) + transactional cleanup per scenario.
 # cucumber-rails assumes features/ sits at the Rails root; ours is under tests/.
+require_relative "../../spec/support/coverage" # first, so SimpleCov sees the app load
 ENV["RAILS_ROOT"] ||= File.expand_path("../../..", __dir__)
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../../../config/environment"

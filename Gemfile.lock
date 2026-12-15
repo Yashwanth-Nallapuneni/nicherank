@@ -298,6 +298,7 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    simplecov (1.3.2)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
       logger
@@ -351,6 +352,7 @@ DEPENDENCIES
   rails (~> 7.1.6)
   rspec-rails (~> 6.1)
   selenium-webdriver (~> 4.0)
+  simplecov
   sprockets-rails
   tzinfo-data
   web-console
