@@ -1,0 +1,15 @@
+<% if @professors.any? %>
+  <ul class="faculty-results">
+    <% @professors.each do |professor| %>
+      <li class="faculty-result" data-closest-professor>
+        <div>
+          <h3><%= link_to professor.name, professor_path(professor, view: "saved") %></h3>
+          <p><%= professor.university.name %></p>
+        </div>
+        <%= render "shared/save_button", record: professor %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty">None of your saved papers has a research profile yet, so there is no one to compare them with.</p>
+<% end %>

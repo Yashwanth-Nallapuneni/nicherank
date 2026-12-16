@@ -39,4 +39,20 @@
       </li>
     </template>
   </section>
+  <section data-saved-papers aria-labelledby="saved-papers-heading" hidden>
+    <h2 id="saved-papers-heading">Papers</h2>
+    <p data-empty-papers class="empty">No saved papers yet. Save papers close to the research you want to do from search results or a professor's publications.</p>
+    <ul class="faculty-results" hidden></ul>
+    <template>
+      <li class="faculty-result" data-saved-paper>
+        <div><h3><a target="_blank" rel="noopener"></a></h3><p></p></div>
+        <button type="button" class="save-button" data-save-type="paper"><%= ui_icon(:bookmark) %></button>
+      </li>
+    </template>
+  </section>
+  <section data-closest-faculty data-path="<%= saved_closest_faculty_path %>" aria-labelledby="closest-faculty-heading" hidden>
+    <h2 id="closest-faculty-heading">Faculty closest to your saved papers</h2>
+    <p class="metadata">Ranked by how close each professor's research is to the papers you saved. Save more papers to sharpen it.</p>
+    <div data-closest-faculty-list aria-live="polite"></div>
+  </section>
 </div>

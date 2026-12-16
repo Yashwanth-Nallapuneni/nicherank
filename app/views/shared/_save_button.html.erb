@@ -1,8 +1,9 @@
-<% school = record.is_a?(University) %>
+<% type = case record when University then "school" when Paper then "paper" else "faculty" end %>
 <button type="button" class="save-button" hidden aria-pressed="false"
-        data-save-type="<%= school ? "school" : "faculty" %>"
-        data-save-id="<%= school ? record.openalex_id : record.id %>"
-        data-save-name="<%= record.name %>"
-        <% unless school %>data-save-school="<%= record.university.name %>"<% end %>>
+        data-save-type="<%= type %>"
+        data-save-id="<%= type == "school" ? record.openalex_id : record.id %>"
+        data-save-name="<%= type == "paper" ? record.title : record.name %>"
+        <% if type == "faculty" %>data-save-school="<%= record.university.name %>"<% end %>
+        <% if type == "paper" %>data-save-year="<%= record.year %>" data-save-url="<%= paper_source_url(record) %>"<% end %>>
   <%= ui_icon(:bookmark) %>
 </button>

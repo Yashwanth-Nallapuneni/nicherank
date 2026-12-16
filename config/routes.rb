@@ -8,5 +8,6 @@ Rails.application.routes.draw do
       get :publications
     end
   end
+  get "saved/closest-faculty", to: "saved#closest_faculty", as: :saved_closest_faculty
   get "up" => "rails/health#show", as: :rails_health_check
 end
