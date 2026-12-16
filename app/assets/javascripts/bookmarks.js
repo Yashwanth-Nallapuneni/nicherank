@@ -6,10 +6,13 @@
 
   const schoolKey = "nicherank.savedInstitutions.v1";
   const facultyKey = "nicherank.savedFaculty.v1";
+  const paperKey = "nicherank.savedPapers.v1";
+  const keys = { school: schoolKey, faculty: facultyKey, paper: paperKey };
   const savedLink = section.querySelector("[data-saved-link]");
   const status = section.querySelector("[data-bookmark-status]");
   const schools = section.querySelector("[data-saved-schools]");
   const faculty = section.querySelector("[data-saved-faculty]");
+  const papers = section.querySelector("[data-saved-papers]");
 
   function announce(message) {
     status.textContent = message;
@@ -32,8 +35,35 @@
       faculty: new Map(readList(facultyKey)
         .filter(item => item && typeof item.id === "string" && /^\d+$/.test(item.id) &&
           typeof item.name === "string" && typeof item.school === "string")
+        .map(item => [item.id, item])),
+      paper: new Map(readList(paperKey)
+        .filter(item => item && typeof item.id === "string" && /^\d+$/.test(item.id) &&
+          typeof item.name === "string" && typeof item.year === "string" &&
+          typeof item.url === "string" && /^https:\/\//.test(item.url))
         .map(item => [item.id, item]))
     };
+  }
+
+  // Saved papers, newest first: the papers someone marks as close to the research they want to do.
+  function renderPapers(saved) {
+    const template = papers.querySelector("template");
+    const rows = Array.from(saved.paper.values())
+      .sort((a, b) => b.year.localeCompare(a.year) || a.name.localeCompare(b.name))
+      .map(item => {
+        const row = template.content.firstElementChild.cloneNode(true);
+        const link = row.querySelector("a");
+        link.href = item.url;
+        link.textContent = item.name;
+        row.querySelector("p").textContent = item.year;
+        Object.assign(row.querySelector("button").dataset,
+          { saveId: item.id, saveName: item.name, saveYear: item.year, saveUrl: item.url });
+        return row;
+      });
+    const list = papers.querySelector("ul");
+    list.replaceChildren(...rows);
+    list.hidden = rows.length === 0;
+    papers.querySelector("[data-empty-papers]").hidden = rows.length > 0;
+    papers.hidden = false;
   }
 
   function renderShortlist(saved) {
@@ -63,6 +93,7 @@
     faculty.querySelector("[data-empty-faculty]").hidden = rows.length > 0;
     schools.hidden = false;
     faculty.hidden = false;
+    if (papers) renderPapers(saved);
   }
 
   function render(saved, scope = section) {
@@ -76,7 +107,7 @@
       button.setAttribute("aria-pressed", String(isSaved));
       button.hidden = false;
     });
-    section.querySelector("[data-saved-count]").textContent = saved.school.size + saved.faculty.size;
+    section.querySelector("[data-saved-count]").textContent = saved.school.size + saved.faculty.size + saved.paper.size;
     savedLink.hidden = false;
   }
 
@@ -94,16 +125,16 @@
     const button = event.target.closest("[data-save-type]");
     if (!button) return;
 
-    const { saveType, saveId, saveName, saveSchool } = button.dataset;
+    const { saveType, saveId, saveName, saveSchool, saveYear, saveUrl } = button.dataset;
     try {
       const saved = readSaved();
       const removing = saved[saveType].has(saveId);
       if (removing) saved[saveType].delete(saveId);
       else if (saveType === "school") saved.school.add(saveId);
+      else if (saveType === "paper") saved.paper.set(saveId, { id: saveId, name: saveName, year: saveYear, url: saveUrl });
       else saved.faculty.set(saveId, { id: saveId, name: saveName, school: saveSchool });
 
-      const key = saveType === "school" ? schoolKey : facultyKey;
-      window.localStorage.setItem(key, JSON.stringify(Array.from(saved[saveType].values())));
+      window.localStorage.setItem(keys[saveType], JSON.stringify(Array.from(saved[saveType].values())));
       render(saved);
       announce(removing ? `${saveName} removed from Saved.` : `${saveName} added to Saved.`);
       if (schools && removing) savedLink.focus();
@@ -114,7 +145,7 @@
 
   section.addEventListener("bookmarks:refresh", event => refresh(event.target));
   window.addEventListener("storage", event => {
-    if (event.key === schoolKey || event.key === facultyKey || event.key === null) refresh();
+    if (Object.values(keys).includes(event.key) || event.key === null) refresh();
   });
   window.addEventListener("pageshow", event => {
     if (event.persisted) refresh();

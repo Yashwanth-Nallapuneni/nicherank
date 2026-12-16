@@ -58,7 +58,10 @@
               <tr id="<%= dom_id(paper) %>" tabindex="-1" data-testid="paper-result" role="row">
                 <td class="year" role="cell"><%= paper.year %></td>
                 <td class="paper-title" role="cell">
-                  <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+                  <div class="paper-title-line">
+                    <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+                    <%= render "shared/save_button", record: paper %>
+                  </div>
                   <% if (others = @other_versions[paper.id]) %>
                     <span data-testid="other-versions" class="other-versions">Also listed as <%= others.map { |type, year| "#{type.tr('-', ' ')} (#{year})" }.to_sentence %></span>
                   <% end %>

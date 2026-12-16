@@ -9,7 +9,10 @@
         <tr id="<%= dom_id(paper, :publication) %>" tabindex="-1" data-testid="professor-paper" role="row">
           <td data-testid="paper-year" class="year" role="cell"><%= paper.year || "—" %></td>
           <td class="paper-title" role="cell">
-            <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+            <div class="paper-title-line">
+              <%= external_link_to paper.title, paper_source_url(paper), data: { testid: "paper-title" } %>
+              <%= render "shared/save_button", record: paper %>
+            </div>
             <% if @publication_versions && @publication_versions.fetch(paper.id).size > 1 %>
               <details class="publication-versions">
                 <% versions = @publication_versions.fetch(paper.id).reject { |version| version.id == paper.id } %>
