@@ -30,6 +30,23 @@ class ProfessorEmbedding < ApplicationRecord
     scope.order(Arel.sql("pe.embedding <=> target.embedding, professors.id")).limit(limit).includes(:university)
   end
 
+  MAX_SAVED_PAPERS = 100 # a saved list longer than this is cut, to keep the request small
+
+  # Professors whose research is closest to a set of papers someone saved, nearest first: where that
+  # person sits among the faculty. Compares professor profiles with the mean of the papers' stored
+  # embeddings, so it makes no Voyage call. Empty when none of the papers is embedded.
+  def self.closest_to_papers(paper_ids, limit: 10)
+    ids = Array(paper_ids).first(MAX_SAVED_PAPERS)
+    return Professor.none if ids.empty?
+
+    centre = PaperEmbedding.where(paper_id: ids).select("avg(paper_embeddings.embedding) AS embedding")
+    Professor.joins("JOIN professor_embeddings pe ON pe.professor_id = professors.id")
+             .joins("CROSS JOIN (#{centre.to_sql}) AS centre")
+             .where("pe.papers > 0 AND centre.embedding IS NOT NULL")
+             .order(Arel.sql("pe.embedding <=> centre.embedding, professors.id"))
+             .limit(limit).includes(:university)
+  end
+
   def self.with_profiles(institution = nil)
     scope = joins(professor: :university).where("professor_embeddings.papers > 0")
     institution.present? ? scope.where(universities: { openalex_id: institution }) : scope

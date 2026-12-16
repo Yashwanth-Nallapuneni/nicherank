@@ -13,6 +13,8 @@
   const schools = section.querySelector("[data-saved-schools]");
   const faculty = section.querySelector("[data-saved-faculty]");
   const papers = section.querySelector("[data-saved-papers]");
+  const closest = section.querySelector("[data-closest-faculty]");
+  let closestRequest = 0;
 
   function announce(message) {
     status.textContent = message;
@@ -64,6 +66,33 @@
     list.hidden = rows.length === 0;
     papers.querySelector("[data-empty-papers]").hidden = rows.length > 0;
     papers.hidden = false;
+    renderClosest(Array.from(saved.paper.keys()));
+  }
+
+  // Where the saved papers place this visitor among the faculty. Reloaded only when the saved papers change.
+  function renderClosest(ids) {
+    if (!closest) return;
+    closest.hidden = ids.length === 0;
+    const key = ids.slice().sort().join(",");
+    if (ids.length === 0 || key === closest.dataset.loadedFor) return;
+
+    closest.dataset.loadedFor = key;
+    const list = closest.querySelector("[data-closest-faculty-list]");
+    const request = ++closestRequest;
+    const url = new URL(closest.dataset.path, window.location.origin);
+    ids.forEach(id => url.searchParams.append("papers[]", id));
+    fetch(url, { headers: { Accept: "text/html" } })
+      .then(response => (response.ok ? response.text() : Promise.reject(response.status)))
+      .then(html => {
+        if (request !== closestRequest) return;
+        list.innerHTML = html;
+        list.dispatchEvent(new Event("bookmarks:refresh", { bubbles: true }));
+      })
+      .catch(() => {
+        if (request !== closestRequest) return;
+        list.textContent = "Closest faculty could not be loaded. Reload the page to try again.";
+        delete closest.dataset.loadedFor;
+      });
   }
 
   function renderShortlist(saved) {

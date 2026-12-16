@@ -36,3 +36,19 @@ Feature: Save papers
     And I save the paper "Neural models"
     And I open my saved institutions
     Then my saved papers should be "Neural models"
+
+  Scenario: See which faculty are closest to the papers I saved
+    Given the following papers by professors are stored with embeddings:
+      | title                                | concept | professor        | university             |
+      | Imitation learning from human video  | 0       | Alice Researcher | Northbridge University |
+      | Learning from kinesthetic teaching   | 0       | Bob Newcomer     | Southfield University  |
+      | Query optimization for column stores | 2       | Carol Systems    | Southfield University  |
+    And professor research profiles are up to date
+    When I search for "imitation"
+    And I save the paper "Imitation learning from human video"
+    And I open my saved institutions
+    Then the faculty closest to my saved papers should be "Alice Researcher, Bob Newcomer, Carol Systems"
+    When I save "Bob Newcomer" from the closest faculty
+    Then the saved institution count should be 2
+    When I unsave the paper "Imitation learning from human video"
+    Then I should not see the faculty closest to my saved papers

@@ -50,4 +50,9 @@
       </li>
     </template>
   </section>
+  <section data-closest-faculty data-path="<%= saved_closest_faculty_path %>" aria-labelledby="closest-faculty-heading" hidden>
+    <h2 id="closest-faculty-heading">Faculty closest to your saved papers</h2>
+    <p class="metadata">Ranked by how close each professor's research is to the papers you saved. Save more papers to sharpen it.</p>
+    <div data-closest-faculty-list aria-live="polite"></div>
+  </section>
 </div>
